@@ -3,85 +3,508 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Century Saathi – programme prototype</title>
-<meta name="claude:search" content="Overview page for a copier paper channel loyalty programme prototype for dealers and printers/jobbers: how the programme works, how points flow from a jobber's scan to the dealer, and links to the working partner app and rewards store.">
+<title>Century Saathi – programme proposal for ITC PSPD</title>
+<meta name="claude:search" content="An animated web proposal for a copier paper channel loyalty programme for dealers and printers/jobbers: the value for each partner, how a scan moves points to both, how points convert to rupees, geo-fenced markets, the onboarding drive, call-centre and sales-team engagement, the redemption journey to proof of delivery, controls, rollout and next steps, with links to a working app and admin portal.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b0e19);--ink:light-dark(#0b1220,#e8ecf8);--muted:light-dark(#4f5873,#a3acc6);--soft:light-dark(#eef2ff,#131a2c);--line:light-dark(#dfe4f2,#26304a);--brand:#1240e0}
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0a0d18);--ink:light-dark(#0b1220,#e8ecf8);--muted:light-dark(#4a5470,#a6afc8);--soft:light-dark(#eef2ff,#141c33);--line:light-dark(#dde3f2,#26304a);--brand:#1240e0;--deep:#0b2a9c;--red:#e11d48;--ok:#0d8a4e;--amber:#b45309}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,Arial,sans-serif;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Inter,Arial,sans-serif;overflow-x:clip}
 h1,h2,h3{font-family:'Space Grotesk',Arial,sans-serif;margin:0;line-height:1.08}
-a{color:inherit}
+h2{font-size:clamp(30px,4vw,44px);max-width:880px}
+a{color:inherit}html{scroll-padding-top:72px;scroll-behavior:smooth}
+.in{max-width:1240px;margin:auto;padding:0 20px}
+section{padding:72px 0}
+.lead{font-size:19px;color:var(--muted);max-width:760px;margin:14px 0 0}
+.rv{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease}
+.rv.on{opacity:1;transform:none}
 :focus-visible{outline:3px solid #ffb020;outline-offset:2px}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
+
 <style>
-.hero{background:var(--brand);color:#fff}
-.hero .in{max-width:1240px;margin:auto;padding:36px 16px 40px;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:28px;align-items:center}
-@media(max-width:820px){.hero .in{grid-template-columns:minmax(0,1fr)}}
-.hero h1{font-size:clamp(32px,5vw,52px)}
-.hero p{font-size:18px;opacity:.92;max-width:600px}
-.by{display:flex;align-items:center;gap:10px;font-size:13px;opacity:.9;margin-bottom:18px}
-.by img{height:34px;background:#fff;border-radius:6px;padding:3px 7px}
-.cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
-.cta a{background:#fff;color:var(--brand);text-decoration:none;font-weight:700;border-radius:12px;padding:13px 20px}
-.cta a.o{background:rgba(255,255,255,.14);color:#fff}
-.reams{display:flex;justify-content:center;align-items:flex-end}
-.reams svg{margin:0 -4px}
+.nav{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav .in{display:flex;align-items:center;gap:14px;height:62px}
+.nav img{height:30px;background:#fff;border-radius:6px;padding:3px 6px}
+.nav .links{display:flex;gap:4px;overflow-x:auto;flex:1;scrollbar-width:none}
+.nav .links a{flex:none;text-decoration:none;font-size:13px;font-weight:600;color:var(--muted);padding:8px 7px;border-radius:8px}
+.nav .links a:hover{color:var(--brand)}
+.nav .cta{flex:none;display:flex;gap:8px}
+.nav .cta a{text-decoration:none;font-weight:700;font-size:14px;border-radius:10px;padding:9px 14px;background:var(--brand);color:#fff}
+.nav .cta a.o{background:var(--soft);color:var(--brand)}
+@media(max-width:760px){.nav .cta a.o{display:none}}
+</style>
+<nav class="nav"><div class="in">
+ <img src="iirpl-logo.png" alt="Innovative Incentives">
+ <div class="links"><a href="#heard">The brief</a><a href="#value">Value</a><a href="#flow">How it moves</a><a href="#points">Points in rupees</a><a href="#geo">Geo-fencing</a><a href="#onboard">Onboarding</a><a href="#engage">Engagement</a><a href="#redeem">Redemption</a><a href="#trust">Controls</a><a href="#plan">Rollout</a></div>
+ <div class="cta"><a class="o" href="admin.html">Admin portal</a><a href="app.html">Partner app</a></div>
+</div></nav>
+
+<style>
+.hero{background:var(--deep);color:#fff;padding:0;overflow:hidden}
+.hero .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:30px;align-items:center;min-height:min(640px,calc(100vh - 62px));padding-top:40px;padding-bottom:40px}
+@media(max-width:860px){.hero .in{grid-template-columns:minmax(0,1fr)}}
+.hero .k{font-size:15px;font-weight:600;color:#a9c0ff;margin-bottom:14px}
+.hero h1{font-size:clamp(36px,5.4vw,60px);line-height:1.02}
+.hero p{font-size:19px;color:#d6e0ff;max-width:560px;margin:18px 0 0}
+.hero .bt{display:flex;gap:10px;flex-wrap:wrap;margin-top:26px}
+.hero .bt a{text-decoration:none;font-weight:700;border-radius:12px;padding:14px 20px;background:#fff;color:var(--deep)}
+.hero .bt a.o{background:rgba(255,255,255,.14);color:#fff}
+.hero svg{width:100%;height:auto;display:block}
+.hero .note{font-size:13px;color:#a9c0ff;margin-top:18px}
 </style>
 <header class="hero"><div class="in">
- <div><div class="by">Prototype by <img src="iirpl-logo.png" alt="Innovative Incentives"></div>
-  <h1>Century Saathi: every scan by a jobber pays the dealer too</h1>
-  <p>A working prototype of the channel loyalty programme for ITC PSPD copier paper: a partner app for dealers and printers/jobbers, a rewards store, and the console ITC would use to run it.</p>
-  <div class="cta"><a href="app.html">Open the partner app</a><a class="o" href="store.html">Open the rewards store</a></div></div>
- <div class="reams" id="reams"></div>
+ <div>
+  <div class="k">Proposal for ITC PSPD · Century copier paper · December 2026</div>
+  <h1>Century Saathi: dealer and jobber grow together on every ream</h1>
+  <p>A loyalty programme that puts real value in the hands of printers, jobbers and dealers, runs as smoothly as a consumer app, and carries ITC's belief in growing together: <b>Sab Saath Badhein</b>.</p>
+  <div class="bt"><a href="app.html">Open the working app</a><a class="o" href="admin.html">Open the admin portal</a></div>
+  <div class="note">Everything on this page is live in the prototype. Names and figures in it are fictional.</div>
+ </div>
+ <svg viewBox="0 0 560 430" role="img" aria-label="A Century carton is scanned by a jobber; points flow to the jobber and to the dealer, and turn into rewards">
+  <defs><path id="p1" d="M140 215 C 210 215, 220 215, 280 215"/><path id="p2" d="M330 190 C 380 140, 420 110, 470 105"/><path id="p3" d="M330 240 C 380 290, 420 320, 470 325"/></defs>
+  <circle cx="280" cy="215" r="150" fill="none" stroke="rgba(255,255,255,.08)" stroke-width="40"/>
+  <use href="#p1" stroke="rgba(255,255,255,.35)" stroke-width="2" fill="none" stroke-dasharray="5 6"/>
+  <use href="#p2" stroke="rgba(255,255,255,.35)" stroke-width="2" fill="none" stroke-dasharray="5 6"/>
+  <use href="#p3" stroke="rgba(255,255,255,.35)" stroke-width="2" fill="none" stroke-dasharray="5 6"/>
+  <g transform="translate(40,160)"><polygon points="0,30 55,14 100,28 45,46" fill="#fda4af"/><polygon points="0,30 45,46 45,100 0,84" fill="#9f1239"/><polygon points="45,46 100,28 100,82 45,100" fill="#fff"/><polygon points="45,62 100,44 100,58 45,76" fill="#9f1239"/></g>
+  <text x="40" y="285" fill="#d6e0ff" font-family="Inter" font-size="13">Century carton, 10 reams</text>
+  <g transform="translate(250,150)"><rect width="64" height="120" rx="12" fill="#0b1220" stroke="#fff" stroke-width="2"/><rect x="7" y="12" width="50" height="90" rx="5" fill="#1240e0"/><path d="M20 40h10v10H20zM34 40h10v10H34zM20 54h10v10H20zM36 56h6v6h-6z" fill="#fff"/><rect x="18" y="74" width="28" height="3" fill="#4ade80"><animate attributeName="y" values="36;78;36" dur="2s" repeatCount="indefinite"/></rect></g>
+  <text x="246" y="292" fill="#d6e0ff" font-family="Inter" font-size="13">Jobber scans</text>
+  <g transform="translate(470,70)"><circle r="34" cx="34" cy="34" fill="#fff"/><text x="34" y="31" text-anchor="middle" font-family="Space Grotesk" font-weight="700" font-size="15" fill="#0b2a9c">Jobber</text><text x="34" y="50" text-anchor="middle" font-family="Inter" font-size="12" fill="#0d8a4e">+ points</text></g>
+  <g transform="translate(470,290)"><circle r="34" cx="34" cy="34" fill="#fff"/><text x="34" y="31" text-anchor="middle" font-family="Space Grotesk" font-weight="700" font-size="15" fill="#0b2a9c">Dealer</text><text x="34" y="50" text-anchor="middle" font-family="Inter" font-size="12" fill="#0d8a4e">+ points</text></g>
+  <circle r="7" fill="#fde047"><animateMotion dur="2.4s" repeatCount="indefinite"><mpath href="#p1"/></animateMotion></circle>
+  <circle r="8" fill="#4ade80"><animateMotion dur="2.4s" begin="1.2s" repeatCount="indefinite"><mpath href="#p2"/></animateMotion></circle>
+  <circle r="8" fill="#4ade80"><animateMotion dur="2.4s" begin="1.2s" repeatCount="indefinite"><mpath href="#p3"/></animateMotion></circle>
+  <text x="372" y="222" fill="#fff" font-family="Space Grotesk" font-weight="700" font-size="16">Sab saath badhein</text>
+ </svg>
 </div></header>
 
 <style>
-.wrap{max-width:1240px;margin:auto;padding:32px 16px 60px}
-.flow{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin:18px 0 36px}
-@media(max-width:820px){.flow{grid-template-columns:minmax(0,1fr)}}
-.flow div{background:var(--soft);border-radius:16px;padding:16px;position:relative}
-.flow b{display:block;font-family:'Space Grotesk',sans-serif;font-size:30px;color:var(--brand);line-height:1}
-.flow h3{font-size:17px;margin:8px 0 4px}
-.flow p{margin:0;font-size:14px;color:var(--muted)}
-.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
-.two section{border:1px solid var(--line);border-radius:16px;padding:18px}
-.two h3{font-size:19px;margin-bottom:8px}
-.two ul{margin:0;padding-left:18px;font-size:15px}
-.two li{margin-bottom:6px}
-h2{font-size:28px}
-.tips{background:var(--soft);border-radius:16px;padding:18px;margin-top:28px}
-.tips ol{margin:8px 0 0;padding-left:20px}
-.small{font-size:13px;color:var(--muted);margin-top:24px}
+.heard{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px;margin-top:30px}
+.hc{border:1px solid var(--line);border-radius:18px;padding:20px}
+.hc .q{font-size:14px;font-weight:700;color:var(--red);margin-bottom:6px}
+.hc h3{font-size:20px;margin-bottom:8px}
+.hc p{margin:0;color:var(--muted);font-size:15.5px}
 </style>
-<main class="wrap">
- <h2>How the programme works</h2>
- <div class="flow">
-  <div><b>1</b><h3>Map the market</h3><p>ITC and IIRPL set geo-fenced markets. Each dealer and jobber belongs to one.</p></div>
-  <div><b>2</b><h3>Onboard jobbers</h3><p>ITC's sales team and dealers add jobbers. KYC unlocks a welcome bonus.</p></div>
-  <div><b>3</b><h3>Jobber scans</h3><p>QR on every ream and carton. Each code works once and is checked against the market.</p></div>
-  <div><b>4</b><h3>Both earn</h3><p>The jobber picks the dealer they bought from. Both get points, set per product.</p></div>
-  <div><b>5</b><h3>Redeem</h3><p>Bank transfer, e-gift cards, or products that cost fewer points than their MRP.</p></div>
+<section id="heard"><div class="in">
+ <h2 class="rv">What ITC asked for, and how this answers it</h2>
+ <p class="lead rv">On 14 December ITC asked for two things above all: real value for jobbers and dealers, shown in rupees, and a working product, not screens. Every point below is live in the prototype.</p>
+ <div class="heard">
+  <div class="hc rv"><div class="q">“Benefits must reach downstream partners”</div><h3>Jobber and dealer both earn on one scan</h3><p>The jobber scans; the dealer they bought from earns at the same moment. Dealers have a reason to bring jobbers in.</p></div>
+  <div class="hc rv"><div class="q">“What is a point worth?”</div><h3>One fixed rupee value, on every screen</h3><p>Purchase to points to rupees to reward, shown openly. The calculator below works it out for any volume.</p></div>
+  <div class="hc rv"><div class="q">“Stop schemes leaking between markets”</div><h3>Geo-fenced markets</h3><p>Dealers and jobbers are tied to a market. Scans outside it are held for review, not paid blind.</p></div>
+  <div class="hc rv"><div class="q">“We don't have jobber data”</div><h3>An onboarding drive that builds it</h3><p>ITC's sales officers and dealers add jobbers in the field; our helpdesk completes KYC by phone.</p></div>
+  <div class="hc rv"><div class="q">“Rewards must beat buying in the market”</div><h3>Every reward priced below MRP</h3><p>Products cost fewer points than their shop price, with bank transfer and e-gift cards at full value.</p></div>
+  <div class="hc rv"><div class="q">“Show us a real, working product”</div><h3>Partner app and admin portal, live</h3><p>Log in, scan, redeem, then process the order in the admin portal and watch it reach proof of delivery.</p></div>
  </div>
- <div class="two">
-  <section><h3>Who's in it</h3><ul><li>Dealers: earn on every scan by their mapped jobbers, with no scanning of their own</li><li>Printers/jobbers: scan the reams and cartons they buy</li><li>A jobber can buy from several dealers, as long as all of them are in the same market</li></ul></section>
-  <section><h3>Controls</h3><ul><li>One-time QR codes stop duplicate claims</li><li>Scans outside the market are held for review, not lost</li><li>Dealers can only add jobbers whose shops are inside their market</li><li>ITC sees every scan, mapping and points liability in the console</li></ul></section>
-  <section><h3>Points</h3><ul><li>One fixed rupee value per point, shown on every screen</li><li>Points per ream set per product, for jobber and dealer separately</li><li>Schemes run on top, for example double points on White Rose cartons</li><li>All values in the prototype are placeholders until ITC sets its budget</li></ul></section>
+</div></section>
+
+<style>
+#value{background:var(--soft)}
+.vals{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px;margin-top:30px}
+.vc{background:var(--bg);border-radius:20px;padding:24px;border:1px solid var(--line)}
+.vc .t{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.vc .ic{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;color:#fff;flex:none}
+.vc h3{font-size:24px}
+.vc ul{margin:0;padding-left:20px}.vc li{margin-bottom:8px;font-size:16px}
+.itcv{margin-top:26px;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.itcv div{border-radius:16px;padding:18px;background:var(--deep);color:#fff}
+.itcv b{display:block;font-family:'Space Grotesk';font-size:19px;margin-bottom:6px}
+.itcv span{color:#d6e0ff;font-size:15px}
+</style>
+<section id="value"><div class="in">
+ <h2 class="rv">More value for every partner in the chain</h2>
+ <p class="lead rv">Each partner gets something they can feel in their pocket and in their shop, not just a points balance.</p>
+ <div class="vals">
+  <div class="vc rv"><div class="t"><span class="ic" style="background:#0d8a4e"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9V3h12v6M6 18H4a1 1 0 0 1-1-1v-6a1 1 0 0 1 1-1h16a1 1 0 0 1 1 1v6a1 1 0 0 1-1 1h-2M6 14h12v7H6z"/></svg></span><h3>Printers and jobbers</h3></div><ul>
+   <li>Points on every ream they use, credited the moment they scan</li><li>Rewards for home and family priced below MRP, or cash to their bank</li><li>Higher tiers and schemes for the most loyal shops</li><li>A helpdesk that calls back, and deliveries they can track to the door</li></ul></div>
+  <div class="vc rv"><div class="t"><span class="ic" style="background:#1240e0"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l1-5h16l1 5M3 9h18v11H3zM9 20v-6h6v6"/></svg></span><h3>Dealers</h3></div><ul>
+   <li>Earn on every scan by the jobbers they serve, with nothing to scan themselves</li><li>See which jobbers buy through them and which have gone quiet</li><li>Add new jobbers from their phone during the day's work</li><li>Same rewards store, bigger balances</li></ul></div>
+  <div class="vc rv"><div class="t"><span class="ic" style="background:#e11d48"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18M7 15l4-4 3 3 5-6"/></svg></span><h3>ITC</h3></div><ul>
+   <li>Pull from the end user, not just push to the dealer</li><li>The first full map of who uses Century paper, market by market</li><li>Scheme spend that reaches the right shop, with leakage visible</li><li>Live dashboards, and a sales team that knows where to go next</li></ul></div>
  </div>
- <div class="tips"><h3>Running the demo</h3><ol>
-  <li>Open the partner app and log in as Ravi Print Point (OTP 1234).</li>
-  <li>Scan a White Rose carton, pick Bansal Paper House, and watch both balances move.</li>
-  <li>Switch to Bansal Paper House to see the points from Ravi's scan.</li>
-  <li>Change point values in the console and show the cost per carton.</li>
-  <li>Open the rewards store and redeem a kettle or an e-gift card.</li>
-  <li>Reset the demo from the console before the next run.</li></ol></div>
- <p class="small">All dealers, jobbers, balances and catalogue prices are fictional demo data. Product pack drawings are illustrations for the prototype, not ITC artwork.</p>
-</main>
+ <div class="itcv">
+  <div class="rv"><b>Nation First: Sab Saath Badhein</b><span>Dealer and jobber grow together on one scan, and the small print shop gets the same respect as the big dealer.</span></div>
+  <div class="rv"><b>People first</b><span>A human calls to confirm every delivery address, and every complaint has a named owner until it is closed.</span></div>
+  <div class="rv"><b>Integrity</b><span>One fixed value per point, no hidden conditions, and every rupee of scheme spend traceable to a scan.</span></div>
+  <div class="rv"><b>Triple bottom line</b><span>Room to reward paper recycling through ITC's WOW programme in a later phase.</span></div>
+ </div>
+</div></section>
+
+<style>
+.flow{position:relative;margin-top:40px;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
+@media(max-width:860px){.flow{grid-template-columns:minmax(0,1fr)}}
+.flow::before{content:"";position:absolute;left:5%;right:5%;top:36px;height:4px;background:var(--line);border-radius:2px}
+.flow::after{content:"";position:absolute;left:5%;top:36px;height:4px;background:var(--brand);border-radius:2px;width:0;transition:width 2.4s ease}
+.flow.on::after{width:90%}
+@media(max-width:860px){.flow::before,.flow::after{display:none}}
+.st{position:relative;text-align:center;opacity:.25;transition:opacity .5s}
+.flow.on .st{opacity:1}
+.flow.on .st:nth-child(2){transition-delay:.5s}.flow.on .st:nth-child(3){transition-delay:1s}.flow.on .st:nth-child(4){transition-delay:1.5s}.flow.on .st:nth-child(5){transition-delay:2s}
+.st .dot{width:76px;height:76px;border-radius:50%;background:var(--bg);border:4px solid var(--brand);margin:0 auto 12px;display:grid;place-items:center;position:relative;z-index:1;color:var(--brand)}
+.st h3{font-size:18px;margin-bottom:4px}.st p{margin:0;font-size:15px;color:var(--muted)}
+.ex{margin-top:36px;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.ex div{border-radius:16px;padding:16px;background:var(--soft)}
+.ex b{display:block;font-family:'Space Grotesk';font-size:28px;color:var(--brand)}
+.ex span{font-size:14.5px;color:var(--muted)}
+</style>
+<section id="flow"><div class="in">
+ <h2 class="rv">How a single scan moves through the programme</h2>
+ <p class="lead rv">Five steps, a few seconds for the jobber, and every party sees the result.</p>
+ <div class="flow" id="flowline">
+  <div class="st"><div class="dot"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 8l-9-5-9 5 9 5 9-5zM3 8v8l9 5 9-5V8"/></svg></div><h3>Buys</h3><p>The jobber buys Century reams or a carton from a dealer in their market.</p></div>
+  <div class="st"><div class="dot"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3h6v6H3zM15 3h6v6h-6zM3 15h6v6H3zM15 15h2v2h-2zM19 19h2v2h-2z"/></svg></div><h3>Scans</h3><p>Scans the QR on the ream or carton. The code works once, and the location is checked.</p></div>
+  <div class="st"><div class="dot"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="5" r="2.5"/><circle cx="5" cy="19" r="2.5"/><circle cx="19" cy="19" r="2.5"/><path d="M12 7.5v4l-6 5M12 11.5l6 5"/></svg></div><h3>Picks the dealer</h3><p>Chooses which of their linked dealers they bought from.</p></div>
+  <div class="st"><div class="dot"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M9 9h6M9 12h6M11 9c2 0 2 6 0 6l4 3"/></svg></div><h3>Both earn</h3><p>Points land for the jobber and the dealer at once, at the rate set for that product.</p></div>
+  <div class="st"><div class="dot"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="8" width="18" height="13" rx="1"/><path d="M12 8v13M3 12h18M12 8S10 3 7.5 3 5 6 7.5 8M12 8s2-5 4.5-5S19 6 16.5 8"/></svg></div><h3>Redeems</h3><p>Points become products, e-gift cards or a bank transfer, delivered and confirmed.</p></div>
+ </div>
+ <div class="ex rv">
+  <div><b>Per product</b><span>Different points for Century Star, Elanza, White Rose and Green.</span></div>
+  <div><b>Schemes on top</b><span>For example double points on White Rose cartons for a month.</span></div>
+  <div><b>Tiers</b><span>Silver, Gold and Platinum, based on reams in the last 30 days.</span></div>
+  <div><b>Many dealers</b><span>A jobber can buy from any dealer in their market and still earn.</span></div>
+ </div>
+</div></section>
+
+<style>
+#points{background:var(--deep);color:#fff}
+#points .lead{color:#d6e0ff}
+.chain{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:30px}
+@media(max-width:760px){.chain{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.chain div{background:rgba(255,255,255,.1);border-radius:16px;padding:16px;position:relative}
+.chain small{color:#a9c0ff;font-weight:600;font-size:13px}
+.chain b{display:block;font-family:'Space Grotesk';font-size:30px;line-height:1.1;margin:4px 0}
+.chain span{font-size:14px;color:#d6e0ff}
+.calc{margin-top:26px;background:#fff;color:#0b1220;border-radius:20px;padding:22px;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:24px;color-scheme:light}
+@media(max-width:860px){.calc{grid-template-columns:minmax(0,1fr)}}
+.calc h3{font-size:22px;margin-bottom:12px}
+.calc label{display:block;font-weight:600;font-size:14px;color:#4a5470;margin-bottom:14px}
+.calc input[type=range]{width:100%;accent-color:#1240e0;height:28px}
+.calc select,.calc input[type=number]{width:100%;border:1px solid #d5dcf0;border-radius:10px;padding:10px;font-size:16px;margin-top:4px;background:#fff;color:#0b1220}
+.calc output{font-family:'Space Grotesk';font-weight:700;font-size:18px;color:#1240e0}
+.res{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.res div{background:#eef2ff;border-radius:14px;padding:14px}
+.res b{display:block;font-family:'Space Grotesk';font-size:28px;line-height:1.1}
+.res span{font-size:13.5px;color:#4a5470}
+.buys{margin-top:12px;font-size:15px;background:#e7f6ee;border-radius:14px;padding:12px 14px;color:#0b5132}
+.disc{font-size:13.5px;color:#a9c0ff;margin-top:14px}
+</style>
+<section id="points"><div class="in">
+ <h2 class="rv">Points, shown in rupees</h2>
+ <p class="lead rv">One point always has the same rupee value, and members see it next to every balance. Here is the full chain, using ITC's own example of 30 paise to the jobber and 50 paise to the dealer per ream.</p>
+ <div class="chain rv">
+  <div><small>Purchase</small><b>1 carton</b><span>Century Star, 10 reams, bought from a dealer</span></div>
+  <div><small>Points</small><b>30 + 50</b><span>30 points to the jobber, 50 to the dealer</span></div>
+  <div><small>Rupee value</small><b>₹3 + ₹5</b><span>At 1 point = ₹0.10, fixed and shown in the app</span></div>
+  <div><small>Redemption</small><b>Full value</b><span>₹3 to the bank, or a product below its MRP</span></div>
+ </div>
+ <div class="calc rv">
+  <div><h3>Try it for any shop</h3>
+   <label>Cartons a jobber buys in a month: <output id="o_c">20</output><input id="i_c" type="range" min="1" max="100" value="20"></label>
+   <label>Jobbers served by one dealer: <output id="o_j">25</output><input id="i_j" type="range" min="1" max="150" value="25"></label>
+   <label>Product<select id="i_p"></select></label>
+   <label>Value of one point<select id="i_v"><option value="0.10">₹0.10</option><option value="0.25">₹0.25</option><option value="0.5">₹0.50</option><option value="1">₹1.00</option></select></label>
+  </div>
+  <div><div class="res" id="res"></div><div class="buys" id="buys"></div></div>
+ </div>
+ <p class="disc rv">Points per ream are placeholders built from ITC's illustration. Final values come from ITC's scheme budget, and the model above updates the moment they change.</p>
+</div></section>
+
+<style>
+.geo{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:30px;margin-top:30px;align-items:center}
+@media(max-width:860px){.geo{grid-template-columns:minmax(0,1fr)}}
+.geo svg{width:100%;height:auto;background:var(--soft);border-radius:20px;display:block}
+.geo svg text{font:600 12px Inter,sans-serif;fill:var(--ink)}
+.fence{stroke-dasharray:1400;stroke-dashoffset:1400}
+.geo.on .fence{animation:draw 2.4s ease forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.pin{opacity:0}
+.geo.on .pin{animation:drop .5s ease forwards}
+@keyframes drop{from{opacity:0;transform:translateY(-14px)}to{opacity:1;transform:none}}
+.ping{transform-box:fill-box;transform-origin:center;opacity:0}
+.geo.on .ping{animation:ping 2.2s ease-out 3.2s infinite}
+@keyframes ping{0%{opacity:.8;transform:scale(.4)}100%{opacity:0;transform:scale(2.6)}}
+.lbl{opacity:0}.geo.on .lbl{animation:drop .5s ease forwards 3.4s}
+.gs .s{display:flex;gap:14px;margin-bottom:18px}
+.gs .n{flex:none;width:36px;height:36px;border-radius:10px;background:var(--brand);color:#fff;display:grid;place-items:center;font-weight:700}
+.gs h3{font-size:19px;margin-bottom:2px}.gs p{margin:0;color:var(--muted);font-size:15.5px}
+</style>
+<section id="geo"><div class="in">
+ <h2 class="rv">Geo-fencing keeps each market's scheme in that market</h2>
+ <p class="lead rv">Markets are drawn together with ITC's sales team. Every member is tied to one, and every scan is checked against it.</p>
+ <div class="geo" id="geobox">
+  <svg viewBox="0 0 560 360" role="img" aria-label="A market boundary is drawn, dealers and jobbers appear inside it, a scan inside is approved and a scan outside is held for review">
+   <polygon class="fence" points="40,40 330,28 360,150 300,330 30,330" fill="rgba(18,64,224,.08)" stroke="#1240e0" stroke-width="3" stroke-dasharray="8 6"/>
+   <text x="52" y="62">West Delhi market</text>
+   <g class="pin" style="animation-delay:1.2s"><rect x="250" y="60" width="18" height="18" fill="#1240e0"/><text x="274" y="74">Dealer</text></g>
+   <g class="pin" style="animation-delay:1.4s"><rect x="120" y="230" width="18" height="18" fill="#1240e0"/><text x="144" y="244">Dealer</text></g>
+   <g class="pin" style="animation-delay:1.7s"><circle cx="190" cy="150" r="9" fill="#0d8a4e"/><text x="204" y="155">Jobber</text></g>
+   <g class="pin" style="animation-delay:1.9s"><circle cx="90" cy="120" r="9" fill="#0d8a4e"/></g>
+   <g class="pin" style="animation-delay:2.1s"><circle cx="230" cy="270" r="9" fill="#0d8a4e"/></g>
+   <g class="pin" style="animation-delay:2.3s"><circle cx="70" cy="290" r="9" fill="#0d8a4e"/></g>
+   <g class="pin" style="animation-delay:2.5s"><path d="M190 150L259 69M190 150L129 239" stroke="#8aa0e8" stroke-width="2" stroke-dasharray="4 4"/></g>
+   <circle class="ping" cx="190" cy="150" r="14" fill="none" stroke="#0d8a4e" stroke-width="3"/>
+   <g class="lbl"><rect x="150" y="176" width="150" height="26" rx="13" fill="#0d8a4e"/><text x="225" y="194" text-anchor="middle" style="fill:#fff">Inside: points paid</text></g>
+   <g class="pin" style="animation-delay:2.7s"><circle cx="470" cy="230" r="9" fill="#b45309"/></g>
+   <circle class="ping" cx="470" cy="230" r="14" fill="none" stroke="#b45309" stroke-width="3" style="animation-delay:4s"/>
+   <g class="lbl" style="animation-delay:4s"><rect x="395" y="256" width="150" height="26" rx="13" fill="#b45309"/><text x="470" y="274" text-anchor="middle" style="fill:#fff">Outside: held for review</text></g>
+  </svg>
+  <div class="gs">
+   <div class="s rv"><span class="n">1</span><div><h3>Draw the market with ITC</h3><p>By district, pin codes or a boundary on the map, matched to how ITC's sales team already works.</p></div></div>
+   <div class="s rv"><span class="n">2</span><div><h3>Tie every member to it</h3><p>Dealers come from ITC's master data. Jobbers' shop locations are captured at KYC and checked by our helpdesk.</p></div></div>
+   <div class="s rv"><span class="n">3</span><div><h3>Link inside the market only</h3><p>A jobber can link to many dealers, but only in their market, so dealer earnings stay with the dealer who really serves them.</p></div></div>
+   <div class="s rv"><span class="n">4</span><div><h3>Check every scan</h3><p>Inside the market, points are paid at once. Outside, the scan is held for a person to review, so genuine buying trips aren't lost and stock moving between markets shows up in ITC's reports.</p></div></div>
+  </div>
+ </div>
+</div></section>
+
+<style>
+#onboard{background:var(--soft)}
+.tl{margin-top:34px;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+@media(max-width:860px){.tl{grid-template-columns:minmax(0,1fr)}}
+.tl .w{background:var(--bg);border-radius:16px;padding:16px;border-top:5px solid var(--brand)}
+.tl small{font-weight:700;color:var(--brand);font-size:13px}
+.tl h3{font-size:18px;margin:4px 0}.tl p{margin:0;font-size:15px;color:var(--muted)}
+.fun{margin-top:30px;background:var(--bg);border-radius:20px;padding:22px}
+.fun h3{font-size:20px;margin-bottom:14px}
+.fb{display:grid;grid-template-columns:200px minmax(0,1fr) 60px;gap:12px;align-items:center;margin-bottom:10px;font-size:15px}
+@media(max-width:600px){.fb{grid-template-columns:110px minmax(0,1fr) 44px}}
+.fb i{display:block;height:22px;border-radius:11px;background:linear-gradient(90deg,#1240e0,#5b7cff);width:0;transition:width 1.4s ease}
+.fb em{font-style:normal;font-weight:700;text-align:right}
+</style>
+<section id="onboard"><div class="in">
+ <h2 class="rv">An onboarding drive that builds ITC's jobber database</h2>
+ <p class="lead rv">ITC has dealer and retailer data but no list of jobbers. The drive builds it in the first weeks, market by market.</p>
+ <div class="tl">
+  <div class="w rv"><small>Weeks 1–2</small><h3>Set up</h3><p>Import ITC's dealer master, draw markets, agree points per product, start QR printing on reams and cartons.</p></div>
+  <div class="w rv"><small>Weeks 2–3</small><h3>Dealers first</h3><p>Our helpdesk calls every dealer, explains how they earn from their jobbers and activates their app.</p></div>
+  <div class="w rv"><small>Weeks 3–6</small><h3>Field drive</h3><p>ITC's sales officers and dealers add jobbers on the app during market visits. Shops come in already mapped.</p></div>
+  <div class="w rv"><small>Within 3 days</small><h3>KYC by phone</h3><p>Our helpdesk calls each new jobber, completes KYC, checks the shop location and walks them through their first scan.</p></div>
+  <div class="w rv"><small>First month</small><h3>First-scan push</h3><p>Welcome points on KYC, reminders until the first scan, and a call for anyone still not scanning.</p></div>
+ </div>
+ <div class="fun" id="funnel"><h3>What the drive tracks, every day (illustrative pilot)</h3>
+  <div class="fb"><span>Jobbers added</span><i data-w="100"></i><em>400</em></div>
+  <div class="fb"><span>KYC complete</span><i data-w="80"></i><em>320</em></div>
+  <div class="fb"><span>First scan done</span><i data-w="62"></i><em>250</em></div>
+  <div class="fb"><span>Active each week</span><i data-w="45"></i><em>180</em></div>
+  <p style="margin:8px 0 0;color:var(--muted);font-size:14px">Illustrative numbers for one pilot market. The call centre works each gap between steps.</p></div>
+</div></section>
+
+<style>
+.eg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:26px;margin-top:30px}
+@media(max-width:860px){.eg{grid-template-columns:minmax(0,1fr)}}
+.ch{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:18px}
+@media(max-width:600px){.ch{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.ch div{border:1px solid var(--line);border-radius:14px;padding:12px;text-align:center;font-weight:600;font-size:15px}
+.ch svg{display:block;margin:0 auto 6px;color:var(--brand)}
+.phone2{background:#0b1220;border-radius:30px;padding:10px;max-width:330px;margin:auto}
+.phone2 .scr{background:#e9eef9;border-radius:22px;padding:14px;min-height:360px;display:flex;flex-direction:column;gap:10px;color-scheme:light}
+.bub{background:#fff;color:#0b1220;border-radius:14px;padding:10px 12px;font-size:14px;max-width:92%;opacity:0;transform:translateY(10px);transition:all .5s}
+.bub b{display:block;font-size:12px;color:#1240e0}
+.bub.me{align-self:flex-end;background:#dcfce7}
+.eg.on .bub{opacity:1;transform:none}
+.eg.on .bub:nth-child(2){transition-delay:.8s}.eg.on .bub:nth-child(3){transition-delay:1.6s}.eg.on .bub:nth-child(4){transition-delay:2.4s}.eg.on .bub:nth-child(5){transition-delay:3.2s}
+.trig{display:grid;gap:10px}
+.trig div{display:grid;grid-template-columns:150px minmax(0,1fr);gap:12px;border-bottom:1px solid var(--line);padding-bottom:10px;font-size:15.5px}
+@media(max-width:600px){.trig div{grid-template-columns:minmax(0,1fr)}}
+.trig b{color:var(--brand)}
+.loop{margin-top:30px;display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}
+.loop div{background:var(--soft);border-radius:16px;padding:18px}
+.loop h3{font-size:19px;margin-bottom:6px}.loop p{margin:0;color:var(--muted);font-size:15.5px}
+</style>
+<section id="engage"><div class="in">
+ <h2 class="rv">Engagement that keeps partners scanning, and ITC's sales team in the loop</h2>
+ <p class="lead rv">Messages do the routine work. Our call centre steps in where a message isn't enough, the way we already run programme support for Aditya Birla Group.</p>
+ <div class="eg" id="egbox">
+  <div>
+   <div class="ch">
+    <div><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M11 18h2"/></svg>App notification</div>
+    <div><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5h16v11H8l-4 4z"/></svg>SMS</div>
+    <div><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20l1.5-4A8 8 0 1 1 9 19z"/></svg>WhatsApp</div>
+    <div><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>Helpdesk call</div>
+   </div>
+   <div class="trig rv">
+    <div><b>KYC pending 3 days</b><span>Reminder message, then a call to finish it on the phone.</span></div>
+    <div><b>No scan in 7 days</b><span>A nudge. At 14 days, a call, and the dealer and sales officer are told.</span></div>
+    <div><b>Close to a tier</b><span>“10 more reams to Gold” with what they would unlock.</span></div>
+    <div><b>Points unclaimed</b><span>A call showing what their balance can get them today.</span></div>
+    <div><b>New scheme</b><span>Sent from the admin portal to a market, a role or one member in seconds.</span></div>
+   </div>
+  </div>
+  <div class="phone2" aria-label="Example of messages a jobber receives"><div class="scr">
+   <div class="bub"><b>Century Saathi</b>Namaste Ravi, double points on White Rose cartons all this month.</div>
+   <div class="bub"><b>Century Saathi</b>You are 10 reams away from Gold. Scan this week to move up.</div>
+   <div class="bub me">Scanned 1 White Rose carton</div>
+   <div class="bub"><b>Century Saathi</b>120 points added. Bansal Paper House also earned 160 points.</div>
+   <div class="bub"><b>Helpdesk</b>Your kettle order is confirmed for delivery to Shop 7, Tilak Nagar. Expect it within 5 working days.</div>
+  </div></div>
+ </div>
+ <div class="loop">
+  <div class="rv"><h3>Weekly brief for sales officers</h3><p>Every Monday on WhatsApp: new jobbers, scans by dealer, pending KYC and a visit list of jobbers who have gone quiet.</p></div>
+  <div class="rv"><h3>Same-day escalations</h3><p>When an issue needs ITC, the sales officer hears about it the same day, with the member's history attached.</p></div>
+  <div class="rv"><h3>Dealer view of their jobbers</h3><p>Dealers see who buys through them and who hasn't scanned, so they follow up at the counter.</p></div>
+  <div class="rv"><h3>One helpdesk, three offices</h3><p>In-house, Hindi and English, on our own systems, DPDP compliant. Inbound help, outbound activation and issue closure.</p></div>
+ </div>
+</div></section>
+
+<style>
+#redeem{background:var(--deep);color:#fff}
+#redeem .lead{color:#d6e0ff}
+.track{position:relative;margin-top:40px;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}
+@media(max-width:860px){.track{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.track::before{content:"";position:absolute;left:4%;right:4%;top:30px;height:4px;background:rgba(255,255,255,.2)}
+@media(max-width:860px){.track::before{display:none}}
+.track .pk{position:absolute;top:12px;left:2%;width:40px;height:40px;transition:left 4s ease-in-out;z-index:2}
+.track.on .pk{left:calc(96% - 40px)}
+@media(max-width:860px){.track .pk{display:none}}
+.rs{text-align:center;padding-top:62px}
+.rs b{display:block;font-family:'Space Grotesk';font-size:18px;margin-bottom:4px}
+.rs span{font-size:14.5px;color:#d6e0ff}
+.sla{margin-top:36px;display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
+.sla div{background:rgba(255,255,255,.1);border-radius:16px;padding:16px}
+.sla b{display:block;font-family:'Space Grotesk';font-size:32px}
+.sla span{color:#d6e0ff;font-size:14.5px}
+.rtypes{margin-top:22px;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.rtypes div{border:1px solid rgba(255,255,255,.25);border-radius:16px;padding:16px}
+.rtypes h3{font-size:19px;margin-bottom:6px}.rtypes p{margin:0;color:#d6e0ff;font-size:15px}
+</style>
+<section id="redeem"><div class="in">
+ <h2 class="rv">Every redemption is handled by people, from request to proof of delivery</h2>
+ <p class="lead rv">This is the part partners remember. Each request is checked, confirmed on a call and tracked to the door, and support stays in the loop the whole way.</p>
+ <div class="track" id="trk">
+  <svg class="pk" viewBox="0 0 24 24" fill="#fde047" stroke="#0b2a9c" stroke-width="1.5"><path d="M21 8l-9-5-9 5 9 5 9-5zM3 8v8l9 5 9-5V8M12 13v8"/></svg>
+  <div class="rs"><b>Request</b><span>Member redeems in the app with an OTP. Points are set aside at once.</span></div>
+  <div class="rs"><b>Call to confirm</b><span>Our team calls to confirm the delivery address and the item.</span></div>
+  <div class="rs"><b>Verify</b><span>KYC, balance and fraud checks before approval.</span></div>
+  <div class="rs"><b>Dispatch</b><span>Sent from our own fulfilment, with tracking shared by SMS.</span></div>
+  <div class="rs"><b>Proof of delivery</b><span>OTP at the door and a photo, visible to the member and to ITC.</span></div>
+  <div class="rs"><b>Follow-up</b><span>Support checks it arrived right and closes any issue.</span></div>
+ </div>
+ <div class="rtypes">
+  <div class="rv"><h3>Products</h3><p>Kitchen, home, electronics and watches, each priced in points below its MRP. Delivered to the shop.</p></div>
+  <div class="rv"><h3>E-gift cards</h3><p>Amazon Pay, Flipkart, Myntra and more at face value, released after three security checks.</p></div>
+  <div class="rv"><h3>Bank transfer</h3><p>Points paid at full value to a verified account, with the UTR shown in the app. TDS handled.</p></div>
+ </div>
+ <div class="sla">
+  <div class="rv"><b>5 days</b><span>Dispatch of physical rewards</span></div>
+  <div class="rv"><b>19,000</b><span>Pin codes served across India</span></div>
+  <div class="rv"><b>97%</b><span>On-time fulfilment</span></div>
+  <div class="rv"><b>In-house</b><span>Sourcing, fulfilment and support, no third parties</span></div>
+ </div>
+</div></section>
+
+<style>
+.tr{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:30px}
+.tr div{border:1px solid var(--line);border-radius:16px;padding:18px}
+.tr h3{font-size:19px;margin-bottom:6px}.tr p{margin:0;color:var(--muted);font-size:15.5px}
+.see{margin-top:44px;display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
+.see a{display:block;text-decoration:none;border-radius:20px;padding:24px;background:var(--brand);color:#fff}
+.see a.b{background:var(--red)}
+.see h3{font-size:24px;margin-bottom:8px}.see p{margin:0;color:#e6ecff}
+.see ul{margin:10px 0 0;padding-left:20px;color:#e6ecff;font-size:15px}
+</style>
+<section id="trust"><div class="in">
+ <h2 class="rv">Controls ITC can rely on</h2>
+ <div class="tr">
+  <div class="rv"><h3>One code, one claim</h3><p>A unique QR on every ream and carton. Once scanned, it can't earn again, for anyone.</p></div>
+  <div class="rv"><h3>Market checks</h3><p>Geo-fenced markets, scans outside held for review, and leakage reported by market.</p></div>
+  <div class="rv"><h3>A person checks every payout</h3><p>No product leaves and no money moves without verification.</p></div>
+  <div class="rv"><h3>Data protection</h3><p>ISO/IEC 27001 certified, DPDP Act compliant, on our own systems.</p></div>
+  <div class="rv"><h3>ITC's systems</h3><p>Dealer invoices from the system ITC referred to as “ASAP” can feed dealer schemes, once we confirm it with ITC's technical team.</p></div>
+  <div class="rv"><h3>Full visibility</h3><p>ITC sees every scan, member, redemption and rupee of liability in the admin portal.</p></div>
+ </div>
+ <div class="see">
+  <a href="app.html" class="rv"><h3>Partner app →</h3><p>What dealers and jobbers use.</p><ul><li>Log in as a jobber with OTP 1234</li><li>Scan a carton and watch the dealer earn too</li><li>Redeem a product, e-gift card or bank transfer</li></ul></a>
+  <a href="admin.html" class="b rv"><h3>Admin portal →</h3><p>What ITC and our programme team use.</p><ul><li>Take an order from request to proof of delivery</li><li>Send a notification and see it arrive in the app</li><li>Change points per product and see the cost</li></ul></a>
+ </div>
+</div></section>
+
+<style>
+#why{background:var(--soft)}
+.nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin-top:30px}
+.nums div{background:var(--bg);border-radius:16px;padding:18px}
+.nums b{display:block;font-family:'Space Grotesk';font-size:36px;color:var(--brand);line-height:1.1}
+.nums span{color:var(--muted);font-size:15px}
+.cl{margin-top:18px;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.cl div{background:var(--bg);border-radius:14px;padding:14px 16px}
+.cl b{display:block}.cl span{font-size:14.5px;color:var(--muted)}
+</style>
+<section id="why"><div class="in">
+ <h2 class="rv">Why Innovative Incentives</h2>
+ <p class="lead rv">Technology, call centre and fulfilment under one roof, so ITC deals with one partner who owns the outcome.</p>
+ <div class="nums">
+  <div class="rv"><b>15+ years</b><span>Running loyalty and engagement programmes in India</span></div>
+  <div class="rv"><b>6.5M+</b><span>Members on programmes we run</span></div>
+  <div class="rv"><b>1.5 lakh+</b><span>Transactions a day</span></div>
+  <div class="rv"><b>200</b><span>People across three company-owned offices</span></div>
+ </div>
+ <div class="cl">
+  <div class="rv"><b>Hella</b><span>QR track-and-trace loyalty app for channel partners and influencers</span></div>
+  <div class="rv"><b>Nerolac</b><span>Painter loyalty programme</span></div>
+  <div class="rv"><b>FMC Royal Club</b><span>Retailer loyalty with gamification</span></div>
+  <div class="rv"><b>Greenply</b><span>Redemption, fulfilment and lead management</span></div>
+  <div class="rv"><b>Aditya Birla Group</b><span>Contact centre and loyalty programme support</span></div>
+  <div class="rv"><b>Corteva, Kohler, Bosch</b><span>Retailer programmes, lead management and channel support</span></div>
+ </div>
+</div></section>
+
+<style>
+.ph{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:30px}
+@media(max-width:860px){.ph{grid-template-columns:minmax(0,1fr)}}
+.ph div{border-radius:18px;padding:20px;border:1px solid var(--line)}
+.ph small{font-weight:700;color:var(--red)}
+.ph h3{font-size:22px;margin:4px 0 8px}
+.ph ul{margin:0;padding-left:20px;font-size:15.5px}
+.need{margin-top:30px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px}
+@media(max-width:860px){.need{grid-template-columns:minmax(0,1fr)}}
+.need div{background:var(--soft);border-radius:18px;padding:20px}
+.need h3{font-size:20px;margin-bottom:8px}
+.need ol,.need ul{margin:0;padding-left:20px;font-size:15.5px}.need li{margin-bottom:6px}
+footer{background:var(--deep);color:#d6e0ff;padding:28px 0;font-size:14px}
+footer .in{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center}
+footer img{height:30px;background:#fff;border-radius:6px;padding:3px 6px}
+</style>
+<section id="plan"><div class="in">
+ <h2 class="rv">Start with one market, prove it, then scale</h2>
+ <div class="ph">
+  <div class="rv"><small>Weeks 1–4</small><h3>Set up</h3><ul><li>Markets, products and points agreed</li><li>QR codes on packs</li><li>Dealer master loaded, app branded</li></ul></div>
+  <div class="rv"><small>Days 1–90</small><h3>Pilot market</h3><ul><li>Onboarding drive with ITC's sales team</li><li>Weekly reviews with ITC</li><li>Scheme tuned on real data</li></ul></div>
+  <div class="rv"><small>After 90 days</small><h3>Scale</h3><ul><li>More markets in waves</li><li>Dealer schemes from ITC's invoices</li><li>Optional recycling rewards with WOW</li></ul></div>
+ </div>
+ <div class="need">
+  <div class="rv"><h3>How we'll judge the pilot at 90 days</h3><ul><li>Share of jobbers added who completed KYC</li><li>Share scanning every week</li><li>Reams scanned per jobber and per dealer</li><li>Dealers actively adding jobbers</li><li>Redemptions delivered on time, and complaints closed</li></ul></div>
+  <div class="rv"><h3>What we need from ITC</h3><ol><li>Dealer and retailer master with territories</li><li>Product and pack details for QR placement</li><li>Current offline schemes and the reward budget</li><li>A technical contact for “ASAP” integration</li><li>The pilot market and the sales officers for it</li></ol></div>
+ </div>
+ <p class="lead rv" style="margin-top:28px">Next step: agree the programme structure and the pilot market with ITC. Commercials follow once the structure is agreed.</p>
+</div></section>
+<footer><div class="in"><span>Prepared by Innovative Incentives &amp; Rewards Pvt. Ltd. for ITC PSPD · business@innovativeincentives.in</span><img src="iirpl-logo.png" alt="Innovative Incentives"></div></footer>
+
 <script src="shared.js"></script>
-<script>{const p=JSON.parse(JSON.stringify(CS.seed().products));document.getElementById('reams').innerHTML=p.map(x=>CS.ream(x,170)).join('')}</script>
+<script>
+{
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');if(e.target.id==='funnel')e.target.querySelectorAll('i').forEach(i=>i.style.width=i.dataset.w+'%');io.unobserve(e.target)}}),{threshold:.25});
+document.querySelectorAll('.rv,#flowline,#geobox,#funnel,#egbox,#trk').forEach(el=>io.observe(el));
+if(matchMedia('(prefers-reduced-motion: reduce)').matches){document.querySelectorAll('animate,animateMotion').forEach(a=>a.remove());document.querySelectorAll('#funnel i').forEach(i=>i.style.width=i.dataset.w+'%')}
+
+const P=CS.seed().products;const $=i=>document.getElementById(i);
+$('i_p').innerHTML=P.map(p=>`<option value="${p.id}">${p.name} (jobber ${p.jp}, dealer ${p.dp} pts a ream)</option>`).join('');
+const rs=n=>'₹'+Math.round(n).toLocaleString('en-IN');
+const pf=n=>Math.round(n).toLocaleString('en-IN');
+function calc(){const c=+$('i_c').value,j=+$('i_j').value,p=P.find(x=>x.id===$('i_p').value),v=+$('i_v').value;
+  $('o_c').textContent=c;$('o_j').textContent=j;
+  const jp=c*10*p.jp*12,dp=c*10*p.dp*12*j,cost=(p.jp+p.dp)*10*v;
+  $('res').innerHTML=`<div><b>${pf(jp)} pts</b><span>a jobber earns in a year = <b style="display:inline;font-size:inherit">${rs(jp*v)}</b></span></div>
+   <div><b>${pf(dp)} pts</b><span>the dealer earns from those jobbers in a year = <b style="display:inline;font-size:inherit">${rs(dp*v)}</b></span></div>
+   <div><b>₹${cost.toFixed(2)}</b><span>cost to ITC per carton, if every ream is scanned</span></div>
+   <div><b>${rs(cost*c*12*j)}</b><span>yearly reward cost for this dealer's network</span></div>`;
+  const cat=CS.CATALOG.slice().sort((a,b)=>a.price-b.price);const jr=jp*v;const can=cat.filter(x=>x.price<=jr);
+  $('buys').innerHTML=can.length?`In a year the jobber can redeem, for example, a <b>${can[can.length-1].brand} ${can[can.length-1].name.toLowerCase()}</b> (MRP ${rs(can[can.length-1].mrp)}), or take ${rs(jr)} to the bank.`:`In a year the jobber earns ${rs(jr)}: enough for e-gift cards or a bank transfer, and closer to a product with every carton.`}
+['i_c','i_j','i_p','i_v'].forEach(i=>$(i).addEventListener('input',calc));calc();
+}
+</script>
 </body>
 </html>

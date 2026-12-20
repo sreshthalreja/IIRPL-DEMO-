@@ -1,7 +1,7 @@
 /* Shared demo data and drawings for the Century Saathi prototype (app.html and store.html).
    All dealers, jobbers, prices and balances are fictional demo data. */
 (function(){
-const KEY='century-saathi-demo-v2';
+const KEY='century-saathi-demo-v3';
 
 const AREAS=[
   {a:'Karol Bagh',in:true,x:250,y:62},{a:'Rajouri Garden',in:true,x:170,y:100},{a:'Janakpuri',in:true,x:100,y:195},
@@ -77,14 +77,28 @@ function seed(){
   add('J1',{date:dayStr(8),kind:'redeem',desc:'Bank transfer to A/c xx4512',pts:-5000});
   add('D1',{date:dayStr(11),kind:'redeem',desc:'Amazon Pay e-gift card ₹500',pts:-5000});
   const orders=[
-    {id:'CS-24817',user:'J1',date:dayStr(18),items:[{id:'k2',qty:1}],pts:13990,status:3},
-    {id:'CS-25102',user:'D1',date:dayStr(9),items:[{id:'w2',qty:1}],pts:26490,status:2}
+    {id:'CS-24817',user:'J1',kind:'gift',date:dayStr(18),items:[{id:'k2',qty:1}],label:'Prestige electric kettle',pts:13990,stage:4,log:[[0,dayStr(18)],[1,dayStr(17)],[2,dayStr(17)],[3,dayStr(16)],[4,dayStr(13)]],pod:'Delivered to Ravi Kumar at the shop · OTP verified · photo on file'},
+    {id:'CS-25102',user:'D1',kind:'gift',date:dayStr(4),items:[{id:'w2',qty:1}],label:'Titan analogue watch',pts:26490,stage:3,log:[[0,dayStr(4)],[1,dayStr(3)],[2,dayStr(3)],[3,dayStr(2)]],awb:'DTDC D41827733'},
+    {id:'CS-25190',user:'J3',kind:'gift',date:dayStr(1),items:[{id:'h1',qty:1}],label:'Philips steam iron',pts:19490,stage:0,log:[[0,dayStr(1)]]},
+    {id:'CS-25201',user:'J4',kind:'voucher',date:dayStr(0),label:'Amazon Pay e-gift card ₹500',pts:5000,stage:0,log:[[0,dayStr(0)]]}
   ];
-  add('J1',{date:dayStr(18),kind:'redeem',desc:'Rewards store order CS-24817',pts:-13990});
-  add('D1',{date:dayStr(9),kind:'redeem',desc:'Rewards store order CS-25102',pts:-26490});
-  return {v:2,cfg:{val:0.10,welcome:100,min:500,promo:true},products:JSON.parse(JSON.stringify(PRODUCTS)),M,used:['QR-RM-77120','QR-CT-55821'],n:3000,seen:{},orders,user:'J1'};
+  add('J1',{date:dayStr(18),kind:'redeem',desc:'Order CS-24817 · Prestige electric kettle',pts:-13990});
+  add('D1',{date:dayStr(4),kind:'redeem',desc:'Order CS-25102 · Titan analogue watch',pts:-26490});
+  add('J3',{date:dayStr(1),kind:'redeem',desc:'Order CS-25190 · Philips steam iron',pts:-19490});
+  add('J4',{date:dayStr(0),kind:'redeem',desc:'Order CS-25201 · Amazon Pay e-gift card ₹500',pts:-5000});
+  const notes=[
+    {id:'N1',to:'all',date:dayStr(3),ch:'App · SMS · WhatsApp',title:'Double points on White Rose cartons',body:'All of this month, every White Rose carton you scan earns double points for you and your dealer.'},
+    {id:'N2',to:'jobbers',date:dayStr(10),ch:'App · WhatsApp',title:'Scan every ream, every time',body:'Each Century ream has a QR code inside the wrapper. Scan it to earn and to help your dealer earn too.'}
+  ];
+  const tasks=[
+    {id:'K1',member:'J5',reason:'KYC pending for 6 days',date:dayStr(1),status:'open'},
+    {id:'K2',member:'J2',reason:'No scans in the last 9 days',date:dayStr(0),status:'open'},
+    {id:'K3',member:'J1',reason:'Confirm delivery address for order CS-24817',date:dayStr(17),status:'done',outcome:'Address confirmed'}
+  ];
+  const sales=[{id:'S1',name:'Vikram Mehta',title:'Territory Sales Officer',market:REGION,mobile:'98100 55xxx'}];
+  return {v:3,cfg:{val:0.10,welcome:100,min:500,promo:true},products:JSON.parse(JSON.stringify(PRODUCTS)),M,used:['QR-RM-77120','QR-CT-55821'],n:3000,seen:{},orders,notes,tasks,sales,read:{},logged:{},user:'J1'};
 }
-function load(){try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&s.v===2&&s.M)return s}catch(e){}return seed()}
+function load(){try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&s.v===3&&s.M)return s}catch(e){}return seed()}
 function save(st){try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}}
 const bal=m=>m.ledger.filter(e=>e.status==='ok').reduce((s,e)=>s+e.pts,0);
 const held=m=>m.ledger.filter(e=>e.status==='review').reduce((s,e)=>s+e.pts,0);
@@ -127,5 +141,7 @@ function voucherArt(v,amt){return `<svg viewBox="0 0 160 100" role="img" aria-la
  <text x="14" y="52" font-family="Inter,Arial" font-size="10" fill="#fff" opacity=".85">E-gift card</text>
  ${amt?`<text x="14" y="86" font-family="Space Grotesk,Arial" font-weight="700" font-size="22" fill="#fff">₹${amt}</text>`:''}</svg>`}
 
-window.CS={KEY,AREAS,REGION,dayStr,fmtD,esc,P,RS,seed,load,save,bal,held,ream,art,voucherArt,CATALOG,VOUCHERS};
+const STAGES={gift:['Requested','Address confirmed','Verified','Dispatched','Delivered'],voucher:['Requested','Verified','Code sent'],bank:['Requested','Verified','Paid']};
+const inbox=(st,m)=>st.notes.filter(n=>n.to==='all'||n.to===m.id||(n.to==='jobbers'&&m.type==='jobber')||(n.to==='dealers'&&m.type==='dealer'));
+window.CS={KEY,STAGES,inbox,AREAS,REGION,dayStr,fmtD,esc,P,RS,seed,load,save,bal,held,ream,art,voucherArt,CATALOG,VOUCHERS};
 })();

@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Century Saathi – admin portal prototype</title>
+<meta name="claude:search" content="A working admin portal prototype for a copier paper dealer and jobber loyalty programme: dashboard, members and mapping, geo-fenced markets and held scans, a redemption pipeline from request to proof of delivery, notifications and call-centre tasks, the sales team view and scheme settings.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f4f6fb,#0a0d18);--ink:light-dark(#0b1220,#e8ecf8);--muted:light-dark(#4f5873,#a3acc6);--panel:light-dark(#ffffff,#131a2c);--line:light-dark(#e0e5f1,#26304a);--brand:#1240e0;--brand2:#0b2a9c;--ok:#0d8a4e;--warn:#b45309;--bad:#c62828;--soft:light-dark(#eef2ff,#1a2340)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:'Space Grotesk',Arial,sans-serif;margin:0;line-height:1.1}
+button,input,select,textarea{font:inherit}button{cursor:pointer}a{color:inherit}
+:focus-visible{outline:3px solid #ffb020;outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.top{background:var(--brand2);color:#fff}
+.top .in{padding:10px 18px;display:flex;flex-wrap:wrap;gap:10px 20px;align-items:center}
+.top h1{font-size:20px}.top p{margin:0;font-size:12.5px;opacity:.8}
+.top nav{display:flex;gap:8px;flex-wrap:wrap;margin-left:auto}
+.top nav a{background:rgba(255,255,255,.14);color:#fff;text-decoration:none;border-radius:999px;padding:8px 14px;font-weight:600;font-size:13.5px}
+.top nav a.on{background:#fff;color:var(--brand)}
+.top select{border:0;border-radius:10px;padding:8px 10px;background:rgba(255,255,255,.14);color:#fff;font-weight:600}
+.top select option{color:#0b1220}
+.by img{height:28px;background:#fff;border-radius:6px;padding:3px 6px;display:block}
+.layout{display:grid;grid-template-columns:230px minmax(0,1fr);min-height:calc(100vh - 60px)}
+@media(max-width:860px){.layout{grid-template-columns:minmax(0,1fr)}}
+.side{background:var(--panel);border-right:1px solid var(--line);padding:14px 10px}
+@media(max-width:860px){.side{display:flex;overflow-x:auto;gap:6px;border-right:0;border-bottom:1px solid var(--line);padding:8px}}
+.side a{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:11px 12px;border-radius:10px;text-decoration:none;font-weight:600;font-size:14px;color:var(--muted);white-space:nowrap}
+.side a.on{background:var(--soft);color:var(--brand)}
+.side a i{font-style:normal;background:#e11d48;color:#fff;border-radius:999px;font-size:11px;padding:1px 7px}
+.main{padding:22px 22px 60px}
+.pt{display:flex;justify-content:space-between;align-items:flex-end;gap:10px;flex-wrap:wrap;margin-bottom:16px}
+.pt h2{font-size:28px}.pt p{margin:4px 0 0;color:var(--muted)}
+.box{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:16px}
+.box h3{font-size:18px;margin-bottom:10px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:16px}
+.kpis div{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px}
+.kpis b{display:block;font-family:'Space Grotesk',sans-serif;font-size:28px;line-height:1.1}
+.kpis span{font-size:12.5px;color:var(--muted)}
+.g2{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:16px}
+.bars div{display:grid;grid-template-columns:150px minmax(0,1fr) 70px;gap:10px;align-items:center;margin-bottom:8px;font-size:13.5px}
+.bars i{display:block;height:14px;border-radius:7px;background:var(--brand);transition:width .6s}
+.bars em{font-style:normal;text-align:right;font-weight:600}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th,td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:middle}
+th{color:var(--muted);font-weight:600;font-size:12px}
+.scroll{overflow-x:auto}
+.chip{display:inline-block;font-size:11.5px;font-weight:600;border-radius:999px;padding:2px 9px;background:#e7f6ee;color:var(--ok)}
+.chip.w{background:#fff3e0;color:var(--warn)}.chip.b{background:#fdecea;color:var(--bad)}.chip.n{background:var(--soft);color:var(--brand)}
+.btn{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:10px;padding:8px 12px;font-weight:600;min-height:38px}
+.btn.p{background:var(--brand);border-color:var(--brand);color:#fff}.btn.ok{background:var(--ok);border-color:var(--ok);color:#fff}
+.kan{display:grid;grid-template-columns:repeat(5,minmax(200px,1fr));gap:12px;overflow-x:auto;padding-bottom:6px}
+.col{background:var(--soft);border-radius:14px;padding:10px;min-height:200px}
+.col h4{margin:2px 4px 10px;font-size:13.5px;display:flex;justify-content:space-between}
+.kc{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px;margin-bottom:10px;font-size:13px;animation:fin .35s ease-out}
+.kc b{display:block;font-size:13.5px}.kc small{color:var(--muted);display:block}
+.kc .btn{width:100%;margin-top:8px}
+@keyframes fin{from{opacity:0;transform:translateY(6px)}}
+.f{display:block;margin-bottom:12px}.f span{display:block;font-size:12.5px;font-weight:600;color:var(--muted);margin-bottom:4px}
+.f input,.f select,.f textarea,td input{width:100%;border:1px solid var(--line);border-radius:10px;padding:9px 10px;font-size:16px;background:var(--bg);color:var(--ink)}
+.chk{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:12px;font-size:14px}.chk input{width:18px;height:18px;vertical-align:-3px}
+.tpl{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.map svg{width:100%;height:auto;background:var(--bg);border-radius:12px;display:block}
+.map text{font:600 10px Inter,sans-serif;fill:var(--ink)}
+.lg{display:flex;flex-wrap:wrap;gap:14px;font-size:12px;color:var(--muted);margin-top:8px}.lg i{display:inline-block;width:10px;height:10px;margin-right:5px}
+.rule{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--line)}
+.rule b{display:block}.rule span{color:var(--muted);font-size:13.5px}
+.rule .n{flex:none;width:30px;height:30px;border-radius:9px;background:var(--soft);color:var(--brand);display:grid;place-items:center;font-weight:700}
+.ov{position:fixed;inset:0;background:rgba(8,12,30,.55);z-index:40;display:flex;align-items:center;justify-content:center;padding:16px}
+.dlg{background:var(--panel);border-radius:18px;width:min(520px,100%);padding:20px}
+.dlg h3{font-size:20px;margin-bottom:6px}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:24px;background:#0b1220;color:#fff;border-radius:14px;padding:12px 16px;font-size:14px;z-index:60;max-width:92vw}
+.sw{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.note{color:var(--muted);font-size:13px}
+</style>
+<header class="top"><div class="in">
+  <div><h1>Century Saathi · admin portal</h1><p>For ITC's marketing and sales teams and IIRPL programme operations. Fictional demo data.</p></div>
+  <select id="role" aria-label="Viewing as"><option>ITC marketing</option><option>IIRPL programme operations</option><option>ITC territory sales officer</option></select>
+  <nav><a href="index.html">Proposal</a><a href="app.html#loggedin">Partner app</a><a class="on" href="admin.html">Admin portal</a></nav>
+  <span class="by"><img src="iirpl-logo.png" alt="Innovative Incentives"></span>
+</div></header>
+<div class="layout"><nav class="side" id="side"></nav><main class="main" id="main"></main></div>
+<div id="ov"></div><div id="toast"></div>
+
+<script src="shared.js"></script>
+<script>
+{
+const {AREAS,REGION,dayStr,fmtD,esc,P,RS,bal,STAGES,CATALOG}=CS;
+let st=CS.load();
+const ui={tab:'dashboard',dlg:null};
+const R=n=>'₹'+(n*st.cfg.val).toLocaleString('en-IN',{maximumFractionDigits:0});
+const M=()=>Object.values(st.M);
+const jobbers=()=>M().filter(m=>m.type==='jobber'),dealers=()=>M().filter(m=>m.type==='dealer');
+const area=a=>AREAS.find(x=>x.a===a)||{in:false,x:0,y:0};
+const lastScan=m=>m.ledger.filter(e=>e.kind==='scan'&&e.status==='ok').map(e=>e.date).sort().pop();
+const daysSince=d=>d?Math.round((new Date(dayStr(0))-new Date(d))/864e5):null;
+const openOrders=()=>st.orders.filter(o=>o.stage<STAGES[o.kind].length-1);
+const TABS=[['dashboard','Dashboard'],['members','Members and mapping'],['markets','Markets and geo-fence'],['redemptions','Redemptions'],['engage','Engagement and call centre'],['sales','Sales team'],['scheme','Scheme and points']];
+
+function side(){const held=jobbers().flatMap(j=>j.ledger.filter(e=>e.status==='review')).length;const tasks=st.tasks.filter(t=>t.status==='open').length;
+  const badge={redemptions:openOrders().length,markets:held,engage:tasks};
+  document.getElementById('side').innerHTML=TABS.map(([k,l])=>`<a href="#${k}" class="${ui.tab===k?'on':''}">${l}${badge[k]?`<i>${badge[k]}</i>`:''}</a>`).join('')}
+
+const V={};
+V.dashboard=()=>{const js=jobbers(),ds=dealers().filter(d=>d.inRegion);
+  const scans=js.flatMap(j=>j.ledger.filter(e=>e.kind==='scan'&&e.status==='ok'));
+  const reams=scans.reduce((s,e)=>s+e.reams,0);
+  const issued=M().flatMap(m=>m.ledger).filter(e=>e.kind==='scan'&&e.status==='ok').reduce((s,e)=>s+e.pts,0);
+  const redeemed=-M().flatMap(m=>m.ledger).filter(e=>e.pts<0).reduce((s,e)=>s+e.pts,0);
+  const liab=M().reduce((s,m)=>s+Math.max(0,bal(m)),0);
+  const kyc=js.filter(j=>j.kyc==='verified').length,scanned=js.filter(j=>lastScan(j)).length,active=js.filter(j=>{const d=daysSince(lastScan(j));return d!==null&&d<=7}).length;
+  const fun=[['Jobbers mapped',js.length],['KYC done',kyc],['Scanned at least once',scanned],['Active in last 7 days',active]];
+  const byP=st.products.map(p=>({p,r:scans.filter(e=>e.prod===p.id).reduce((s,e)=>s+e.reams,0)}));const mx=Math.max(1,...byP.map(x=>x.r));
+  const dl=ds.map(d=>{const L=d.ledger.filter(e=>e.kind==='scan'&&e.status==='ok');return {d,r:L.reduce((s,e)=>s+e.reams,0),p:L.reduce((s,e)=>s+e.pts,0),j:js.filter(j=>j.dealers.includes(d.id)).length}}).sort((a,b)=>b.r-a.r);
+  return `<div class="pt"><div><h2>Programme dashboard</h2><p>${REGION} · pilot market</p></div></div>
+  <div class="kpis"><div><b>${js.length+ds.length}</b><span>Members (${ds.length} dealers, ${js.length} jobbers)</span></div><div><b>${P(reams)}</b><span>Reams scanned</span></div><div><b>${R(issued)}</b><span>Earned through scans</span></div><div><b>${R(redeemed)}</b><span>Redeemed by members</span></div><div><b>${R(liab)}</b><span>Open points liability</span></div><div><b>${openOrders().length}</b><span>Redemptions in progress</span></div></div>
+  <div class="g2"><div class="box"><h3>Jobber activation funnel</h3><div class="bars">${fun.map(([l,v])=>`<div><span>${l}</span><i style="width:${v/js.length*100}%"></i><em>${v}</em></div>`).join('')}</div><p class="note">The call centre works the gaps between each step: KYC, first scan and dormancy.</p></div>
+  <div class="box"><h3>Reams scanned by product</h3><div class="bars">${byP.map(x=>`<div><span><span class="sw" style="background:${x.p.col}"></span>${esc(x.p.name)}</span><i style="width:${x.r/mx*100}%;background:${x.p.col}"></i><em>${x.r}</em></div>`).join('')}</div></div></div>
+  <div class="box"><h3>Dealers by downstream pull</h3><div class="scroll"><table><thead><tr><th>Dealer</th><th>Area</th><th>Jobbers mapped</th><th>Reams scanned by their jobbers</th><th>Dealer points earned</th></tr></thead><tbody>
+  ${dl.map(x=>`<tr><td><b>${esc(x.d.name)}</b></td><td>${esc(x.d.area)}</td><td>${x.j}</td><td>${x.r}</td><td>${P(x.p)} (${R(x.p)})</td></tr>`).join('')}</tbody></table></div></div>`};
+
+V.members=()=>{const rows=M().filter(m=>m.inRegion).map(m=>{const ls=lastScan(m);const d=daysSince(ls);
+   return `<tr><td><b>${esc(m.name)}</b><br><small class="note">${esc(m.owner)} · +91 ${esc(m.mobile)}</small></td><td>${m.type==='dealer'?'Dealer':'Jobber'}</td><td>${esc(m.area)}</td>
+   <td>${m.type==='jobber'?m.dealers.map(x=>esc(st.M[x].name.split(' ')[0])).join(', '):jobbers().filter(j=>j.dealers.includes(m.id)).length+' jobbers'}</td>
+   <td>${m.kyc==='verified'?'<span class="chip">Verified</span>':`<button class="btn ok" data-act="kyc" data-id="${m.id}">Approve KYC</button>`}</td>
+   <td>${ls?fmtD(ls)+(d>7?` <span class="chip w">${d} days</span>`:''):'<span class="chip b">Never</span>'}</td><td>${P(bal(m))}</td></tr>`}).join('');
+  return `<div class="pt"><div><h2>Members and mapping</h2><p>Every dealer and jobber in the market, who they are linked to and how active they are.</p></div><button class="btn p" data-act="import">Import dealer master</button></div>
+  <div class="box"><div class="scroll"><table><thead><tr><th>Member</th><th>Role</th><th>Area</th><th>Mapped to</th><th>KYC</th><th>Last scan</th><th>Points</th></tr></thead><tbody>${rows}</tbody></table></div></div>
+  <div class="box"><h3>Mapping rules</h3>
+  <div class="rule"><span class="n">1</span><div><b>One market per member</b><span>Each dealer and jobber belongs to one geo-fenced market, set from ITC's dealer master and the shop's location at KYC.</span></div></div>
+  <div class="rule"><span class="n">2</span><div><b>Many dealers per jobber</b><span>A jobber can link to any dealer in the same market. At every scan, they pick which dealer they bought from.</span></div></div>
+  <div class="rule"><span class="n">3</span><div><b>Dealers recruit inside their market</b><span>Dealers and ITC's sales officers can add jobbers only for shops inside the market.</span></div></div></div>`};
+
+function map(){const js=jobbers(),ds=dealers();const J=j=>{const a=area(j.area);return {x:a.x+10,y:a.y+16}};
+  return `<svg viewBox="0 0 480 270" role="img" aria-label="Map of the market with dealers and jobbers">
+   <polygon points="40,40 290,30 310,120 260,250 30,250" fill="rgba(18,64,224,.10)" stroke="#1240e0" stroke-width="2" stroke-dasharray="6 4"/>
+   <text x="48" y="56">${REGION} (geo-fence)</text>
+   <polygon points="360,150 470,150 470,262 360,262" fill="rgba(198,40,40,.06)" stroke="#c62828" stroke-width="1.5" stroke-dasharray="4 4"/><text x="366" y="166">Noida market (not live)</text>
+   ${js.flatMap(j=>j.dealers.map(d=>{const a=J(j),b=area(st.M[d].area);return `<line x1="${a.x}" y1="${a.y}" x2="${b.x}" y2="${b.y}" stroke="#8aa0e8" stroke-width="1.2"/>`})).join('')}
+   ${ds.map(d=>{const a=area(d.area);return `<rect x="${a.x-7}" y="${a.y-7}" width="14" height="14" fill="${d.inRegion?'#1240e0':'#c62828'}"/><text x="${a.x+10}" y="${a.y+4}">${esc(d.name.split(' ')[0])}</text>`}).join('')}
+   ${js.map(j=>{const a=J(j);return `<circle cx="${a.x}" cy="${a.y}" r="6" fill="${j.kyc==='verified'?'#0d8a4e':'#b45309'}"/><text x="${a.x+9}" y="${a.y+4}">${esc(j.name.split(' ').slice(0,2).join(' '))}</text>`}).join('')}
+  </svg><div class="lg"><span><i style="background:#1240e0"></i>Dealer</span><span><i style="background:#c62828"></i>Dealer in another market</span><span><i style="background:#0d8a4e;border-radius:50%"></i>Jobber, active</span><span><i style="background:#b45309;border-radius:50%"></i>Jobber, KYC pending</span></div>`}
+V.markets=()=>{const pend=jobbers().flatMap(j=>j.ledger.filter(e=>e.status==='review').map(e=>({j,e})));
+  return `<div class="pt"><div><h2>Markets and geo-fence</h2><p>Markets are drawn with ITC. Every scan's location is checked against the member's market.</p></div></div>
+  <div class="g2"><div class="box map"><h3>${REGION}</h3>${map()}</div>
+  <div class="box"><h3>How the geo-fence works</h3>
+   <div class="rule"><span class="n">1</span><div><b>Draw the market</b><span>By districts, pin codes or a boundary on the map, agreed with ITC's sales team.</span></div></div>
+   <div class="rule"><span class="n">2</span><div><b>Tag every member</b><span>Shop location is captured at KYC and checked by the helpdesk.</span></div></div>
+   <div class="rule"><span class="n">3</span><div><b>Check every scan</b><span>Inside the market: points straight away. Outside: held here for review, never lost.</span></div></div>
+   <div class="rule"><span class="n">4</span><div><b>Spot leakage</b><span>Repeated scans outside the market show stock moving between markets, reported to ITC.</span></div></div></div></div>
+  <div class="box"><h3>Scans held for review</h3>${pend.map(({j,e})=>`<div class="rule"><span class="n">!</span><div style="flex:1"><b>${esc(j.name)} · ${esc(e.desc)}</b><span>Scanned in Noida Sector 18 · bought from ${esc(st.M[e.dealer].name)} · ${fmtD(e.date)}</span></div><div style="display:flex;gap:8px"><button class="btn ok" data-act="approve" data-t="${e.id}">Approve</button><button class="btn" data-act="reject" data-t="${e.id}">Reject</button></div></div>`).join('')||'<p class="note">Nothing waiting. In the partner app, try “Scan while in Noida” as a jobber.</p>'}</div>`};
+
+const NEXT={gift:['Call to confirm address','Verify and approve','Dispatch','Mark delivered'],voucher:['Verify','Send code'],bank:['Verify','Mark paid']};
+V.redemptions=()=>{const gifts=st.orders.filter(o=>o.kind==='gift');const others=st.orders.filter(o=>o.kind!=='gift').slice().reverse();
+  const col=i=>gifts.filter(o=>o.stage===i).slice().reverse().map(o=>{const m=st.M[o.user];return `<div class="kc"><b>${esc(o.label)}</b><small>${o.id} · ${esc(m.name)} · ${P(o.pts)} pts</small><small>${fmtD(o.log[o.log.length-1][1])}${o.awb?' · '+esc(o.awb):''}</small>${o.stage<4?`<button class="btn ${o.stage===0?'p':''}" data-act="adv" data-o="${o.id}">${NEXT.gift[o.stage]}</button>`:`<small style="color:var(--ok);margin-top:6px">${esc(o.pod||'Delivered')}</small>`}</div>`}).join('');
+  return `<div class="pt"><div><h2>Redemptions</h2><p>Every request is checked by a person before anything leaves the warehouse.</p></div></div>
+  <div class="box"><h3>Products</h3><div class="kan">${STAGES.gift.map((s,i)=>`<div class="col"><h4>${s}<span>${gifts.filter(o=>o.stage===i).length}</span></h4>${col(i)}</div>`).join('')}</div></div>
+  <div class="box"><h3>E-gift cards and bank transfers</h3><div class="scroll"><table><thead><tr><th>Request</th><th>Member</th><th>Points</th><th>Status</th><th></th></tr></thead><tbody>
+  ${others.map(o=>`<tr><td><b>${esc(o.label)}</b><br><small class="note">${o.id} · ${fmtD(o.date)}</small></td><td>${esc(st.M[o.user].name)}</td><td>${P(o.pts)}</td><td><span class="chip ${o.stage===STAGES[o.kind].length-1?'':'n'}">${STAGES[o.kind][o.stage]}</span></td><td>${o.stage<STAGES[o.kind].length-1?`<button class="btn p" data-act="adv" data-o="${o.id}">${NEXT[o.kind][o.stage]}</button>`:''}</td></tr>`).join('')}</tbody></table></div></div>
+  <div class="box"><h3>Service commitments</h3><div class="kpis" style="margin:0"><div><b>5 days</b><span>Dispatch of physical rewards</span></div><div><b>19,000</b><span>Pin codes served</span></div><div><b>97%</b><span>On-time fulfilment</span></div><div><b>3 checks</b><span>Before an e-gift card is released</span></div></div></div>`};
+
+const TPL=[['Scheme launch','Double points on White Rose','All month, every White Rose carton earns double points for you and your dealer.'],['Dormant nudge','We miss your scans','Scan your Century reams this week and earn. Your dealer earns too.'],['Tier push','You are close to Gold','Scan 10 more reams this month to reach Gold and earn more on every ream.'],['KYC reminder','Finish your KYC','Complete KYC to start earning points on every Century ream you buy.']];
+V.engage=()=>{const open=st.tasks.filter(t=>t.status==='open').slice().reverse(),done=st.tasks.filter(t=>t.status==='done').slice().reverse().slice(0,5);
+  const opts=M().filter(m=>m.inRegion).map(m=>`<option value="${m.id}">${esc(m.name)}</option>`).join('');
+  return `<div class="pt"><div><h2>Engagement and call centre</h2><p>Messages go out on the app, SMS and WhatsApp. The call centre follows up where a message isn't enough.</p></div></div>
+  <div class="g2"><div class="box"><h3>Send a notification</h3>
+   <div class="tpl">${TPL.map((t,i)=>`<button class="btn" data-act="tpl" data-i="${i}">${t[0]}</button>`).join('')}</div>
+   <label class="f"><span>Audience</span><select id="n_to"><option value="all">Everyone in ${REGION}</option><option value="jobbers">All jobbers</option><option value="dealers">All dealers</option><optgroup label="One member">${opts}</optgroup></select></label>
+   <div class="chk"><label><input type="checkbox" id="c_app" checked> App</label><label><input type="checkbox" id="c_sms" checked> SMS</label><label><input type="checkbox" id="c_wa" checked> WhatsApp</label></div>
+   <label class="f"><span>Title</span><input id="n_t" placeholder="Short headline"></label>
+   <label class="f"><span>Message</span><textarea id="n_b" rows="3" placeholder="What members should know or do"></textarea></label>
+   <button class="btn p" data-act="send">Send now</button> <span class="note">It lands in the partner app inbox straight away.</span></div>
+  <div class="box"><h3>Call-centre tasks <span class="chip w">${open.length} open</span></h3>
+   ${open.map(t=>{const m=st.M[t.member];return `<div class="rule"><span class="n">☎</span><div style="flex:1"><b>${esc(m?m.name:'')}</b><span>${esc(t.reason)} · ${fmtD(t.date)}</span></div><div style="display:flex;gap:6px;flex-wrap:wrap"><button class="btn ok" data-act="task" data-t="${t.id}" data-r="Done">Done</button><button class="btn" data-act="task" data-t="${t.id}" data-r="Call back">Call back</button></div></div>`}).join('')||'<p class="note">No open calls.</p>'}
+   ${done.length?`<p class="note" style="margin-top:10px">Recently closed: ${done.map(t=>esc((st.M[t.member]||{}).name||'')+' ('+esc(t.outcome||'done')+')').join(', ')}</p>`:''}</div></div>
+  <div class="box"><h3>Automatic triggers</h3>
+   <div class="rule"><span class="n">1</span><div><b>KYC not done in 3 days</b><span>Reminder by SMS and WhatsApp, then a call from the helpdesk.</span></div></div>
+   <div class="rule"><span class="n">2</span><div><b>No scan in 7 days</b><span>Nudge message. No scan in 14 days: a call, and the dealer and sales officer are told.</span></div></div>
+   <div class="rule"><span class="n">3</span><div><b>Close to the next tier</b><span>"10 more reams to Gold" message with what they would unlock.</span></div></div>
+   <div class="rule"><span class="n">4</span><div><b>Points unclaimed</b><span>Members with a balance they can redeem are called and shown what they can get.</span></div></div>
+   <div class="rule"><span class="n">5</span><div><b>Every redemption</b><span>Address confirmed on a call, status messages at each step, proof of delivery on the app.</span></div></div></div>`};
+
+V.sales=()=>{const so=st.sales[0];const js=jobbers();
+  const dorm=js.filter(j=>{const d=daysSince(lastScan(j));return d===null||d>7});
+  return `<div class="pt"><div><h2>Sales team</h2><p>ITC's sales officers see their market's activity and get a weekly brief on WhatsApp.</p></div><button class="btn p" data-act="brief">Send weekly brief to ${esc(so.name.split(' ')[0])}</button></div>
+  <div class="kpis"><div><b>${esc(so.name)}</b><span>${esc(so.title)} · ${esc(so.market)}</span></div><div><b>${dealers().filter(d=>d.inRegion).length}</b><span>Dealers in territory</span></div><div><b>${js.filter(j=>j.kyc==='verified').length}/${js.length}</b><span>Jobbers active / mapped</span></div><div><b>${dorm.length}</b><span>Jobbers to visit this week</span></div></div>
+  <div class="box"><h3>Visit list for this week</h3><div class="scroll"><table><thead><tr><th>Jobber</th><th>Area</th><th>Linked dealers</th><th>Why</th></tr></thead><tbody>
+  ${dorm.map(j=>{const d=daysSince(lastScan(j));return `<tr><td><b>${esc(j.name)}</b><br><small class="note">${esc(j.owner)}</small></td><td>${esc(j.area)}</td><td>${j.dealers.map(x=>esc(st.M[x].name)).join(', ')}</td><td>${j.kyc!=='verified'?'KYC pending':d===null?'Never scanned':'No scan in '+d+' days'}</td></tr>`}).join('')||'<tr><td colspan="4">Everyone is active.</td></tr>'}</tbody></table></div></div>
+  <div class="box"><h3>How the sales team stays in the loop</h3>
+   <div class="rule"><span class="n">1</span><div><b>Onboarding drive</b><span>Sales officers and dealers add jobbers on the app during market visits. The helpdesk completes KYC by phone.</span></div></div>
+   <div class="rule"><span class="n">2</span><div><b>Weekly brief</b><span>New jobbers, scans by dealer, dormant jobbers and pending KYC, sent on WhatsApp every Monday.</span></div></div>
+   <div class="rule"><span class="n">3</span><div><b>Escalations</b><span>When a jobber or dealer raises an issue the helpdesk can't close, the sales officer is told the same day.</span></div></div></div>`};
+
+V.scheme=()=>{const c=st.cfg;
+  return `<div class="pt"><div><h2>Scheme and points</h2><p>Set by ITC, run by IIRPL. Changes apply in the partner app straight away. Values here are placeholders.</p></div></div>
+  <div class="box"><div class="g2" style="gap:12px">
+   <label class="f"><span>Value of 1 point</span><select id="c_val">${[0.10,0.25,0.50,1].map(v=>`<option value="${v}" ${v===c.val?'selected':''}>₹${v.toFixed(2)}</option>`).join('')}</select></label>
+   <label class="f"><span>Welcome bonus (points)</span><input id="c_wel" type="number" min="0" step="10" value="${c.welcome}"></label>
+   <label class="f"><span>Minimum bank redemption (points)</span><input id="c_min" type="number" min="0" step="50" value="${c.min}"></label></div>
+  <div class="scroll"><table><thead><tr><th>Product</th><th>Jobber points per ream</th><th>Dealer points per ream</th><th>Jobber per carton</th><th>Dealer per carton</th><th>Cost to ITC per carton</th></tr></thead><tbody>
+  ${st.products.map(p=>`<tr><td><span class="sw" style="background:${p.col}"></span>${esc(p.name)}</td><td><input id="pj_${p.id}" type="number" min="0" value="${p.jp}" aria-label="${esc(p.name)} jobber points"></td><td><input id="pd_${p.id}" type="number" min="0" value="${p.dp}" aria-label="${esc(p.name)} dealer points"></td><td>${R(p.jp*10)}</td><td>${R(p.dp*10)}</td><td><b>${'₹'+((p.jp+p.dp)*10*c.val).toFixed(2)}</b>${c.promo&&p.id==='wr'?'<br><small class="note">₹'+((p.jp+p.dp)*20*c.val).toFixed(2)+' during the 2× scheme</small>':''}</td></tr>`).join('')}</tbody></table></div>
+  <label class="chk" style="margin-top:12px"><span><input type="checkbox" id="c_promo" ${c.promo?'checked':''}> Run scheme: double points on White Rose cartons</span></label></div>
+  <div class="box"><h3>Worked example</h3><p>A jobber buys one Century Star carton (10 reams) from Sharma Paper Traders and scans it.</p>
+   <div class="kpis" style="margin:0"><div><b>${P(st.products[0].jp*10)} pts</b><span>to the jobber = ${R(st.products[0].jp*10)}</span></div><div><b>${P(st.products[0].dp*10)} pts</b><span>to the dealer = ${R(st.products[0].dp*10)}</span></div><div><b>${'₹'+((st.products[0].jp+st.products[0].dp)*10*c.val).toFixed(2)}</b><span>total cost to ITC for the carton</span></div></div></div>`};
+
+function dlg(){const o=document.getElementById('ov');if(!ui.dlg){o.innerHTML='';return}o.innerHTML=`<div class="ov" data-act="close"><div class="dlg" data-stop>${ui.dlg}</div></div>`}
+function render(){side();document.getElementById('main').innerHTML=(V[ui.tab]||V.dashboard)();dlg();CS.save(st)}
+function toast(t){const e=document.getElementById('toast');e.innerHTML=`<div class="toast" role="status">${t}</div>`;clearTimeout(toast.t);toast.t=setTimeout(()=>e.innerHTML='',2800)}
+const note=(to,title,body)=>st.notes.push({id:'N'+(st.n++),to,date:dayStr(0),ch:'App · SMS',title,body});
+function advance(o,extra){o.stage++;o.log.push([o.stage,dayStr(0)]);const S2=STAGES[o.kind];const s=S2[o.stage];
+  if(o.kind==='gift'&&o.stage===1){const t=st.tasks.find(t=>t.order===o.id&&t.status==='open');if(t){t.status='done';t.outcome='Address confirmed'}}
+  if(o.kind==='gift'&&o.stage===3)o.awb=extra||'DTDC D'+(41800000+Math.floor(Math.random()*99999));
+  if(o.kind==='gift'&&o.stage===4)o.pod=extra||`Delivered to ${st.M[o.user].owner} at the shop · OTP verified · photo on file`;
+  if(o.kind==='voucher'&&o.stage===2)o.code='XXXX-XXXX-'+(1000+Math.floor(Math.random()*8999))+' · sent by SMS and email';
+  if(o.kind==='bank'&&o.stage===2)o.code='UTR N'+(2600000000+Math.floor(Math.random()*99999999));
+  const msg={1:o.kind==='gift'?'We confirmed your delivery address':'Your request is verified',2:o.kind==='gift'?'Your order is approved':o.kind==='voucher'?'Your e-gift card code is on its way':'Your bank transfer is done',3:'Your order is on its way',4:'Your order was delivered'}[o.stage];
+  note(o.user,`${o.id}: ${s}`,msg+(o.awb&&o.stage===3?' · '+o.awb:'')+'.');
+  toast(`${o.id} moved to “${s}”. ${st.M[o.user].name} was notified.`)}
+const A={
+  close(){ui.dlg=null;render()},
+  kyc(el){const j=st.M[el.dataset.id];j.kyc='verified';j.ledger.push({id:'T'+(st.n++),date:dayStr(0),kind:'bonus',desc:'Welcome bonus on KYC',pts:st.cfg.welcome,status:'ok'});st.tasks.forEach(t=>{if(t.member===j.id&&t.status==='open'&&/KYC/.test(t.reason)){t.status='done';t.outcome='KYC done'}});note(j.id,'Welcome to Century Saathi','Your KYC is approved and '+st.cfg.welcome+' welcome points are in your account.');render();toast(esc(j.name)+' is now active.')},
+  import(){toast('In the live programme, ITC’s dealer and retailer master is imported here and mapped to markets.')},
+  approve(el){M().forEach(m=>m.ledger.forEach(e=>{if(e.id===el.dataset.t)e.status='ok'}));render();toast('Approved. Points added for the jobber and the dealer.')},
+  reject(el){M().forEach(m=>m.ledger.forEach(e=>{if(e.id===el.dataset.t)e.status='rejected'}));render();toast('Rejected. The member is told why.')},
+  adv(el){const o=st.orders.find(x=>x.id===el.dataset.o);
+    if(o.kind==='gift'&&o.stage===0){const m=st.M[o.user];ui.dlg=`<h3>Call ${esc(m.owner)}</h3><p class="note">${o.id} · ${esc(o.label)}<br>+91 ${esc(m.mobile)}</p><label class="f"><span>Delivery address confirmed on the call</span><textarea id="d_addr" rows="3">${esc(m.addr||'')}</textarea></label><button class="btn p" data-act="advok" data-o="${o.id}">Address confirmed</button> <button class="btn" data-act="close">Cancel</button>`;dlg();return}
+    if(o.kind==='gift'&&o.stage===2){ui.dlg=`<h3>Dispatch ${o.id}</h3><label class="f"><span>Courier and AWB number</span><input id="d_x" value="DTDC D${41800000+Math.floor(Math.random()*99999)}"></label><button class="btn p" data-act="advok" data-o="${o.id}">Mark dispatched</button> <button class="btn" data-act="close">Cancel</button>`;dlg();return}
+    if(o.kind==='gift'&&o.stage===3){ui.dlg=`<h3>Proof of delivery · ${o.id}</h3><label class="f"><span>Delivery confirmed by</span><select id="d_x"><option>Delivered to ${esc(st.M[o.user].owner)} at the shop · OTP verified · photo on file</option><option>Delivered to shop staff · signed · photo on file</option></select></label><button class="btn ok" data-act="advok" data-o="${o.id}">Save proof of delivery</button> <button class="btn" data-act="close">Cancel</button>`;dlg();return}
+    advance(o);render()},
+  advok(el){const o=st.orders.find(x=>x.id===el.dataset.o);const x=document.getElementById('d_x');const a=document.getElementById('d_addr');if(a)st.M[o.user].addr=a.value;advance(o,x?x.value:undefined);ui.dlg=null;render()},
+  tpl(el){const t=TPL[+el.dataset.i];document.getElementById('n_t').value=t[1];document.getElementById('n_b').value=t[2];if(t[0]==='KYC reminder'||t[0]==='Dormant nudge')document.getElementById('n_to').value='jobbers'},
+  send(){const t=document.getElementById('n_t').value.trim(),b=document.getElementById('n_b').value.trim(),to=document.getElementById('n_to').value;
+    if(!t||!b){toast('Add a title and a message');return}
+    const ch=[['c_app','App'],['c_sms','SMS'],['c_wa','WhatsApp']].filter(([i])=>document.getElementById(i).checked).map(x=>x[1]).join(' · ')||'App';
+    st.notes.push({id:'N'+(st.n++),to,date:dayStr(0),ch,title:t,body:b});render();toast('Sent to '+(to==='all'?'everyone':to==='jobbers'?'all jobbers':to==='dealers'?'all dealers':esc(st.M[to].name))+' on '+ch+'.')},
+  task(el){const t=st.tasks.find(x=>x.id===el.dataset.t);if(el.dataset.r==='Done'){t.status='done';t.outcome='Done'}else{t.date=dayStr(0);t.reason=t.reason.replace(/ · call back.*$/,'')+' · call back tomorrow'}render()},
+  brief(){toast('Weekly brief sent to '+esc(st.sales[0].name)+' on WhatsApp: new jobbers, scans by dealer, visit list and pending KYC.')}
+};
+document.addEventListener('click',e=>{const a=e.target.closest('[data-act]');if(!a)return;
+  if(a.dataset.act==='close'&&a.classList.contains('ov')&&e.target!==a)return;
+  if(A[a.dataset.act]&&!a.disabled)A[a.dataset.act](a)});
+document.addEventListener('change',e=>{const id=e.target.id,c=st.cfg;
+  if(id==='role')return;
+  if(id==='c_promo'){c.promo=e.target.checked;setTimeout(render,0);return}
+  const v=parseFloat(e.target.value);if(isNaN(v)||v<0)return;
+  const mp={c_val:'val',c_wel:'welcome',c_min:'min'};if(mp[id]){c[mp[id]]=v;setTimeout(render,0);return}
+  const m=id.match(/^p([jd])_(\w+)$/);if(m){st.products.find(p=>p.id===m[2])[m[1]==='j'?'jp':'dp']=v;setTimeout(render,0)}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&ui.dlg){ui.dlg=null;dlg()}});
+function route(){const h=location.hash.slice(1);ui.tab=TABS.some(t=>t[0]===h)?h:'dashboard';render();scrollTo(0,0)}
+addEventListener('hashchange',route);
+addEventListener('storage',e=>{if(e.key===CS.KEY){st=CS.load();render()}});
+addEventListener('pageshow',()=>{const s=CS.load();if(JSON.stringify(s)!==JSON.stringify(st)){st=s;render()}});
+route();
+}
+</script>
+</body>
+</html>

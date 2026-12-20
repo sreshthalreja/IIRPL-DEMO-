@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Century Saathi – partner app prototype</title>
+<meta name="claude:search" content="A working click-through prototype of a dealer and printer/jobber loyalty app for copier paper. Switch between a jobber and a dealer, scan ream and carton QR codes, see points split between jobber and dealer, map dealers inside a geo-fenced market and redeem points. A side console changes point values per product and approves held scans.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#eef2ff,#0a0d18);--ink:light-dark(#0b1220,#e8ecf8);--muted:light-dark(#4a5470,#a3acc6);--panel:light-dark(#ffffff,#121829);--line:light-dark(#d5dcf0,#26304a);--brand:#1240e0;--brand2:#0b2a9c;--ok:#0d8a4e;--warn:#b45309;--bad:#c62828}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:'Space Grotesk',Arial,sans-serif;margin:0;line-height:1.1}
+button,input,select{font:inherit}button{cursor:pointer}a{color:inherit}
+:focus-visible{outline:3px solid #ffb020;outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{background:var(--brand);color:#fff;padding:14px 20px}
+.top .in{max-width:1240px;margin:auto;display:flex;flex-wrap:wrap;gap:10px 24px;align-items:center;justify-content:space-between}
+.top h1{font-size:clamp(20px,2.6vw,28px)}
+.top p{margin:2px 0 0;opacity:.85;font-size:13px}
+.top nav{display:flex;gap:8px;flex-wrap:wrap}
+.top nav a{background:rgba(255,255,255,.14);color:#fff;text-decoration:none;border-radius:999px;padding:9px 16px;font-weight:600;font-size:14px}
+.top nav a.on{background:#fff;color:var(--brand)}
+.by{display:flex;align-items:center;gap:10px}
+.by img{height:30px;background:#fff;border-radius:6px;padding:3px 6px}
+</style>
+<header class="top"><div class="in">
+  <div><h1>Century Saathi · partner app</h1><p>Working prototype for ITC PSPD copier paper. All dealers, jobbers and figures are fictional demo data.</p></div>
+  <nav><a href="index.html">Overview</a><a class="on" href="app.html">Partner app</a><a href="store.html">Rewards store</a></nav>
+  <div class="by"><span style="font-size:12px;opacity:.85">Built by</span><img src="iirpl-logo.png" alt="Innovative Incentives"></div>
+</div></header>
+
+<style>
+.wrap{max-width:1240px;margin:auto;padding:20px 16px 40px;display:grid;grid-template-columns:400px minmax(0,1fr);gap:24px;align-items:start}
+@media(max-width:900px){.wrap{grid-template-columns:minmax(0,1fr)}}
+.who{margin-bottom:12px}
+.who label{display:block;font-size:13px;color:var(--muted);margin-bottom:4px}
+.who select{width:100%;border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:12px;padding:11px 12px;font-size:16px;font-weight:600}
+.phone{width:min(380px,100%);margin:auto;height:790px;border-radius:44px;background:#0b0f1c;padding:12px;box-shadow:0 20px 50px rgba(10,20,60,.25)}
+.screen{position:relative;height:100%;border-radius:34px;overflow:hidden;background:#f4f6fb;color:#0b1220;display:flex;flex-direction:column;color-scheme:light}
+</style>
+<main class="wrap">
+  <section><div class="who" id="who"></div><div class="phone"><div class="screen" id="app"></div></div></section>
+  <section id="console"></section>
+</main>
+
+<style>
+.sb{display:flex;justify-content:space-between;padding:10px 22px 4px;font-size:12px;font-weight:600;color:#fff;background:var(--brand2)}
+.bar{background:var(--brand2);color:#fff;padding:6px 16px 14px;display:flex;align-items:center;gap:10px}
+.bar .t{flex:1}.bar .t b{display:block;font-family:'Space Grotesk',sans-serif;font-size:18px}.bar .t span{font-size:12px;opacity:.8}
+.ib{background:rgba(255,255,255,.14);border:0;color:#fff;width:38px;height:38px;border-radius:12px;display:grid;place-items:center;position:relative}
+.ib .dot{position:absolute;top:6px;right:7px;width:9px;height:9px;border-radius:50%;background:#ff5a4f;border:2px solid var(--brand2)}
+.body{flex:1;overflow-y:auto;padding:14px 14px 92px}
+.nav{position:absolute;left:0;right:0;bottom:0;background:#fff;border-top:1px solid #e1e6f2;display:flex;padding:6px 6px 14px;z-index:3}
+.nav button{flex:1;border:0;background:none;color:#5a6482;font-size:11px;display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 0;min-height:48px}
+.nav button.on{color:var(--brand)}
+.nav .fab,.nav .fab.on{flex:none;width:62px;height:62px;border-radius:50%;background:var(--brand);color:#fff;margin-top:-26px;box-shadow:0 6px 16px rgba(18,64,224,.4);justify-content:center}
+.card{background:#fff;border-radius:18px;padding:14px;margin-bottom:12px;box-shadow:0 1px 2px rgba(10,20,60,.06)}
+.wallet{background:linear-gradient(135deg,#1240e0,#0b2a9c);color:#fff;position:relative;overflow:hidden}
+.wallet::after{content:"";position:absolute;right:-40px;top:-40px;width:160px;height:160px;border-radius:50%;background:rgba(255,255,255,.08)}
+.wallet .big{font-family:'Space Grotesk',sans-serif;font-size:38px;font-weight:700;line-height:1}
+.wallet .rs{font-size:15px;opacity:.92;margin-top:4px}
+.wallet .row{display:flex;justify-content:space-between;margin-top:12px;font-size:12px;opacity:.92}
+.tierbar{height:6px;border-radius:3px;background:rgba(255,255,255,.25);margin-top:6px;overflow:hidden}.tierbar i{display:block;height:100%;background:#7ff0b8}
+.promo{display:flex;gap:10px;align-items:center;background:linear-gradient(120deg,#9f1239,#e11d48);color:#fff;border-radius:18px;padding:12px 14px;margin-bottom:12px}
+.promo b{font-family:'Space Grotesk',sans-serif;font-size:17px;display:block;line-height:1.15}
+.promo span{font-size:12px;opacity:.9}
+.promo svg{flex:none}
+.strip{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:4px;margin:0 -2px 12px}
+.strip .pc{flex:none;width:132px;scroll-snap-align:start;background:#fff;border-radius:16px;padding:10px;text-align:center}
+.strip .pc b{display:block;font-size:12.5px}.strip .pc span{font-size:11px;color:#5a6482}
+.h{font-weight:700;font-size:14px;margin:4px 2px 8px;display:flex;justify-content:space-between;align-items:center}
+.h a{font-weight:600;color:var(--brand);font-size:12px;cursor:pointer}
+.li{display:flex;gap:10px;align-items:center;padding:10px 0;border-top:1px solid #eef1f8}.li:first-child{border-top:0}
+.li .ic{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;background:#eef2ff;color:var(--brand);flex:none;font-weight:700;font-size:13px}
+.li .m{flex:1}.li .m b{display:block;font-size:13px}.li .m span{font-size:11.5px;color:#5a6482}
+.li .p{text-align:right;font-weight:700;font-size:13px}.li .p small{display:block;font-weight:500;color:#5a6482;font-size:11px}
+.plus{color:var(--ok)}.minus{color:#0b1220}.hold{color:var(--warn)}
+.chip{display:inline-flex;align-items:center;gap:5px;font-size:11.5px;font-weight:600;border-radius:999px;padding:3px 9px;background:#e7f6ee;color:var(--ok)}
+.chip.w{background:#fff3e0;color:var(--warn)}.chip.b{background:#fdecea;color:var(--bad)}.chip.n{background:#eef2ff;color:var(--brand)}.chip.r{background:#ffe4e6;color:#9f1239}
+.btn{display:block;width:100%;border:0;border-radius:14px;background:var(--brand);color:#fff;font-weight:700;padding:14px;min-height:48px;font-size:15px;text-align:center;text-decoration:none}
+.btn.ghost{background:#eef2ff;color:var(--brand)}.btn.red{background:#fdecea;color:var(--bad)}.btn:disabled{opacity:.45;cursor:not-allowed}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tile{background:#fff;border-radius:16px;padding:12px;border:0;text-align:left;color:#0b1220;min-height:72px}
+.tile b{display:block;font-size:20px;font-family:'Space Grotesk',sans-serif}.tile span{font-size:12px;color:#5a6482}
+.f{display:block;margin-bottom:12px}.f span{display:block;font-size:12px;font-weight:600;color:#5a6482;margin-bottom:4px}
+.f input,.f select{width:100%;border:1px solid #d5dcf0;border-radius:12px;padding:12px;font-size:16px;background:#fff;color:#0b1220}
+.otp{display:flex;gap:10px;justify-content:center;margin:14px 0}
+.otp input{width:52px;height:56px;text-align:center;font-size:22px;border:1px solid #c9d2ea;border-radius:12px;background:#fff;color:#0b1220}
+.cam{background:#0d1222;border-radius:20px;height:210px;position:relative;overflow:hidden;display:grid;place-items:center;margin-bottom:10px}
+.cam .fr{width:150px;height:150px;border:3px solid rgba(255,255,255,.9);border-radius:18px;position:relative}
+.cam .fr::after{content:"";position:absolute;left:8px;right:8px;height:2px;background:#4ade80;top:10%;animation:sweep 1.8s ease-in-out infinite alternate}
+@keyframes sweep{to{top:88%}}
+.cam .loc{position:absolute;bottom:10px;left:10px;right:10px;color:#fff;font-size:12px;background:rgba(255,255,255,.12);border-radius:10px;padding:7px 10px}
+.prodsel{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}
+.prodsel button{border:2px solid transparent;background:#fff;border-radius:14px;padding:8px;text-align:center;color:#0b1220;font-size:12px;font-weight:600}
+.prodsel button.on{border-color:var(--brand);box-shadow:0 0 0 2px rgba(18,64,224,.15)}
+.opt{display:flex;gap:10px;align-items:center;width:100%;border:1px solid #d5dcf0;background:#fff;border-radius:14px;padding:12px;margin-bottom:8px;text-align:left;color:#0b1220;min-height:52px}
+.opt.on{border-color:var(--brand);box-shadow:0 0 0 2px rgba(18,64,224,.2)}
+.opt .rd{width:20px;height:20px;border-radius:50%;border:2px solid #9aa6c8;flex:none}.opt.on .rd{border:6px solid var(--brand)}
+.opt .ic{width:40px;height:40px;border-radius:12px;background:#eef2ff;color:var(--brand);display:grid;place-items:center;flex:none}
+.screen .sm{border:1px solid #d5dcf0;background:#fff;color:#0b1220;border-radius:10px;padding:8px 12px;font-weight:600;min-height:40px}.screen .sm:disabled{opacity:.45}
+.screen .sm.pri{background:var(--brand);color:#fff;border-color:var(--brand)}
+.res{text-align:center;padding:8px 6px}
+.res .badge{width:78px;height:78px;border-radius:50%;margin:6px auto 10px;display:grid;place-items:center;background:#e7f6ee;color:var(--ok);animation:pop .45s ease-out}
+.res .badge.w{background:#fff3e0;color:var(--warn)}.res .badge.b{background:#fdecea;color:var(--bad)}
+@keyframes pop{from{transform:scale(.4);opacity:0}}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
+.split div{background:#fff;border-radius:14px;padding:12px}.split b{display:block;font-size:22px;font-family:'Space Grotesk',sans-serif}.split span{font-size:11.5px;color:#5a6482}
+.tabs{display:flex;background:#e6ebf7;border-radius:12px;padding:4px;margin-bottom:12px}
+.tabs button{flex:1;border:0;background:none;padding:9px 4px;border-radius:9px;font-weight:600;font-size:13px;color:#4a5470;min-height:40px}.tabs button.on{background:#fff;color:var(--brand)}
+.vg{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.vg button{border:0;background:#fff;border-radius:14px;padding:8px;text-align:left;color:#0b1220}
+.vg button svg{width:100%;height:auto;display:block;border-radius:10px}
+.vg button b{display:block;font-size:12.5px;margin-top:6px}.vg button span{font-size:11.5px;color:#5a6482}
+.storecta{display:flex;gap:12px;align-items:center;background:linear-gradient(120deg,#fff7ed,#ffedd5);border-radius:18px;padding:12px;margin-bottom:12px;text-decoration:none;color:#0b1220}
+.storecta .pics{display:flex;flex:none}.storecta .pics svg{width:44px;height:38px;background:#fff;border-radius:10px;margin-right:-8px;box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.storecta b{font-family:'Space Grotesk',sans-serif;font-size:16px;display:block}.storecta span{font-size:12px;color:#7c2d12}
+.modal{position:absolute;inset:0;background:rgba(8,12,30,.55);display:flex;align-items:flex-end;z-index:5}
+.sheet{background:#fff;width:100%;border-radius:24px 24px 0 0;padding:18px 16px 26px;animation:up .25s ease-out}
+@keyframes up{from{transform:translateY(40%);opacity:0}}
+.toast{position:absolute;left:14px;right:14px;top:84px;background:#0b1220;color:#fff;border-radius:14px;padding:12px 14px;font-size:13px;z-index:6;animation:up .25s ease-out}
+.note{font-size:12px;color:#5a6482;margin:6px 2px 12px}
+.login{flex:1;display:flex;flex-direction:column;justify-content:center;padding:22px;background:linear-gradient(180deg,#1240e0 0 44%,#f4f6fb 44%)}
+.login .logo{color:#fff;text-align:center;margin-bottom:14px}
+.login .logo b{font-family:'Space Grotesk',sans-serif;font-size:30px;display:block}.login .logo span{opacity:.85;font-size:13px}
+.login .reams{display:flex;justify-content:center;gap:0;margin-bottom:14px}.login .reams svg{margin:0 -4px}
+.empty{text-align:center;color:#5a6482;font-size:13px;padding:18px}
+</style>
+
+<style>
+.con{display:grid;gap:16px}
+.box{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px}
+.box h2{font-size:20px;margin-bottom:4px}.box .sub{color:var(--muted);font-size:13px;margin:0 0 12px}
+.set{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.set label{font-size:12.5px;font-weight:600;color:var(--muted)}
+.set input,.set select,td input{display:block;width:100%;margin-top:4px;border:1px solid var(--line);border-radius:10px;padding:8px 10px;font-size:16px;background:var(--bg);color:var(--ink)}
+.tog{display:flex;align-items:center;gap:10px;margin-top:12px;font-size:14px}
+.tog input{width:22px;height:22px}
+.mapw{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:14px}
+@media(max-width:640px){.mapw{grid-template-columns:minmax(0,1fr)}}
+.map svg{width:100%;height:auto;display:block;background:var(--bg);border-radius:12px}
+.map text{font:600 10px Inter,sans-serif;fill:var(--ink)}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:middle}
+th{color:var(--muted);font-weight:600;font-size:12px}
+.rv{display:flex;gap:8px;align-items:center;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.con .sm{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:10px;padding:8px 12px;font-weight:600;min-height:40px}
+.con .ap{background:var(--ok);border-color:var(--ok);color:#fff}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}
+.kpis div{background:var(--bg);border-radius:12px;padding:10px 12px}
+.kpis b{display:block;font-family:'Space Grotesk',sans-serif;font-size:24px}.kpis span{font-size:12px;color:var(--muted)}
+.lg{display:flex;flex-wrap:wrap;gap:14px;font-size:12px;color:var(--muted);margin-top:8px}
+.lg i{display:inline-block;width:10px;height:10px;margin-right:5px;vertical-align:-1px}
+.flow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:13px}
+.flow span{background:var(--bg);border-radius:10px;padding:8px 10px}.flow em{font-style:normal;color:var(--muted)}
+.sw{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+</style>
+
+<script src="shared.js"></script>
+<script>
+{
+const {AREAS,REGION,dayStr,fmtD,esc,P,RS,bal,held,ream}=CS;
+const IC={
+  home:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>',
+  list:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>',
+  gift:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="8" width="18" height="13" rx="1"/><path d="M12 8v13M3 12h18M12 8S10 3 7.5 3 5 6 7.5 8M12 8s2-5 4.5-5S19 6 16.5 8"/></svg>',
+  user:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 5-6 8-6s6.5 2 8 6"/></svg>',
+  qr:'<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3h6v6H3zM15 3h6v6h-6zM3 15h6v6H3zM15 15h2v2h-2zM19 19h2v2h-2zM15 19h2M19 15h2"/></svg>',
+  net:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="5" r="2.5"/><circle cx="5" cy="19" r="2.5"/><circle cx="19" cy="19" r="2.5"/><path d="M12 7.5v4M12 11.5l-6 5M12 11.5l6 5"/></svg>',
+  bell:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 8 3 8H3s3-1 3-8M10 20a2 2 0 0 0 4 0"/></svg>',
+  back:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M15 5l-7 7 7 7"/></svg>',
+  ok:'<svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M5 12.5l4.5 4.5L19 7"/></svg>',
+  hold:'<svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',
+  no:'<svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M6 6l12 12M18 6L6 18"/></svg>',
+  pin:'<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6a2.5 2.5 0 0 1 0 5.5z"/></svg>',
+  bank:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10l9-6 9 6M5 10v8M9.5 10v8M14.5 10v8M19 10v8M3 21h18"/></svg>',
+  plus:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 5v14M5 12h14"/></svg>',
+  star:'<svg width="40" height="40" viewBox="0 0 24 24" fill="#fde047"><path d="M12 2l3 6.5 7 .8-5.2 4.8 1.5 7L12 17.6 5.7 21.1l1.5-7L2 9.3l7-.8z"/></svg>'
+};
+
+let st=null;
+const ui={screen:'login',scan:null,tab:'bank',modal:null,toast:null,otpFor:null};
+const me=()=>st.M[st.user];
+const R=n=>'₹'+(n*st.cfg.val).toLocaleString('en-IN',{minimumFractionDigits:2,maximumFractionDigits:2});
+const prod=id=>st.products.find(p=>p.id===id);
+const earn=(p,reams,who)=>{const base=reams*p[who==='j'?'jp':'dp'];const bonus=(st.cfg.promo&&p.id==='wr'&&reams===10)?base:0;return {base,bonus,total:base+bonus}};
+const last30=m=>{const cut=dayStr(30);return m.ledger.filter(e=>e.kind==='scan'&&e.status==='ok'&&e.date>=cut)};
+const jobbersOf=d=>Object.values(st.M).filter(m=>m.type==='jobber'&&m.dealers.includes(d));
+const area=a=>AREAS.find(x=>x.a===a)||{in:false,x:0,y:0};
+const tierOf=m=>{const r=last30(m).reduce((s,e)=>s+e.reams,0);const t=m.type==='dealer'?[[0,'Silver',60],[60,'Gold',150],[150,'Platinum',null]]:[[0,'Silver',20],[20,'Gold',50],[50,'Platinum',null]];let c=t[0];t.forEach(x=>{if(r>=x[0])c=x});return {name:c[1],next:c[2],r,from:c[0]}};
+
+/* ---------- screens ---------- */
+function shell(title,sub,content,navKey,back){
+  const m=me();const unseen=(m.ledger.length-(st.seen[m.id]||0))>0;
+  const nav=m.type==='jobber'
+    ?[['home','Home',IC.home],['history','Points',IC.list],['scan','',IC.qr],['redeem','Redeem',IC.gift],['profile','Profile',IC.user]]
+    :[['home','Home',IC.home],['network','Jobbers',IC.net],['invite','',IC.plus],['redeem','Redeem',IC.gift],['profile','Profile',IC.user]];
+  return `<div class="sb"><span>9:41</span><span>4G ▮▮▮ 86%</span></div>
+  <div class="bar">${back?`<button class="ib" data-go="${back}" aria-label="Back">${IC.back}</button>`:''}
+   <div class="t"><b>${esc(title)}</b><span>${esc(sub)}</span></div>
+   <button class="ib" data-go="history" aria-label="Points history">${IC.bell}${unseen?'<i class="dot"></i>':''}</button></div>
+  <div class="body">${content}</div>
+  <nav class="nav">${nav.map(([k,l,i])=>`<button data-go="${k}" aria-label="${l||k}" class="${(navKey===k?'on ':'')+(l?'':'fab')}">${i}${l}</button>`).join('')}</nav>
+  ${ui.modal?ui.modal():''}${ui.toast?`<div class="toast" role="status">${ui.toast}</div>`:''}`;
+}
+const S={};
+S.login=()=>{const m=me();const reams=`<div class="reams">${st.products.slice(0,3).map(p=>ream(p,96)).join('')}</div>`;
+  const head=`<div class="logo"><b>Century Saathi</b><span>Rewards for Century copier paper partners</span></div>${reams}`;
+  if(ui.otpFor) return `<div class="login">${head}<div class="card"><h3 style="font-size:18px">Enter OTP</h3><p class="note">Sent by SMS to +91 ${esc(m.mobile.replace('xxx','341'))}. Demo OTP is 1234.</p>
+   <div class="otp">${[0,1,2,3].map(i=>`<input id="o${i}" inputmode="numeric" maxlength="1" aria-label="OTP digit ${i+1}">`).join('')}</div>
+   <button class="btn" data-act="verify">Verify and log in</button><p class="note" style="text-align:center">Resend OTP in 0:28</p></div></div>`;
+  return `<div class="login">${head}<div class="card"><h3 style="font-size:18px">Log in</h3><p class="note">Registered ${m.type==='dealer'?'dealer':'printer/jobber'} mobile number</p>
+  <label class="f"><span>Mobile number</span><input id="mob" value="+91 ${esc(m.mobile.replace('xxx','341'))}" inputmode="tel"></label>
+  <button class="btn" data-act="sendotp">Get OTP</button>
+  <p class="note" style="text-align:center">English · हिंदी · ਪੰਜਾਬੀ</p></div></div>`;
+};
+
+function wallet(m){const b=bal(m),h=held(m),t=tierOf(m);const pct=t.next?Math.min(100,(t.r-t.from)/(t.next-t.from)*100):100;
+  return `<div class="card wallet"><div style="font-size:12px;opacity:.85">Points balance</div><div class="big">${P(b)}</div>
+   <div class="rs">worth ${R(b)} · 1 point = ₹${st.cfg.val.toFixed(2)}</div>
+   ${h?`<div class="rs" style="font-size:12px">+ ${P(h)} points held for review</div>`:''}
+   <div class="row"><span>${t.name} member</span><span>${t.next?`${P(t.next-t.r)} reams to ${t.name==='Silver'?'Gold':'Platinum'}`:'Top tier'}</span></div>
+   <div class="tierbar"><i style="width:${pct}%"></i></div></div>`}
+const promo=()=>st.cfg.promo?`<div class="promo">${ream(prod('wr'),64)}<div><b>Double points on White Rose cartons</b><span>Every White Rose carton scanned this month earns 2× for you and your dealer.</span></div></div>`:'';
+const storeCta=()=>`<a class="storecta" href="store.html"><div class="pics">${['kettle','phone','dinner'].map(k=>CS.art(k)).join('')}</div><div><b>Rewards store</b><span>Dinner sets, phones, watches, e-vouchers and more</span></div></a>`;
+
+S.home=()=>{const m=me();
+  if(m.type==='jobber'){const ds=m.dealers.map(d=>st.M[d]);
+    return shell('Namaste, '+m.owner.split(' ')[0],m.name+' · '+m.area,wallet(m)+promo()+`
+    <div class="h">Earn on every Century ream</div>
+    <div class="strip">${st.products.map(p=>{const e=earn(p,1,'j');return `<div class="pc">${ream(p,104)}<b>${esc(p.name)}</b><span>${p.jp} pts a ream · ${R(p.jp)}</span></div>`}).join('')}</div>
+    <div class="grid2" style="margin-bottom:12px"><button class="tile" data-go="scan"><b>Scan QR</b><span>Ream or carton code</span></button><button class="tile" data-go="redeem"><b>${R(bal(m))}</b><span>Ready to redeem</span></button></div>
+    ${storeCta()}
+    <div class="card"><div class="h">My dealers <a data-go="dealers">Manage</a></div>${ds.map(d=>`<div class="li"><div class="ic">${d.name[0]}</div><div class="m"><b>${esc(d.name)}</b><span>${esc(d.area)} · ${REGION}</span></div><span class="chip">Linked</span></div>`).join('')}</div>
+    <div class="card"><div class="h">Recent activity <a data-go="history">See all</a></div>${rows(m,4)}</div>`,'home');
+  }
+  const js=jobbersOf(m.id);const L=last30(m);const fromJ=L.reduce((s,e)=>s+e.pts,0);
+  const top=js.map(j=>{const E=L.filter(e=>e.jobber===j.id);return {j,r:E.reduce((s,e)=>s+e.reams,0),p:E.reduce((s,e)=>s+e.pts,0)}}).sort((a,b)=>b.r-a.r);
+  return shell('Namaste, '+m.owner.split(' ')[0],m.name+' · '+m.area,wallet(m)+promo()+`
+   <div class="grid2" style="margin-bottom:12px"><div class="tile"><b>${P(fromJ)}</b><span>Points from your jobbers, last 30 days</span></div>
+   <div class="tile"><b>${js.filter(j=>j.kyc==='verified').length}/${js.length}</b><span>Jobbers active / mapped</span></div></div>
+   <div class="card"><div class="h">How you earn</div><div class="note" style="margin:0">Every time a jobber mapped to you scans Century paper bought from you, you earn too. For example, a Century Star carton earns you <b>${P(prod('star').dp*10)} points (${R(prod('star').dp*10)})</b>. No scanning needed on your side.</div></div>
+   ${storeCta()}
+   <div class="card"><div class="h">Top jobbers this month <a data-go="network">All</a></div>
+   ${top.slice(0,4).map(x=>`<div class="li"><div class="ic">${x.j.name[0]}</div><div class="m"><b>${esc(x.j.name)}</b><span>${esc(x.j.area)} · ${x.r} reams via you</span></div><div class="p plus">+${P(x.p)}<small>pts</small></div></div>`).join('')||'<div class="empty">No jobbers yet</div>'}</div>
+   <div class="card"><div class="h">Recent activity <a data-go="history">See all</a></div>${rows(m,4)}</div>`,'home');
+};
+
+function rows(m,lim){const L=[...m.ledger].sort((a,b)=>b.date.localeCompare(a.date)||b.id.localeCompare(a.id)).slice(0,lim||999);
+  if(!L.length) return '<div class="empty">No activity yet</div>';
+  return L.map(e=>{const cls=e.status==='review'?'hold':e.status==='rejected'?'minus':e.pts>=0?'plus':'minus';
+    const who=e.dealer?'Bought from '+st.M[e.dealer].name:'';
+    const tag=e.status==='review'?' <span class="chip w">Held for review</span>':e.status==='rejected'?' <span class="chip b">Rejected</span>':e.bonus?' <span class="chip r">2× scheme</span>':'';
+    return `<div class="li"><div class="ic">${e.kind==='scan'?'QR':e.kind==='redeem'?'₹':'★'}</div><div class="m"><b>${esc(e.desc)}</b><span>${fmtD(e.date)}${who?' · '+esc(who):''}</span>${tag}</div>
+    <div class="p ${cls}">${e.pts>0?'+':''}${P(e.pts)}<small>${R(Math.abs(e.pts))}</small></div></div>`}).join('');}
+
+S.history=()=>{const m=me();st.seen[m.id]=m.ledger.length;const b=bal(m);
+  const earned=m.ledger.filter(e=>e.pts>0&&e.status==='ok').reduce((s,e)=>s+e.pts,0);
+  const spent=-m.ledger.filter(e=>e.pts<0).reduce((s,e)=>s+e.pts,0);
+  return shell('Points history',P(b)+' points · '+R(b),`<div class="grid2" style="margin-bottom:12px"><div class="tile"><b>${P(earned)}</b><span>Earned · ${R(earned)}</span></div><div class="tile"><b>${P(spent)}</b><span>Redeemed · ${R(spent)}</span></div></div><div class="card">${rows(m)}</div>`,'history');
+};
+
+S.scan=()=>{const m=me();ui.sp=ui.sp||'star';const p=prod(ui.sp);const c=earn(p,10,'j');
+  return shell('Scan QR','Point the camera at the code on the ream or carton',`
+   <div class="cam"><div class="fr"></div><div class="loc">${IC.pin} ${esc(m.area)} · <b>inside ${REGION}</b></div></div>
+   <p class="note" style="margin-top:0">Demo: choose the pack the camera reads.</p>
+   <div class="prodsel">${st.products.map(x=>`<button class="${x.id===ui.sp?'on':''}" data-act="sp" data-p="${x.id}">${ream(x,90)}<br>${esc(x.name)}</button>`).join('')}</div>
+   <button class="opt" data-act="doscan" data-k="ream"><span class="ic">${IC.qr}</span><span><b>Ream QR · ${esc(p.name)}</b><br><small>1 ream · ${earn(p,1,'j').total} pts to you</small></span></button>
+   <button class="opt" data-act="doscan" data-k="carton"><span class="ic">${IC.qr}</span><span><b>Carton QR · ${esc(p.name)}</b><br><small>10 reams · ${P(c.total)} pts to you${c.bonus?' (2× scheme)':''}</small></span></button>
+   <button class="opt" data-act="doscan" data-k="dup"><span class="ic">${IC.qr}</span><span><b>A code that was already scanned</b><br><small>Shows duplicate protection</small></span></button>
+   <button class="opt" data-act="doscan" data-k="out"><span class="ic">${IC.pin}</span><span><b>Scan while in Noida (outside the market)</b><br><small>Shows the geo-fence check</small></span></button>`,'scan');
+};
+
+S.pick=()=>{const m=me(),c=ui.scan,p=prod(c.prod);const ej=earn(p,c.reams,'j'),ed=earn(p,c.reams,'d');
+  return shell('Bought from?',p.name+' · '+c.reams+(c.reams>1?' reams':' ream'),`
+   <div class="card" style="display:flex;gap:12px;align-items:center">${ream(p,90)}<div><b>${esc(p.name)}</b><div class="note" style="margin:2px 0">${esc(p.sub)}<br>Code ${c.code}</div></div></div>
+   <div class="card"><div class="note" style="margin:0 0 10px">Which dealer did you buy this from? Only your linked dealers inside ${REGION} are shown.</div>
+   ${m.dealers.map(d=>{const D=st.M[d];return `<button class="opt ${c.dealer===d?'on':''}" data-act="pickd" data-d="${d}"><span class="rd"></span><span><b>${esc(D.name)}</b><br><small>${esc(D.area)}</small></span></button>`}).join('')}
+   <a class="note" data-go="dealers" style="display:block;color:var(--brand);font-weight:600;cursor:pointer">+ Link another dealer</a></div>
+   <div class="split"><div><span>You earn</span><b class="plus">+${P(ej.total)}</b><span>${R(ej.total)}${ej.bonus?' incl. 2× scheme':''}</span></div><div><span>Your dealer earns</span><b style="color:var(--brand)">+${P(ed.total)}</b><span>${R(ed.total)}</span></div></div>
+   <button class="btn" data-act="confirm" ${c.dealer?'':'disabled'}>Confirm scan</button>`,'scan','scan');
+};
+
+S.result=()=>{const c=ui.scan,m=me();
+  if(c.kind==='dup') return shell('Scan result','',`<div class="res"><div class="badge b">${IC.no}</div><h3>Code already used</h3><p class="note">${c.code} was scanned on ${fmtD(dayStr(6))}. Each QR code works only once, so no points were added.</p></div><button class="btn ghost" data-go="scan">Scan another code</button>`,'scan');
+  const D=st.M[c.dealer],p=prod(c.prod);const ej=earn(p,c.reams,'j'),ed=earn(p,c.reams,'d');
+  if(c.kind==='out') return shell('Scan result','',`<div class="res"><div class="badge w">${IC.hold}</div><h3>Held for review</h3><p class="note">This ${esc(p.name)} code was scanned in Noida Sector 18, outside your market (${REGION}). Your ${P(ej.total)} points and ${esc(D.name)}'s ${P(ed.total)} points will be added once the programme team approves it.</p></div>
+   <button class="btn ghost" data-go="history">View in points history</button><p class="note" style="text-align:center">Approve or reject it in the programme console.</p>`,'scan');
+  return shell('Scan result','',`<div class="res"><div class="badge">${IC.ok}</div><h3>${P(ej.total)} points added</h3><p class="note">${esc(p.name)} · ${c.reams} ${c.reams>1?'reams':'ream'} · bought from ${esc(D.name)}</p>${ej.bonus?'<span class="chip r">White Rose double points applied</span>':''}</div>
+   <div class="split"><div><span>You</span><b class="plus">+${P(ej.total)}</b><span>${R(ej.total)}</span></div><div><span>${esc(D.name)}</span><b style="color:var(--brand)">+${P(ed.total)}</b><span>${R(ed.total)}</span></div></div>
+   <div class="card"><div class="li"><div class="m"><b>New balance</b><span>${R(bal(m))}</span></div><div class="p plus">${P(bal(m))}<small>points</small></div></div></div>
+   <button class="btn" data-go="scan">Scan next code</button><div style="height:8px"></div><button class="btn ghost" data-go="home">Done</button>`,'scan');
+};
+
+S.dealers=()=>{const m=me();const all=Object.values(st.M).filter(x=>x.type==='dealer');
+  return shell('My dealers','Buy from any dealer inside '+REGION,`<div class="card">${all.map(d=>{const linked=m.dealers.includes(d.id);
+   return `<div class="li"><div class="ic">${d.name[0]}</div><div class="m"><b>${esc(d.name)}</b><span>${esc(d.area)} · ${d.inRegion?REGION:'outside your market'}</span></div>
+   ${linked?`<button class="sm" data-act="unlink" data-d="${d.id}" ${m.dealers.length<2?'disabled':''}>Unlink</button>`:d.inRegion?`<button class="sm pri" data-act="link" data-d="${d.id}">Link</button>`:'<span class="chip b">Outside market</span>'}</div>`}).join('')}</div>
+   <p class="note">Dealers can only be linked inside the same geo-fenced market. Each scan's dealer points go to the dealer picked at the time of scanning.</p>`,'home','home');
+};
+
+S.redeem=()=>{const m=me(),b=bal(m),t=ui.tab;let c='';
+  if(t==='bank') c=`<div class="card"><div class="li"><div class="ic">${IC.bank}</div><div class="m"><b>Bank transfer</b><span>A/c xx4512 · verified · UPI also available</span></div></div>
+    <label class="f" style="margin-top:8px"><span>Points to redeem (minimum ${P(st.cfg.min)})</span><input id="rp" type="number" inputmode="numeric" min="${st.cfg.min}" step="10" value="${Math.max(st.cfg.min,Math.floor(Math.min(b,5000)/10)*10)}"></label>
+    <div class="note" id="rpv"></div><button class="btn" data-act="bank">Transfer to bank</button>
+    <p class="note">Paid at full value: 1 point = ₹${st.cfg.val.toFixed(2)}. TDS handled by the programme where applicable.</p></div>`;
+  if(t==='vouch') c=`<div class="vg">${CS.VOUCHERS.map(v=>`<button data-act="vouch" data-v="${v.id}">${CS.voucherArt(v)}<b>${esc(v.brand)}</b><span>From ₹${v.d[0]}</span></button>`).join('')}</div>`;
+  return shell('Redeem',P(b)+' points · '+R(b),storeCta()+`<div class="tabs">${[['bank','Bank / UPI'],['vouch','E-vouchers']].map(([k,l])=>`<button class="${t===k?'on':''}" data-tab="${k}">${l}</button>`).join('')}</div>${c}`,'redeem');
+};
+
+S.network=()=>{const m=me();const js=jobbersOf(m.id);const L=last30(m);
+  return shell('My jobbers',js.length+' mapped in '+REGION,`${js.map(j=>{const E=L.filter(e=>e.jobber===j.id);const r=E.reduce((s,e)=>s+e.reams,0),pp=E.reduce((s,e)=>s+e.pts,0);
+   return `<div class="card"><div class="li"><div class="ic">${j.name[0]}</div><div class="m"><b>${esc(j.name)}</b><span>${esc(j.owner)} · ${esc(j.area)}</span></div>${j.kyc==='verified'?'<span class="chip">Active</span>':'<span class="chip w">KYC pending</span>'}</div>
+   <div class="grid2"><div class="tile" style="background:#f4f6fb"><b>${r}</b><span>Reams bought via you, 30 days</span></div><div class="tile" style="background:#f4f6fb"><b class="plus">+${P(pp)}</b><span>Your points from them</span></div></div>
+   ${j.kyc!=='verified'?'<p class="note">Remind them to finish KYC so both of you start earning.</p>':(r===0?'<p class="note">No scans via you in 30 days: worth a visit.</p>':'')}</div>`}).join('')||'<div class="empty">No jobbers mapped yet</div>'}
+   <button class="btn" data-go="invite">Add a jobber</button>`,'network');
+};
+
+S.invite=()=>shell('Add a jobber','They get '+st.cfg.welcome+' welcome points after KYC',`<div class="card">
+  <label class="f"><span>Shop name</span><input id="iv_shop" placeholder="e.g. Laxmi Xerox Centre"></label>
+  <label class="f"><span>Owner name</span><input id="iv_name" placeholder="Full name"></label>
+  <label class="f"><span>Mobile number</span><input id="iv_mob" inputmode="tel" placeholder="10-digit mobile"></label>
+  <label class="f"><span>Shop location</span><select id="iv_area">${AREAS.map(a=>`<option>${a.a}</option>`).join('')}</select></label>
+  <button class="btn" data-act="invite">Send invite by SMS</button>
+  <p class="note">The jobber is mapped to you and to the market their shop is in. Shops outside ${REGION} can't be added.</p></div>`,'invite');
+
+S.profile=()=>{const m=me();const t=tierOf(m);
+  return shell('Profile',m.name,`<div class="card"><div class="li"><div class="ic">${m.name[0]}</div><div class="m"><b>${esc(m.owner)}</b><span>${esc(m.name)}</span></div><span class="chip ${m.kyc==='verified'?'':'w'}">KYC ${m.kyc}</span></div>
+   <div class="li"><div class="m"><b>Role</b><span>${m.type==='dealer'?'Dealer':'Printer / jobber'}</span></div></div>
+   <div class="li"><div class="m"><b>Market</b><span>${REGION} · ${esc(m.area)}</span></div><span class="chip n">${IC.pin} Geo-fenced</span></div>
+   <div class="li"><div class="m"><b>Tier</b><span>${t.name} · based on reams in the last 30 days</span></div></div>
+   <div class="li"><div class="m"><b>Shop address</b><span>${esc(m.addr||'')}</span></div></div>
+   ${m.type==='jobber'?`<div class="li"><div class="m"><b>Linked dealers</b><span>${m.dealers.map(d=>esc(st.M[d].name)).join(', ')}</span></div><button class="sm" data-go="dealers">Edit</button></div>`:''}
+   <div class="li"><div class="m"><b>Help</b><span>Call or WhatsApp the programme helpdesk</span></div></div></div>
+   <button class="btn red" data-act="logout">Log out</button>`,'profile');
+};
+
+/* ---------- console ---------- */
+function renderConsole(){
+  const c=st.cfg;const M=Object.values(st.M);
+  const js=M.filter(m=>m.type==='jobber'),ds=M.filter(m=>m.type==='dealer');
+  const ok=js.flatMap(j=>j.ledger.filter(e=>e.kind==='scan'&&e.status==='ok'));
+  const reams=ok.reduce((s,e)=>s+e.reams,0);
+  const issued=M.flatMap(m=>m.ledger).filter(e=>e.kind==='scan'&&e.status==='ok').reduce((s,e)=>s+e.pts,0);
+  const liab=M.reduce((s,m)=>s+bal(m),0);
+  const pend=js.flatMap(j=>j.ledger.filter(e=>e.status==='review').map(e=>({j,e})));
+  const J=j=>{const a=area(j.area);return {x:a.x+10,y:a.y+16}};
+  const map=`<svg viewBox="0 0 480 270" role="img" aria-label="Map of the geo-fenced market with dealers and jobbers">
+   <polygon points="40,40 290,30 310,120 260,250 30,250" fill="rgba(18,64,224,.10)" stroke="#1240e0" stroke-width="2" stroke-dasharray="6 4"/>
+   <text x="48" y="56">${REGION} (geo-fence)</text>
+   ${js.flatMap(j=>j.dealers.map(d=>{const a=J(j),b=area(st.M[d].area);return `<line x1="${a.x}" y1="${a.y}" x2="${b.x}" y2="${b.y}" stroke="#8aa0e8" stroke-width="1.2"/>`})).join('')}
+   ${ds.map(d=>{const a=area(d.area);return `<rect x="${a.x-7}" y="${a.y-7}" width="14" height="14" fill="${d.inRegion?'#1240e0':'#c62828'}"/><text x="${a.x+10}" y="${a.y+4}">${esc(d.name.split(' ')[0])}</text>`}).join('')}
+   ${js.map(j=>{const a=J(j);return `<circle cx="${a.x}" cy="${a.y}" r="6" fill="${j.kyc==='verified'?'#0d8a4e':'#b45309'}"/><text x="${a.x+9}" y="${a.y+4}">${esc(j.name.split(' ').slice(0,2).join(' '))}</text>`}).join('')}
+  </svg><div class="lg"><span><i style="background:#1240e0"></i>Dealer in market</span><span><i style="background:#c62828"></i>Dealer outside market</span><span><i style="background:#0d8a4e;border-radius:50%"></i>Jobber, active</span><span><i style="background:#b45309;border-radius:50%"></i>Jobber, KYC pending</span></div>`;
+  document.getElementById('console').innerHTML=`<div class="con">
+  <div class="box"><h2>Programme console</h2><p class="sub">What ITC and the programme team see. Change any value and the app updates straight away. These values are placeholders until ITC confirms its budget.</p>
+   <div class="set">
+    <label>Value of 1 point<select id="c_val">${[0.10,0.25,0.50,1].map(v=>`<option value="${v}" ${v===c.val?'selected':''}>₹${v.toFixed(2)}</option>`).join('')}</select></label>
+    <label>Welcome bonus (points)<input id="c_wel" type="number" min="0" step="10" value="${c.welcome}"></label>
+    <label>Minimum bank redemption (points)<input id="c_min" type="number" min="0" step="50" value="${c.min}"></label>
+   </div>
+   <table style="margin-top:14px"><thead><tr><th>Product</th><th>Jobber pts / ream</th><th>Dealer pts / ream</th><th>Cost per carton</th></tr></thead><tbody>
+   ${st.products.map(p=>`<tr><td><span class="sw" style="background:${p.col}"></span>${esc(p.name)}</td><td><input id="pj_${p.id}" type="number" min="0" step="1" value="${p.jp}" aria-label="${esc(p.name)} jobber points"></td><td><input id="pd_${p.id}" type="number" min="0" step="1" value="${p.dp}" aria-label="${esc(p.name)} dealer points"></td><td><b>${R((p.jp+p.dp)*10)}</b>${c.promo&&p.id==='wr'?'<br><small style="color:var(--muted)">'+R((p.jp+p.dp)*20)+' with 2×</small>':''}</td></tr>`).join('')}
+   </tbody></table>
+   <label class="tog"><input type="checkbox" id="c_promo" ${c.promo?'checked':''}> Run scheme: double points on White Rose cartons</label></div>
+  <div class="box"><h2>How a scan pays out</h2><div class="flow"><span>Jobber scans a ream or carton QR</span><em>→</em><span>Code checked: genuine and unused</span><em>→</em><span>Location checked against the geo-fence</span><em>→</em><span>Jobber picks the dealer it was bought from</span><em>→</em><span>Jobber and dealer both earn, per product</span></div></div>
+  <div class="box"><h2>Network and live activity</h2><p class="sub">Fictional demo data</p>
+   <div class="kpis"><div><b>${js.length}</b><span>Jobbers mapped</span></div><div><b>${ds.filter(d=>d.inRegion).length}</b><span>Dealers in market</span></div><div><b>${P(reams)}</b><span>Reams scanned</span></div><div><b>${R(issued)}</b><span>Points earned from scans</span></div><div><b>${R(liab)}</b><span>Open points liability</span></div><div><b>${st.orders.length}</b><span>Store orders</span></div></div></div>
+  <div class="box"><h2>Geo-fenced market and mapping</h2><div class="mapw"><div class="map">${map}</div>
+   <div><table><thead><tr><th>Jobber</th><th>Linked dealers</th><th>Status</th></tr></thead><tbody>
+   ${js.map(j=>`<tr><td>${esc(j.name)}</td><td>${j.dealers.map(d=>esc(st.M[d].name.split(' ')[0])).join(', ')}</td><td>${j.kyc==='verified'?'Active':`<button class="sm" data-act="kyc" data-j="${j.id}">Approve KYC</button>`}</td></tr>`).join('')}
+   </tbody></table></div></div></div>
+  <div class="box"><h2>Scans held for review</h2><p class="sub">Scans made outside the geo-fence wait here instead of being rejected, so genuine cross-market purchases aren't lost.</p>
+   ${pend.map(({j,e})=>`<div class="rv"><div><b>${esc(j.name)}</b> · ${esc(e.desc)} · bought from ${esc(st.M[e.dealer].name)}<br><small style="color:var(--muted)">Scanned in Noida Sector 18 · ${fmtD(e.date)}</small></div><div style="display:flex;gap:8px"><button class="sm ap" data-act="approve" data-t="${e.id}">Approve</button><button class="sm" data-act="reject" data-t="${e.id}">Reject</button></div></div>`).join('')||'<p class="sub" style="margin:0">Nothing waiting. Try “Scan while in Noida” in the jobber app.</p>'}</div>
+  <div class="box" style="display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap"><span class="sub" style="margin:0">Reset puts every balance, scan, order and setting back to the start.</span><button class="sm" data-act="reset">Reset demo</button></div>
+  </div>`;
+}
+
+function renderWho(){
+  const M=Object.values(st.M).filter(m=>m.inRegion);
+  const grp=t=>M.filter(m=>m.type===t).map(m=>`<option value="${m.id}" ${st.user===m.id?'selected':''}>${esc(m.name)} · ${esc(m.area)}</option>`).join('');
+  document.getElementById('who').innerHTML=`<label for="whosel">View the app as</label><select id="whosel"><optgroup label="Printers / jobbers">${grp('jobber')}</optgroup><optgroup label="Dealers">${grp('dealer')}</optgroup></select>`;
+}
+
+function render(){
+  renderWho();
+  const s=st.logged[st.user]?ui.screen:'login';
+  document.getElementById('app').innerHTML=(S[s]||S.home)();
+  renderConsole();CS.save(st);
+  const rp=document.getElementById('rp');if(rp){const f=()=>{const v=+rp.value||0;document.getElementById('rpv').textContent=P(v)+' points = '+R(v)};rp.oninput=f;f()}
+  const os=[0,1,2,3].map(i=>document.getElementById('o'+i));if(os[0]){os.forEach((o,i)=>o.oninput=()=>{if(o.value&&os[i+1])os[i+1].focus()});os[0].focus()}
+}
+function toast(h){ui.toast=h;render();clearTimeout(toast.t);toast.t=setTimeout(()=>{ui.toast=null;render()},2800)}
+function go(s){ui.modal=null;ui.screen=s;render();const b=document.querySelector('#app .body');if(b)b.scrollTop=0}
+const code=k=>'QR-'+(k==='carton'?'CT':'RM')+'-'+(10000+Math.floor(Math.random()*89999));
+const newId=()=>'T'+(st.n++);
+const otpVal=()=>[0,1,2,3].map(i=>(document.getElementById('o'+i)||{}).value||'').join('');
+function otpSheet(title,line,onok){
+  ui.modal=()=>`<div class="modal"><div class="sheet"><h3 style="font-size:18px">${title}</h3><p class="note">${line}</p><p class="note">Enter the OTP sent to your mobile (demo: 1234)</p>
+   <div class="otp">${[0,1,2,3].map(i=>`<input id="o${i}" inputmode="numeric" maxlength="1" aria-label="OTP digit ${i+1}">`).join('')}</div>
+   <button class="btn" data-act="mok">Confirm</button><div style="height:8px"></div><button class="btn ghost" data-act="mclose">Cancel</button></div></div>`;
+  ui.mok=onok;render();
+}
+
+const A={
+  sendotp(){ui.otpFor=st.user;render()},
+  verify(){if(otpVal()!=='1234'){toast('Wrong OTP. Use 1234 for the demo.');return}st.logged[st.user]=true;ui.otpFor=null;ui.screen='home';render()},
+  logout(){st.logged[st.user]=false;ui.screen='login';render()},
+  sp(el){ui.sp=el.dataset.p;render()},
+  doscan(el){const k=el.dataset.k;const m=me();
+    if(k==='dup'){ui.scan={kind:'dup',code:st.used[0]};go('result');return}
+    ui.scan={kind:k==='out'?'out':'ok',prod:ui.sp||'star',reams:k==='ream'?1:10,code:code(k==='ream'?'ream':'carton'),dealer:m.dealers.length===1?m.dealers[0]:null};go('pick')},
+  pickd(el){ui.scan.dealer=el.dataset.d;render()},
+  confirm(){const c=ui.scan,m=me(),D=st.M[c.dealer],p=prod(c.prod);const id=newId(),d=dayStr(0),s=c.kind==='out'?'review':'ok';
+    const ej=earn(p,c.reams,'j'),ed=earn(p,c.reams,'d');
+    m.ledger.push({id,date:d,kind:'scan',reams:c.reams,dealer:D.id,prod:p.id,desc:p.name+(c.reams===10?' carton · 10 reams':' ream'),pts:ej.total,bonus:!!ej.bonus,status:s});
+    D.ledger.push({id,date:d,kind:'scan',reams:c.reams,jobber:m.id,prod:p.id,desc:m.name+' · '+p.name+' · '+c.reams+(c.reams>1?' reams':' ream'),pts:ed.total,bonus:!!ed.bonus,status:s});
+    st.used.push(c.code);st.seen[m.id]=m.ledger.length;ui.screen='result';
+    if(s==='ok')toast(`${esc(D.name)} also earned ${P(ed.total)} points from this scan`);else render()},
+  link(el){me().dealers.push(el.dataset.d);toast('Linked to '+esc(st.M[el.dataset.d].name)+'. The dealer has been notified.')},
+  unlink(el){const m=me();if(m.dealers.length<2)return;m.dealers=m.dealers.filter(d=>d!==el.dataset.d);render()},
+  bank(){const m=me();const v=Math.floor(+document.getElementById('rp').value||0);
+    if(v<st.cfg.min){toast('Minimum is '+P(st.cfg.min)+' points');return}
+    if(v>bal(m)){toast('You have '+P(bal(m))+' points');return}
+    otpSheet('Confirm bank transfer',`${P(v)} points = <b>${R(v)}</b> to A/c xx4512`,()=>{m.ledger.push({id:newId(),date:dayStr(0),kind:'redeem',desc:'Bank transfer to A/c xx4512',pts:-v,status:'ok'});ui.modal=null;ui.screen='history';toast(`${R(v)} transfer started. It reaches your bank within 48 hours.`)})},
+  vouch(el){const m=me();const v=CS.VOUCHERS.find(x=>x.id===el.dataset.v);const amt=v.d[1]||v.d[0];const p=amt/st.cfg.val;
+    if(p>bal(m)){toast(`${esc(v.brand)} ₹${amt} needs ${P(p)} points. You have ${P(bal(m))}.`);return}
+    otpSheet(`${esc(v.brand)} e-gift card`,`₹${amt} for ${P(p)} points. Sent by SMS after security checks.`,()=>{m.ledger.push({id:newId(),date:dayStr(0),kind:'redeem',desc:`${v.brand} e-gift card ₹${amt}`,pts:-p,status:'ok'});ui.modal=null;ui.screen='history';toast('E-gift card ordered. It will arrive by SMS after security checks.')})},
+  mok(){if(otpVal()!=='1234'){toast('Wrong OTP. Use 1234 for the demo.');return}ui.mok()},
+  mclose(){ui.modal=null;render()},
+  invite(){const g=i=>document.getElementById(i).value.trim();const shop=g('iv_shop'),nm=g('iv_name'),mob=g('iv_mob').replace(/\s/g,''),ar=g('iv_area');
+    if(!shop||!nm||!/^\d{10}$/.test(mob)){toast('Fill in the shop, name and a 10-digit mobile number');return}
+    if(!area(ar).in){toast(esc(ar)+' is outside '+REGION+'. This jobber can’t be added to your market.');return}
+    const id='J'+Date.now().toString(36);
+    st.M[id]={id,type:'jobber',name:shop,owner:nm,area:ar,inRegion:true,mobile:mob.slice(0,5)+' '+mob.slice(5,7)+'xxx',addr:ar+', New Delhi',dealers:[st.user],kyc:'pending',ledger:[]};
+    ui.screen='network';toast('Invite sent to '+esc(nm)+'. They show as active after KYC.')},
+  kyc(el){const j=st.M[el.dataset.j];j.kyc='verified';j.ledger.push({id:newId(),date:dayStr(0),kind:'bonus',desc:'Welcome bonus on KYC',pts:st.cfg.welcome,status:'ok'});render()},
+  approve(el){Object.values(st.M).forEach(m=>m.ledger.forEach(e=>{if(e.id===el.dataset.t)e.status='ok'}));render()},
+  reject(el){Object.values(st.M).forEach(m=>m.ledger.forEach(e=>{if(e.id===el.dataset.t)e.status='rejected'}));render()},
+  reset(){st=CS.seed();st.logged={};ui.screen='login';ui.modal=null;ui.otpFor=null;render()}
+};
+
+document.addEventListener('click',e=>{
+  const g=e.target.closest('[data-go]');if(g){go(g.dataset.go);return}
+  const t=e.target.closest('[data-tab]');if(t){ui.tab=t.dataset.tab;render();return}
+  const a=e.target.closest('[data-act]');if(a&&A[a.dataset.act]&&!a.disabled){A[a.dataset.act](a)}
+});
+document.addEventListener('change',e=>{
+  const id=e.target.id,c=st.cfg;
+  if(id==='whosel'){st.user=e.target.value;ui.modal=null;ui.otpFor=null;ui.screen='home';setTimeout(render,0);return}
+  if(id==='c_promo'){c.promo=e.target.checked;setTimeout(render,0);return}
+  const v=parseFloat(e.target.value);if(isNaN(v)||v<0)return;
+  const map={c_val:'val',c_wel:'welcome',c_min:'min'};
+  if(map[id]){c[map[id]]=v;setTimeout(render,0);return}
+  const m=id.match(/^p([jd])_(\w+)$/);if(m){prod(m[2])[m[1]==='j'?'jp':'dp']=v;setTimeout(render,0)}
+});
+addEventListener('storage',e=>{if(e.key===CS.KEY){st=CS.load();st.logged=st.logged||{};render()}});
+addEventListener('pageshow',()=>{const s=CS.load();if(st&&JSON.stringify(s)!==JSON.stringify(st)){st=s;st.logged=st.logged||{};render()}});
+
+st=CS.load();st.logged=st.logged||{};
+if(location.hash==='#loggedin'){st.logged[st.user]=true;ui.screen='home'}
+render();
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Century Saathi – rewards store prototype</title>
+<meta name="claude:search" content="A working rewards store prototype where dealers and printers/jobbers redeem loyalty points for dinner sets, kettles, irons, phones, watches, headphones, bedding and e-commerce e-gift cards. Shows points against MRP, savings, a cart, OTP checkout and order tracking.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f6f7fb,#0b0e19);--ink:light-dark(#0b1220,#e8ecf8);--muted:light-dark(#4f5873,#a3acc6);--panel:light-dark(#ffffff,#131a2c);--line:light-dark(#e1e5f0,#26304a);--brand:#1240e0;--brand2:#0b2a9c;--ok:#0d8a4e;--accent:#e11d48}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:'Space Grotesk',Arial,sans-serif;margin:0;line-height:1.1}
+button,input,select{font:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid #ffb020;outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{background:var(--brand2);color:#fff;position:sticky;top:0;z-index:20}
+@media(max-width:700px){.top{position:static}}
+.top .in{max-width:1240px;margin:auto;padding:10px 16px;display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center}
+.logo{display:flex;align-items:center;gap:10px;margin-right:auto}
+.logo b{font-family:'Space Grotesk',sans-serif;font-size:20px;display:block;line-height:1}
+.logo span{font-size:12px;opacity:.8}
+.mark{width:36px;height:36px;border-radius:10px;background:#fff;display:grid;place-items:center}
+.top select{border:0;border-radius:10px;padding:9px 10px;font-size:14px;font-weight:600;max-width:240px;background:rgba(255,255,255,.14);color:#fff}
+.top select option{color:#0b1220}
+.balchip{background:#fff;color:var(--brand2);border-radius:12px;padding:6px 12px;line-height:1.15}
+.balchip b{font-family:'Space Grotesk',sans-serif;font-size:17px;display:block}
+.balchip span{font-size:11.5px;color:#4f5873}
+.tb{border:0;background:rgba(255,255,255,.14);color:#fff;border-radius:12px;padding:10px 14px;font-weight:600;min-height:44px;position:relative}
+.tb i{position:absolute;top:-6px;right:-6px;background:var(--accent);color:#fff;font-style:normal;font-size:11px;border-radius:999px;padding:1px 7px}
+.sub{background:var(--brand);color:#fff}
+.sub .in{max-width:1240px;margin:auto;padding:6px 16px;display:flex;gap:6px;flex-wrap:wrap;font-size:13px;align-items:center}
+.sub a{color:#fff;text-decoration:none;padding:6px 10px;border-radius:8px;opacity:.85}
+.sub a.on{background:rgba(255,255,255,.18);opacity:1;font-weight:600}
+.sub .by{margin-left:auto;display:flex;align-items:center;gap:8px;opacity:.9}
+.sub .by img{height:24px;background:#fff;border-radius:5px;padding:2px 5px}
+</style>
+<header class="top"><div class="in">
+  <div class="logo"><div class="mark"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#1240e0" stroke-width="2"><rect x="3" y="8" width="18" height="13" rx="1"/><path d="M12 8v13M3 12h18M12 8S10 3 7.5 3 5 6 7.5 8M12 8s2-5 4.5-5S19 6 16.5 8"/></svg></div><div><b>Century Saathi Rewards</b><span>Redeem your Century points</span></div></div>
+  <select id="who" aria-label="Logged in as"></select>
+  <div class="balchip" id="bal"></div>
+  <button class="tb" data-act="orders">My orders</button>
+  <button class="tb" data-act="cart" id="cartbtn">Cart</button>
+</div>
+<div class="sub"><div class="in"><a href="index.html">Overview</a><a href="app.html#loggedin">Partner app</a><a class="on" href="store.html">Rewards store</a><span class="by">Prototype by <img src="iirpl-logo.png" alt="Innovative Incentives"></span></div></div>
+</header>
+
+<style>
+.hero{background:linear-gradient(115deg,#1240e0 0%,#0b2a9c 55%,#9f1239 100%);color:#fff}
+.hero .in{max-width:1240px;margin:auto;padding:28px 16px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:center}
+@media(max-width:800px){.hero .in{grid-template-columns:minmax(0,1fr)}}
+.hero h1{font-size:clamp(28px,4vw,46px);line-height:1.05}
+.hero p{font-size:17px;opacity:.92;max-width:560px}
+.hero .stat{display:flex;gap:12px;flex-wrap:wrap;margin-top:14px}
+.hero .stat div{background:rgba(255,255,255,.12);border-radius:14px;padding:10px 14px}
+.hero .stat b{font-family:'Space Grotesk',sans-serif;font-size:24px;display:block}
+.hero .stat span{font-size:12.5px;opacity:.85}
+.collage{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.collage div{background:rgba(255,255,255,.95);border-radius:16px;aspect-ratio:1;display:grid;place-items:center;padding:6px}
+.collage div:nth-child(2n){transform:translateY(14px)}
+.collage svg{width:100%;height:auto}
+</style>
+<section class="hero"><div class="in">
+  <div><h1 id="hi">Redeem your points</h1><p id="hip"></p><div class="stat" id="hstat"></div></div>
+  <div class="collage" id="collage"></div>
+</div></section>
+
+<style>
+.wrap{max-width:1240px;margin:auto;padding:18px 16px 60px}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:16px}
+.pills{display:flex;gap:8px;flex-wrap:wrap}
+.pills button{border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:999px;padding:9px 16px;font-weight:600;min-height:42px}
+.pills button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.bar label{display:flex;align-items:center;gap:8px;font-size:14px;margin-left:auto}
+.bar input[type=checkbox]{width:20px;height:20px}
+.bar select{border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:10px;padding:9px 10px;font-size:15px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
+.pc{background:var(--panel);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
+.pc .img{display:grid;place-items:center;aspect-ratio:4/3;cursor:pointer;position:relative}
+.pc .img svg{width:62%;height:auto}
+.pc .tag{position:absolute;top:10px;left:10px;background:var(--accent);color:#fff;font-size:11.5px;font-weight:700;border-radius:999px;padding:3px 9px}
+.pc .b{padding:12px 14px 14px;display:flex;flex-direction:column;gap:4px;flex:1}
+.pc .brand{font-size:12px;color:var(--muted);font-weight:600}
+.pc h3{font-size:16px;font-family:Inter,sans-serif;font-weight:600;line-height:1.3}
+.pc .pts{font-family:'Space Grotesk',sans-serif;font-size:21px;font-weight:700}
+.pc .mrp{font-size:12.5px;color:var(--muted)}.pc .mrp s{margin-right:6px}
+.pc .save{color:var(--ok);font-weight:600;font-size:12.5px}
+.prog{height:6px;border-radius:3px;background:var(--line);overflow:hidden;margin-top:4px}.prog i{display:block;height:100%;background:var(--brand)}
+.pc .need{font-size:12px;color:var(--muted)}
+.pc .act{display:flex;gap:8px;margin-top:auto;padding-top:8px}
+.btn{border:0;border-radius:12px;background:var(--brand);color:#fff;font-weight:700;padding:11px 14px;min-height:44px;flex:1}
+.btn.g{background:var(--bg);color:var(--ink);border:1px solid var(--line)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.sec{margin:26px 0 12px;display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:6px}
+.sec h2{font-size:24px}.sec span{color:var(--muted);font-size:14px}
+.vg{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.vc{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:12px}
+.vc svg{width:100%;height:auto;display:block;border-radius:12px}
+.den{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}
+.den button{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:10px;padding:7px 11px;font-weight:600;min-height:40px}
+.den button.on{border-color:var(--brand);background:var(--brand);color:#fff}
+.vc .row{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:13px;color:var(--muted)}
+.bankc{display:flex;gap:16px;align-items:center;flex-wrap:wrap;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:16px}
+.bankc .t{flex:1}
+.bankc input{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:10px;padding:10px;font-size:16px;width:160px}
+.note{font-size:12.5px;color:var(--muted)}
+</style>
+<main class="wrap">
+  <div class="bar"><div class="pills" id="pills"></div>
+    <label><input type="checkbox" id="afford"> Only what I can redeem now</label>
+    <select id="sort" aria-label="Sort"><option value="pop">Popular</option><option value="lo">Points: low to high</option><option value="hi">Points: high to low</option><option value="save">Biggest saving</option></select></div>
+  <div id="list"></div>
+  <p class="note" style="margin-top:28px">Demo catalogue: brand names, MRPs and point prices are illustrative. The live catalogue would be priced from IIRPL's sourcing, with delivery to all serviceable pin codes and TDS handled by the programme.</p>
+</main>
+
+<style>
+.ov{position:fixed;inset:0;background:rgba(8,12,30,.55);z-index:40;display:flex;justify-content:flex-end;animation:fade .2s}
+.ov.c{justify-content:center;align-items:center;padding:16px}
+@keyframes fade{from{opacity:0}}
+.drawer{background:var(--panel);width:min(440px,100%);height:100%;display:flex;flex-direction:column}
+.dlg{background:var(--panel);width:min(760px,100%);max-height:92vh;overflow:auto;border-radius:20px}
+.dh{display:flex;justify-content:space-between;align-items:center;padding:16px 18px;border-bottom:1px solid var(--line)}
+.dh h2{font-size:20px}
+.x{border:0;background:var(--bg);color:var(--ink);width:40px;height:40px;border-radius:10px;font-size:20px}
+.db{padding:16px 18px;overflow:auto;flex:1}
+.df{padding:14px 18px;border-top:1px solid var(--line)}
+.ci{display:flex;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.ci .th{width:64px;height:64px;border-radius:12px;display:grid;place-items:center;flex:none}
+.ci .th svg{width:80%}
+.ci .m{flex:1}.ci .m b{display:block;font-size:14px}.ci .m span{font-size:12.5px;color:var(--muted)}
+.qty{display:flex;align-items:center;gap:6px}
+.qty button{width:34px;height:34px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-weight:700}
+.sumr{display:flex;justify-content:space-between;font-size:14px;margin:6px 0}
+.sumr b{font-family:'Space Grotesk',sans-serif}
+.pd{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;padding:18px}
+@media(max-width:640px){.pd{grid-template-columns:minmax(0,1fr)}}
+.pd .big{border-radius:16px;display:grid;place-items:center;aspect-ratio:1}
+.pd .big svg{width:70%}
+.pd h3{font-size:24px;margin:4px 0 8px}
+.pd ul{padding-left:18px;margin:10px 0;font-size:14px}
+.f{display:block;margin-bottom:12px}.f span{display:block;font-size:12.5px;font-weight:600;color:var(--muted);margin-bottom:4px}
+.f input,.f textarea{width:100%;border:1px solid var(--line);border-radius:10px;padding:10px;font-size:16px;background:var(--bg);color:var(--ink)}
+.otp{display:flex;gap:10px;margin:10px 0}
+.otp input{width:52px;height:56px;text-align:center;font-size:22px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink)}
+.tl{display:flex;gap:0;margin:14px 0 6px}
+.tl div{flex:1;text-align:center;font-size:12px;color:var(--muted);position:relative;padding-top:22px}
+.tl div::before{content:"";position:absolute;top:4px;left:50%;transform:translateX(-50%);width:14px;height:14px;border-radius:50%;background:var(--line);z-index:1}
+.tl div::after{content:"";position:absolute;top:10px;left:-50%;width:100%;height:3px;background:var(--line)}
+.tl div:first-child::after{display:none}
+.tl div.d{color:var(--ink);font-weight:600}.tl div.d::before,.tl div.d::after{background:var(--ok)}
+.oc{border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:12px}
+.oc .h{display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;font-size:14px}
+.okb{text-align:center;padding:10px 0}
+.okb .c{width:76px;height:76px;border-radius:50%;background:#e7f6ee;color:var(--ok);display:grid;place-items:center;margin:0 auto 10px}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:24px;background:#0b1220;color:#fff;border-radius:14px;padding:12px 16px;font-size:14px;z-index:60;max-width:92vw}
+</style>
+<div id="ov"></div><div id="toast"></div>
+
+<script src="shared.js"></script>
+<script>
+{
+const {CATALOG,VOUCHERS,esc,P,RS,bal,art,voucherArt,dayStr,fmtD}=CS;
+let st=CS.load();st.logged=st.logged||{};st.cart=st.cart||{};
+const ui={cat:'All',afford:false,sort:'pop',view:null,vden:{},step:null};
+const me=()=>st.M[st.user];
+const R=n=>{const v=n*st.cfg.val;return '₹'+v.toLocaleString('en-IN',Number.isInteger(Math.round(v*100)/100)?{maximumFractionDigits:0}:{minimumFractionDigits:2,maximumFractionDigits:2})};
+const pts=it=>Math.round(it.price/st.cfg.val);
+const cartOf=()=>st.cart[st.user]||(st.cart[st.user]={});
+const cartPts=()=>Object.entries(cartOf()).reduce((s,[id,q])=>s+pts(CATALOG.find(c=>c.id===id))*q,0);
+const cartN=()=>Object.values(cartOf()).reduce((s,q)=>s+q,0);
+const CATS=['All','Kitchen','Home','Electronics','Watches','E-vouchers','Bank transfer'];
+const STEPS=['Order placed','Packed','Shipped','Delivered'];
+
+function head(){
+  const M=Object.values(st.M).filter(m=>m.inRegion&&m.kyc==='verified');
+  document.getElementById('who').innerHTML=`<optgroup label="Printers / jobbers">${M.filter(m=>m.type==='jobber').map(o)}</optgroup><optgroup label="Dealers">${M.filter(m=>m.type==='dealer').map(o)}</optgroup>`;
+  function o(m){return `<option value="${m.id}" ${m.id===st.user?'selected':''}>${esc(m.owner)} · ${esc(m.name)}</option>`}
+  const b=bal(me());
+  document.getElementById('bal').innerHTML=`<b>${P(b)} pts</b><span>worth ${R(b)}</span>`;
+  document.getElementById('cartbtn').innerHTML='Cart'+(cartN()?`<i>${cartN()}</i>`:'');
+  const can=CATALOG.filter(c=>pts(c)<=b).length;
+  document.getElementById('hi').textContent=`${me().owner.split(' ')[0]}, your points are ready`;
+  document.getElementById('hip').textContent=`Redeem Century Saathi points for things for your home, family and shop. Every product costs fewer points than its MRP would in cash.`;
+  document.getElementById('hstat').innerHTML=`<div><b>${P(b)}</b><span>points available</span></div><div><b>${R(b)}</b><span>value at ₹${st.cfg.val.toFixed(2)} a point</span></div><div><b>${can}</b><span>products you can redeem now</span></div>`;
+  document.getElementById('collage').innerHTML=['dinner','phone','kettle','headphones','smartwatch','iron','bedding','speaker'].map(k=>`<div>${art(k)}</div>`).join('');
+  document.getElementById('pills').innerHTML=CATS.map(c=>`<button class="${ui.cat===c?'on':''}" data-cat="${c}">${c}</button>`).join('');
+}
+
+function card(it){const b=bal(me()),p=pts(it),ok=p<=b;const pct=Math.min(100,b/p*100);
+  return `<article class="pc"><div class="img" style="background:${it.c}" data-act="view" data-id="${it.id}">${art(it.art)}<span class="tag">Save ${RS(it.mrp-it.price)}</span></div>
+  <div class="b"><span class="brand">${esc(it.brand)}</span><h3>${esc(it.name)}</h3>
+  <div class="pts">${P(p)} pts</div><div class="mrp"><s>MRP ${RS(it.mrp)}</s>you pay ${R(p)} in points</div>
+  ${ok?'<div class="save">You can redeem this now</div>':`<div class="prog"><i style="width:${pct}%"></i></div><div class="need">${P(p-b)} points to go</div>`}
+  <div class="act"><button class="btn g" data-act="add" data-id="${it.id}">Add to cart</button><button class="btn" data-act="buy" data-id="${it.id}" ${ok?'':'disabled'}>Redeem</button></div></div></article>`}
+
+function vouchers(){const b=bal(me());
+  return `<div class="vg">${VOUCHERS.map(v=>{const d=ui.vden[v.id]||v.d[0];const p=Math.round(d/st.cfg.val);
+   return `<div class="vc">${voucherArt(v,d)}<div class="den">${v.d.map(x=>`<button class="${x===d?'on':''}" data-act="den" data-v="${v.id}" data-d="${x}">₹${x}</button>`).join('')}</div>
+   <div class="row"><span><b style="color:var(--ink);font-size:16px">${P(p)} pts</b><br>Sent by SMS and email after security checks</span><button class="btn" style="flex:none" data-act="vbuy" data-v="${v.id}" ${p<=b?'':'disabled'}>Redeem</button></div></div>`}).join('')}</div>`}
+
+function bank(){const b=bal(me());
+  return `<div class="bankc"><div class="t"><h3 style="font-size:20px">Bank transfer or UPI</h3><p class="note" style="margin:4px 0 0">Points paid at full value to A/c xx4512 (verified) within 48 hours. Minimum ${P(st.cfg.min)} points.</p></div>
+  <label class="note">Points<br><input id="bk" type="number" min="${st.cfg.min}" step="10" value="${Math.max(st.cfg.min,Math.floor(Math.min(b,5000)/10)*10)}"></label>
+  <div><div class="note" id="bkv"></div><button class="btn" data-act="bank" style="margin-top:6px">Transfer</button></div></div>`}
+
+function list(){
+  const b=bal(me());let html='';
+  const items=CATALOG.filter(c=>(ui.cat==='All'||c.cat===ui.cat)&&(!ui.afford||pts(c)<=b));
+  if(ui.sort==='lo')items.sort((a,c)=>a.price-c.price);if(ui.sort==='hi')items.sort((a,c)=>c.price-a.price);if(ui.sort==='save')items.sort((a,c)=>(c.mrp-c.price)-(a.mrp-a.price));
+  const groups=ui.cat==='All'?['Kitchen','Home','Electronics','Watches']:[ui.cat];
+  groups.forEach(g=>{if(g==='E-vouchers'||g==='Bank transfer')return;const L=items.filter(i=>i.cat===g);if(!L.length)return;
+    html+=`<div class="sec"><h2>${g}</h2><span>${L.length} products</span></div><div class="grid">${L.map(card).join('')}</div>`});
+  if(ui.cat==='All'||ui.cat==='E-vouchers')html+=`<div class="sec"><h2>E-gift cards for online shopping</h2><span>Face value, no extra cost</span></div>${vouchers()}`;
+  if(ui.cat==='All'||ui.cat==='Bank transfer')html+=`<div class="sec"><h2>Cash out</h2></div>${bank()}`;
+  if(!html)html='<p class="note">Nothing here within your current balance. Turn off “Only what I can redeem now” to see everything.</p>';
+  document.getElementById('list').innerHTML=html;
+  const bk=document.getElementById('bk');if(bk){const f=()=>document.getElementById('bkv').textContent=P(+bk.value||0)+' points = '+R(+bk.value||0);bk.oninput=f;f()}
+}
+
+function overlay(){
+  const o=document.getElementById('ov');if(!ui.view){o.innerHTML='';return}
+  const v=ui.view;let h='';
+  if(v.t==='item'){const it=CATALOG.find(c=>c.id===v.id),p=pts(it),ok=p<=bal(me());
+    h=`<div class="ov c" data-act="close"><div class="dlg" data-stop><div class="dh"><h2>${esc(it.brand)}</h2><button class="x" data-act="close" aria-label="Close">×</button></div>
+    <div class="pd"><div class="big" style="background:${it.c}">${art(it.art)}</div><div><span class="note">${esc(it.cat)}</span><h3>${esc(it.name)}</h3>
+    <div style="font-family:Space Grotesk;font-size:30px;font-weight:700">${P(p)} points</div><div class="note"><s>MRP ${RS(it.mrp)}</s> · worth ${R(p)} in points · <b style="color:var(--ok)">save ${RS(it.mrp-it.price)}</b></div>
+    <ul><li>Brand-new, sealed, with manufacturer warranty</li><li>Dispatched within 5 working days to your shop address</li><li>Track the order here and by SMS</li></ul>
+    <div class="act" style="display:flex;gap:8px"><button class="btn g" data-act="add" data-id="${it.id}">Add to cart</button><button class="btn" data-act="buy" data-id="${it.id}" ${ok?'':'disabled'}>${ok?'Redeem now':P(p-bal(me()))+' points to go'}</button></div></div></div></div></div>`}
+  if(v.t==='cart'){const C=cartOf();const ids=Object.keys(C);const tot=cartPts(),b=bal(me());
+    h=`<div class="ov" data-act="close"><aside class="drawer" data-stop><div class="dh"><h2>Your cart</h2><button class="x" data-act="close" aria-label="Close">×</button></div>
+    <div class="db">${ids.length?ids.map(id=>{const it=CATALOG.find(c=>c.id===id);return `<div class="ci"><div class="th" style="background:${it.c}">${art(it.art)}</div><div class="m"><b>${esc(it.name)}</b><span>${esc(it.brand)} · ${P(pts(it))} pts each</span></div><div class="qty"><button data-act="q" data-id="${id}" data-d="-1" aria-label="Fewer">−</button><b>${C[id]}</b><button data-act="q" data-id="${id}" data-d="1" aria-label="More">+</button></div></div>`}).join(''):'<p class="note">Your cart is empty.</p>'}</div>
+    <div class="df"><div class="sumr"><span>Total</span><b>${P(tot)} pts · ${R(tot)}</b></div><div class="sumr"><span>Balance after</span><b style="color:${b-tot<0?'var(--accent)':'inherit'}">${P(b-tot)} pts</b></div>
+    <button class="btn" style="width:100%;margin-top:8px" data-act="checkout" ${ids.length&&tot<=b?'':'disabled'}>${tot>b?'Not enough points':'Checkout'}</button></div></aside></div>`}
+  if(v.t==='checkout'){const tot=v.pts;const m=me();
+    h=`<div class="ov c" data-act="close"><div class="dlg" data-stop style="max-width:520px"><div class="dh"><h2>${v.step==='otp'?'Confirm with OTP':v.step==='done'?'Done':'Delivery details'}</h2><button class="x" data-act="close" aria-label="Close">×</button></div><div class="db">
+    ${v.step==='addr'?`<p class="note" style="margin-top:0">${esc(v.label)} · <b>${P(tot)} points</b></p><label class="f"><span>Deliver to</span><input id="nm" value="${esc(m.owner)}, ${esc(m.name)}"></label><label class="f"><span>Address</span><textarea id="ad" rows="3">${esc(m.addr||'')}</textarea></label><label class="f"><span>Mobile</span><input id="mb" value="+91 ${esc(m.mobile.replace('xxx','341'))}"></label><button class="btn" style="width:100%" data-act="toOtp">Continue</button>`:''}
+    ${v.step==='otp'?`<p class="note" style="margin-top:0">We sent a 4-digit OTP to +91 ${esc(m.mobile.replace('xxx','341'))}. Demo OTP is 1234.</p><div class="otp">${[0,1,2,3].map(i=>`<input id="o${i}" inputmode="numeric" maxlength="1" aria-label="OTP digit ${i+1}">`).join('')}</div><p class="note">${P(tot)} points will be deducted. Balance after: ${P(bal(m)-tot)} points.</p><button class="btn" style="width:100%" data-act="place">Confirm redemption</button>`:''}
+    ${v.step==='done'?`<div class="okb"><div class="c"><svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M5 12.5l4.5 4.5L19 7"/></svg></div><h3 style="font-size:22px">${v.kind==='bank'?'Transfer started':v.kind==='voucher'?'E-gift card ordered':'Order placed'}</h3><p class="note">${esc(v.msg)}</p>${v.kind==='order'?`<div class="tl">${STEPS.map((s,i)=>`<div class="${i<=0?'d':''}">${s}</div>`).join('')}</div>`:''}<p class="note">New balance: <b>${P(bal(m))} points (${R(bal(m))})</b></p><div style="display:flex;gap:8px"><button class="btn g" data-act="orders">My orders</button><button class="btn" data-act="close">Keep browsing</button></div></div>`:''}
+    </div></div></div>`}
+  if(v.t==='orders'){const O=st.orders.filter(o=>o.user===st.user).slice().reverse();
+    h=`<div class="ov" data-act="close"><aside class="drawer" data-stop><div class="dh"><h2>My orders</h2><button class="x" data-act="close" aria-label="Close">×</button></div><div class="db">
+    ${O.length?O.map(o=>`<div class="oc"><div class="h"><b>${o.id}</b><span class="note">${fmtD(o.date)} · ${P(o.pts)} pts</span></div><div class="note">${o.items.map(i=>{const it=CATALOG.find(c=>c.id===i.id);return it?esc(it.brand+' '+it.name)+(i.qty>1?' ×'+i.qty:''):esc(i.label||'')}).join(', ')}</div>
+    <div class="tl">${STEPS.map((s,i)=>`<div class="${i<=o.status?'d':''}">${s}</div>`).join('')}</div></div>`).join(''):'<p class="note">No orders yet.</p>'}</div></aside></div>`}
+  o.innerHTML=h;
+  const os=[0,1,2,3].map(i=>document.getElementById('o'+i));if(os[0]){os.forEach((x,i)=>x.oninput=()=>{if(x.value&&os[i+1])os[i+1].focus()});os[0].focus()}
+}
+function render(){head();list();overlay();CS.save(st)}
+function toast(t){const e=document.getElementById('toast');e.innerHTML=`<div class="toast" role="status">${t}</div>`;clearTimeout(toast.t);toast.t=setTimeout(()=>e.innerHTML='',2600)}
+const oid=()=>'CS-'+(25200+Math.floor(Math.random()*700));
+function redeem(kind,p,desc,items,msg){
+  const m=me();const id=kind==='order'?oid():null;
+  m.ledger.push({id:'T'+(st.n++),date:dayStr(0),kind:'redeem',desc:kind==='order'?'Rewards store order '+id:desc,pts:-p,status:'ok'});
+  if(kind==='order')st.orders.push({id,user:st.user,date:dayStr(0),items,pts:p,status:0});
+  ui.view={t:'checkout',step:'done',kind,pts:p,msg:kind==='order'?`Order ${id}. Dispatch within 5 working days. You will get SMS updates.`:msg};
+}
+
+const A={
+  view(el){ui.view={t:'item',id:el.dataset.id};overlay()},
+  close(){ui.view=null;render()},
+  add(el){const C=cartOf();C[el.dataset.id]=(C[el.dataset.id]||0)+1;CS.save(st);head();toast('Added to cart')},
+  q(el){const C=cartOf();const id=el.dataset.id;C[id]=(C[id]||0)+(+el.dataset.d);if(C[id]<=0)delete C[id];render()},
+  cart(){ui.view={t:'cart'};overlay()},
+  orders(){ui.view={t:'orders'};overlay()},
+  buy(el){const it=CATALOG.find(c=>c.id===el.dataset.id);ui.view={t:'checkout',step:'addr',kind:'order',items:[{id:it.id,qty:1}],pts:pts(it),label:it.brand+' '+it.name};overlay()},
+  checkout(){const C=cartOf();ui.view={t:'checkout',step:'addr',kind:'order',items:Object.entries(C).map(([id,qty])=>({id,qty})),pts:cartPts(),label:cartN()+' items',fromCart:true};overlay()},
+  toOtp(){ui.view.step='otp';overlay()},
+  place(){const v=[0,1,2,3].map(i=>document.getElementById('o'+i).value).join('');if(v!=='1234'){toast('Wrong OTP. Use 1234 for the demo.');return}
+    const w=ui.view;if(w.pts>bal(me())){toast('Not enough points');return}
+    if(w.fromCart)st.cart[st.user]={};
+    redeem(w.kind,w.pts,w.desc,w.items,w.msg);render()},
+  den(el){ui.vden[el.dataset.v]=+el.dataset.d;list()},
+  vbuy(el){const v=VOUCHERS.find(x=>x.id===el.dataset.v);const d=ui.vden[v.id]||v.d[0];const p=Math.round(d/st.cfg.val);
+    ui.view={t:'checkout',step:'otp',kind:'voucher',pts:p,desc:`${v.brand} e-gift card ₹${d}`,msg:`${v.brand} e-gift card worth ₹${d}. The code is sent by SMS and email once security checks are done.`};overlay()},
+  bank(){const v=Math.floor(+document.getElementById('bk').value||0);if(v<st.cfg.min){toast('Minimum is '+P(st.cfg.min)+' points');return}if(v>bal(me())){toast('Not enough points');return}
+    ui.view={t:'checkout',step:'otp',kind:'bank',pts:v,desc:'Bank transfer to A/c xx4512',msg:`${R(v)} is on its way to A/c xx4512 and arrives within 48 hours.`};overlay()}
+};
+document.addEventListener('click',e=>{
+  const c=e.target.closest('[data-cat]');if(c){ui.cat=c.dataset.cat;render();return}
+  const a=e.target.closest('[data-act]');if(!a)return;
+  if(a.dataset.act==='close'&&e.target.closest('[data-stop]')&&a.closest('[data-stop]')===null)return;
+  if(a.dataset.act==='close'&&a.classList.contains('ov')&&e.target!==a)return;
+  if(A[a.dataset.act]&&!a.disabled)A[a.dataset.act](a);
+});
+document.addEventListener('change',e=>{
+  if(e.target.id==='who'){st.user=e.target.value;ui.view=null;render()}
+  if(e.target.id==='afford'){ui.afford=e.target.checked;list()}
+  if(e.target.id==='sort'){ui.sort=e.target.value;list()}
+});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&ui.view){ui.view=null;render()}});
+addEventListener('storage',e=>{if(e.key===CS.KEY){st=CS.load();st.logged=st.logged||{};st.cart=st.cart||{};render()}});
+if(!me()||!me().inRegion)st.user='J1';
+render();
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Century Saathi – programme prototype</title>
+<meta name="claude:search" content="Overview page for a copier paper channel loyalty programme prototype for dealers and printers/jobbers: how the programme works, how points flow from a jobber's scan to the dealer, and links to the working partner app and rewards store.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b0e19);--ink:light-dark(#0b1220,#e8ecf8);--muted:light-dark(#4f5873,#a3acc6);--soft:light-dark(#eef2ff,#131a2c);--line:light-dark(#dfe4f2,#26304a);--brand:#1240e0}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:'Space Grotesk',Arial,sans-serif;margin:0;line-height:1.08}
+a{color:inherit}
+:focus-visible{outline:3px solid #ffb020;outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.hero{background:var(--brand);color:#fff}
+.hero .in{max-width:1240px;margin:auto;padding:36px 16px 40px;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:28px;align-items:center}
+@media(max-width:820px){.hero .in{grid-template-columns:minmax(0,1fr)}}
+.hero h1{font-size:clamp(32px,5vw,52px)}
+.hero p{font-size:18px;opacity:.92;max-width:600px}
+.by{display:flex;align-items:center;gap:10px;font-size:13px;opacity:.9;margin-bottom:18px}
+.by img{height:34px;background:#fff;border-radius:6px;padding:3px 7px}
+.cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+.cta a{background:#fff;color:var(--brand);text-decoration:none;font-weight:700;border-radius:12px;padding:13px 20px}
+.cta a.o{background:rgba(255,255,255,.14);color:#fff}
+.reams{display:flex;justify-content:center;align-items:flex-end}
+.reams svg{margin:0 -4px}
+</style>
+<header class="hero"><div class="in">
+ <div><div class="by">Prototype by <img src="iirpl-logo.png" alt="Innovative Incentives"></div>
+  <h1>Century Saathi: every scan by a jobber pays the dealer too</h1>
+  <p>A working prototype of the channel loyalty programme for ITC PSPD copier paper: a partner app for dealers and printers/jobbers, a rewards store, and the console ITC would use to run it.</p>
+  <div class="cta"><a href="app.html">Open the partner app</a><a class="o" href="store.html">Open the rewards store</a></div></div>
+ <div class="reams" id="reams"></div>
+</div></header>
+
+<style>
+.wrap{max-width:1240px;margin:auto;padding:32px 16px 60px}
+.flow{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin:18px 0 36px}
+@media(max-width:820px){.flow{grid-template-columns:minmax(0,1fr)}}
+.flow div{background:var(--soft);border-radius:16px;padding:16px;position:relative}
+.flow b{display:block;font-family:'Space Grotesk',sans-serif;font-size:30px;color:var(--brand);line-height:1}
+.flow h3{font-size:17px;margin:8px 0 4px}
+.flow p{margin:0;font-size:14px;color:var(--muted)}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
+.two section{border:1px solid var(--line);border-radius:16px;padding:18px}
+.two h3{font-size:19px;margin-bottom:8px}
+.two ul{margin:0;padding-left:18px;font-size:15px}
+.two li{margin-bottom:6px}
+h2{font-size:28px}
+.tips{background:var(--soft);border-radius:16px;padding:18px;margin-top:28px}
+.tips ol{margin:8px 0 0;padding-left:20px}
+.small{font-size:13px;color:var(--muted);margin-top:24px}
+</style>
+<main class="wrap">
+ <h2>How the programme works</h2>
+ <div class="flow">
+  <div><b>1</b><h3>Map the market</h3><p>ITC and IIRPL set geo-fenced markets. Each dealer and jobber belongs to one.</p></div>
+  <div><b>2</b><h3>Onboard jobbers</h3><p>ITC's sales team and dealers add jobbers. KYC unlocks a welcome bonus.</p></div>
+  <div><b>3</b><h3>Jobber scans</h3><p>QR on every ream and carton. Each code works once and is checked against the market.</p></div>
+  <div><b>4</b><h3>Both earn</h3><p>The jobber picks the dealer they bought from. Both get points, set per product.</p></div>
+  <div><b>5</b><h3>Redeem</h3><p>Bank transfer, e-gift cards, or products that cost fewer points than their MRP.</p></div>
+ </div>
+ <div class="two">
+  <section><h3>Who's in it</h3><ul><li>Dealers: earn on every scan by their mapped jobbers, with no scanning of their own</li><li>Printers/jobbers: scan the reams and cartons they buy</li><li>A jobber can buy from several dealers, as long as all of them are in the same market</li></ul></section>
+  <section><h3>Controls</h3><ul><li>One-time QR codes stop duplicate claims</li><li>Scans outside the market are held for review, not lost</li><li>Dealers can only add jobbers whose shops are inside their market</li><li>ITC sees every scan, mapping and points liability in the console</li></ul></section>
+  <section><h3>Points</h3><ul><li>One fixed rupee value per point, shown on every screen</li><li>Points per ream set per product, for jobber and dealer separately</li><li>Schemes run on top, for example double points on White Rose cartons</li><li>All values in the prototype are placeholders until ITC sets its budget</li></ul></section>
+ </div>
+ <div class="tips"><h3>Running the demo</h3><ol>
+  <li>Open the partner app and log in as Ravi Print Point (OTP 1234).</li>
+  <li>Scan a White Rose carton, pick Bansal Paper House, and watch both balances move.</li>
+  <li>Switch to Bansal Paper House to see the points from Ravi's scan.</li>
+  <li>Change point values in the console and show the cost per carton.</li>
+  <li>Open the rewards store and redeem a kettle or an e-gift card.</li>
+  <li>Reset the demo from the console before the next run.</li></ol></div>
+ <p class="small">All dealers, jobbers, balances and catalogue prices are fictional demo data. Product pack drawings are illustrations for the prototype, not ITC artwork.</p>
+</main>
+<script src="shared.js"></script>
+<script>{const p=JSON.parse(JSON.stringify(CS.seed().products));document.getElementById('reams').innerHTML=p.map(x=>CS.ream(x,170)).join('')}</script>
+</body>
+</html>

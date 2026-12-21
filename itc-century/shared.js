@@ -1,7 +1,7 @@
 /* Shared demo data and drawings for the Century Saathi prototype (app.html and store.html).
    All dealers, jobbers, prices and balances are fictional demo data. */
 (function(){
-const KEY='century-saathi-demo-v4';
+const KEY='century-saathi-demo-v5';
 
 const AREAS=[
   {a:'Karol Bagh',in:true,x:250,y:62},{a:'Rajouri Garden',in:true,x:170,y:100},{a:'Janakpuri',in:true,x:100,y:195},
@@ -18,10 +18,10 @@ const RS=n=>'₹'+Math.round(n).toLocaleString('en-IN');
 
 /* Century copier range used in the demo (points per ream are placeholders) */
 const PRODUCTS=[
-  {id:'star',name:'Century Star',sub:'A4 · 70 GSM · 500 sheets',col:'#1d4ed8',col2:'#93c5fd',jp:3,dp:5,sp:1},
-  {id:'elanza',name:'Century Elanza',sub:'A4 · 75 GSM · 500 sheets',col:'#0f766e',col2:'#5eead4',jp:4,dp:6,sp:1},
-  {id:'wr',name:'White Rose',sub:'A4 · 80 GSM premium · 500 sheets',col:'#9f1239',col2:'#fda4af',jp:6,dp:8,sp:2},
-  {id:'green',name:'Century Green',sub:'A4 · 70 GSM eco · 500 sheets',col:'#15803d',col2:'#86efac',jp:3,dp:5,sp:1}
+  {id:'star',name:'Century Star',sub:'A4 · 75 GSM · 500 sheets',col:'#1d4ed8',col2:'#93c5fd',jp:3,dp:5,sp:1},
+  {id:'elanza',name:'Century Elanza',sub:'A4 · 70 GSM · 500 sheets',col:'#0f766e',col2:'#5eead4',jp:3,dp:5,sp:1},
+  {id:'wr',name:'White Rose',sub:'A4 · ultra-premium · 500 sheets',col:'#9f1239',col2:'#fda4af',jp:6,dp:8,sp:2},
+  {id:'green',name:'Century Green',sub:'A4 · 70 GSM · 500 sheets',col:'#15803d',col2:'#86efac',jp:2,dp:4,sp:1}
 ];
 
 /* Rewards catalogue: brand names and prices are illustrative for the demo */
@@ -96,9 +96,9 @@ function seed(){
     {id:'K3',member:'J1',reason:'Confirm delivery address for order CS-24817',date:dayStr(17),status:'done',outcome:'Address confirmed'}
   ];
   const sales=[{id:'S1',name:'Vikram Mehta',title:'Territory Sales Officer',market:REGION,mobile:'98100 55xxx'}];
-  return {v:4,cfg:{val:0.10,welcome:100,min:500,promo:true},products:JSON.parse(JSON.stringify(PRODUCTS)),M,used:['QR-RM-77120','QR-CT-55821'],n:3000,seen:{},orders,notes,tasks,sales,read:{},logged:{},user:'J1'};
+  return {v:5,cfg:{val:0.10,welcome:100,min:500,promo:true},products:JSON.parse(JSON.stringify(PRODUCTS)),M,used:['QR-RM-77120','QR-CT-55821'],n:3000,seen:{},orders,notes,tasks,sales,read:{},logged:{},user:'J1'};
 }
-function load(){try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&s.v===4&&s.M)return s}catch(e){}return seed()}
+function load(){try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&s.v===5&&s.M)return s}catch(e){}return seed()}
 function save(st){try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}}
 const bal=m=>m.ledger.filter(e=>e.status==='ok').reduce((s,e)=>s+e.pts,0);
 const held=m=>m.ledger.filter(e=>e.status==='review').reduce((s,e)=>s+e.pts,0);

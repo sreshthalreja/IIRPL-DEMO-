@@ -504,10 +504,10 @@ const rs=n=>'₹'+Math.round(n).toLocaleString('en-IN');
 const pf=n=>Math.round(n).toLocaleString('en-IN');
 function calc(){const c=+$('i_c').value,j=+$('i_j').value,p=P.find(x=>x.id===$('i_p').value),v=+$('i_v').value;
   $('o_c').textContent=c;$('o_j').textContent=j;
-  const jp=c*10*p.jp*12,dp=c*10*p.dp*12*j,cost=(p.jp+p.dp)*10*v;
+  const jp=c*10*p.jp*12,dp=c*10*p.dp*12*j,cost=(p.jp+p.dp+(p.sp??1))*10*v;
   $('res').innerHTML=`<div><b>${pf(jp)} pts</b><span>a jobber earns in a year = <b style="display:inline;font-size:inherit">${rs(jp*v)}</b></span></div>
    <div><b>${pf(dp)} pts</b><span>the dealer earns from those jobbers in a year = <b style="display:inline;font-size:inherit">${rs(dp*v)}</b></span></div>
-   <div><b>₹${cost.toFixed(2)}</b><span>cost to ITC per carton, if every ream is scanned</span></div>
+   <div><b>₹${cost.toFixed(2)}</b><span>cost to ITC per carton when the dealer scans it in and the jobber scans every ream</span></div>
    <div><b>${rs(cost*c*12*j)}</b><span>yearly reward cost for this dealer's network</span></div>`;
   const cat=CS.CATALOG.slice().sort((a,b)=>a.price-b.price);const jr=jp*v;const can=cat.filter(x=>x.price<=jr);
   $('buys').innerHTML=can.length?`In a year the jobber can redeem, for example, a <b>${can[can.length-1].brand} ${can[can.length-1].name.toLowerCase()}</b> (MRP ${rs(can[can.length-1].mrp)}), or take ${rs(jr)} to the bank.`:`In a year the jobber earns ${rs(jr)}: enough for e-gift cards or a bank transfer, and closer to a product with every carton.`}

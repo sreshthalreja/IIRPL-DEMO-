@@ -104,7 +104,7 @@ const daysSince=d=>d?Math.round((new Date(dayStr(0))-new Date(d))/864e5):null;
 const openOrders=()=>st.orders.filter(o=>o.stage<STAGES[o.kind].length-1);
 const TABS=[['dashboard','Dashboard'],['members','Members and mapping'],['markets','Markets and geo-fence'],['redemptions','Redemptions'],['engage','Engagement and call centre'],['sales','Sales team'],['scheme','Scheme and points']];
 
-function side(){const held=jobbers().flatMap(j=>j.ledger.filter(e=>e.status==='review')).length;const tasks=st.tasks.filter(t=>t.status==='open').length;
+function side(){const held=M().flatMap(j=>j.ledger.filter(e=>e.status==='review'&&(e.stock||j.type==='jobber'))).length;const tasks=st.tasks.filter(t=>t.status==='open').length;
   const badge={redemptions:openOrders().length,markets:held,engage:tasks};
   document.getElementById('side').innerHTML=TABS.map(([k,l])=>`<a href="#${k}" class="${ui.tab===k?'on':''}">${l}${badge[k]?`<i>${badge[k]}</i>`:''}</a>`).join('')}
 
@@ -147,7 +147,7 @@ function map(){const js=jobbers(),ds=dealers();const J=j=>{const a=area(j.area);
    ${ds.map(d=>{const a=area(d.area);return `<rect x="${a.x-7}" y="${a.y-7}" width="14" height="14" fill="${d.inRegion?'#1240e0':'#c62828'}"/><text x="${a.x+10}" y="${a.y+4}">${esc(d.name.split(' ')[0])}</text>`}).join('')}
    ${js.map(j=>{const a=J(j);return `<circle cx="${a.x}" cy="${a.y}" r="6" fill="${j.kyc==='verified'?'#0d8a4e':'#b45309'}"/><text x="${a.x+9}" y="${a.y+4}">${esc(j.name.split(' ').slice(0,2).join(' '))}</text>`}).join('')}
   </svg><div class="lg"><span><i style="background:#1240e0"></i>Dealer</span><span><i style="background:#c62828"></i>Dealer in another market</span><span><i style="background:#0d8a4e;border-radius:50%"></i>Jobber, active</span><span><i style="background:#b45309;border-radius:50%"></i>Jobber, KYC pending</span></div>`}
-V.markets=()=>{const pend=jobbers().flatMap(j=>j.ledger.filter(e=>e.status==='review').map(e=>({j,e})));
+V.markets=()=>{const pend=M().flatMap(j=>j.ledger.filter(e=>e.status==='review'&&(e.stock||j.type==='jobber')).map(e=>({j,e})));
   return `<div class="pt"><div><h2>Markets and geo-fence</h2><p>Markets are drawn with ITC. Every scan's location is checked against the member's market.</p></div></div>
   <div class="g2"><div class="box map"><h3>${REGION}</h3>${map()}</div>
   <div class="box"><h3>How the geo-fence works</h3>
@@ -155,7 +155,7 @@ V.markets=()=>{const pend=jobbers().flatMap(j=>j.ledger.filter(e=>e.status==='re
    <div class="rule"><span class="n">2</span><div><b>Tag every member</b><span>Shop location is captured at KYC and checked by the helpdesk.</span></div></div>
    <div class="rule"><span class="n">3</span><div><b>Check every scan</b><span>Inside the market: points straight away. Outside: held here for review, never lost.</span></div></div>
    <div class="rule"><span class="n">4</span><div><b>Spot leakage</b><span>Repeated scans outside the market show stock moving between markets, reported to ITC.</span></div></div></div></div>
-  <div class="box"><h3>Scans held for review</h3>${pend.map(({j,e})=>`<div class="rule"><span class="n">!</span><div style="flex:1"><b>${esc(j.name)} · ${esc(e.desc)}</b><span>Scanned in Noida Sector 18 · bought from ${esc(st.M[e.dealer].name)} · ${fmtD(e.date)}</span></div><div style="display:flex;gap:8px"><button class="btn ok" data-act="approve" data-t="${e.id}">Approve</button><button class="btn" data-act="reject" data-t="${e.id}">Reject</button></div></div>`).join('')||'<p class="note">Nothing waiting. In the partner app, try “Scan while in Noida” as a jobber.</p>'}</div>`};
+  <div class="box"><h3>Scans held for review</h3>${pend.map(({j,e})=>`<div class="rule"><span class="n">!</span><div style="flex:1"><b>${esc(j.name)} · ${esc(e.desc)}</b><span>Scanned in Noida Sector 18 · ${e.stock?'dealer stock in':'bought from '+esc(st.M[e.dealer].name)} · ${fmtD(e.date)}</span></div><div style="display:flex;gap:8px"><button class="btn ok" data-act="approve" data-t="${e.id}">Approve</button><button class="btn" data-act="reject" data-t="${e.id}">Reject</button></div></div>`).join('')||'<p class="note">Nothing waiting. In the partner app, try “Scan while in Noida” as a jobber.</p>'}</div>`};
 
 const NEXT={gift:['Call to confirm address','Verify and approve','Dispatch','Mark delivered'],voucher:['Verify','Send code'],bank:['Verify','Mark paid']};
 V.redemptions=()=>{const gifts=st.orders.filter(o=>o.kind==='gift');const others=st.orders.filter(o=>o.kind!=='gift').slice().reverse();
@@ -204,11 +204,11 @@ V.scheme=()=>{const c=st.cfg;
    <label class="f"><span>Value of 1 point</span><select id="c_val">${[0.10,0.25,0.50,1].map(v=>`<option value="${v}" ${v===c.val?'selected':''}>₹${v.toFixed(2)}</option>`).join('')}</select></label>
    <label class="f"><span>Welcome bonus (points)</span><input id="c_wel" type="number" min="0" step="10" value="${c.welcome}"></label>
    <label class="f"><span>Minimum bank redemption (points)</span><input id="c_min" type="number" min="0" step="50" value="${c.min}"></label></div>
-  <div class="scroll"><table><thead><tr><th>Product</th><th>Jobber points per ream</th><th>Dealer points per ream</th><th>Jobber per carton</th><th>Dealer per carton</th><th>Cost to ITC per carton</th></tr></thead><tbody>
-  ${st.products.map(p=>`<tr><td><span class="sw" style="background:${p.col}"></span>${esc(p.name)}</td><td><input id="pj_${p.id}" type="number" min="0" value="${p.jp}" aria-label="${esc(p.name)} jobber points"></td><td><input id="pd_${p.id}" type="number" min="0" value="${p.dp}" aria-label="${esc(p.name)} dealer points"></td><td>${R(p.jp*10)}</td><td>${R(p.dp*10)}</td><td><b>${'₹'+((p.jp+p.dp)*10*c.val).toFixed(2)}</b>${c.promo&&p.id==='wr'?'<br><small class="note">₹'+((p.jp+p.dp)*20*c.val).toFixed(2)+' during the 2× scheme</small>':''}</td></tr>`).join('')}</tbody></table></div>
+  <div class="scroll"><table><thead><tr><th>Product</th><th>Jobber points per ream</th><th>Dealer points per ream (on jobber scans)</th><th>Dealer stock-in points per ream</th><th>Jobber per carton</th><th>Dealer per carton</th><th>Cost to ITC per carton</th></tr></thead><tbody>
+  ${st.products.map(p=>`<tr><td><span class="sw" style="background:${p.col}"></span>${esc(p.name)}</td><td><input id="pj_${p.id}" type="number" min="0" value="${p.jp}" aria-label="${esc(p.name)} jobber points"></td><td><input id="pd_${p.id}" type="number" min="0" value="${p.dp}" aria-label="${esc(p.name)} dealer points"></td><td><input id="ps_${p.id}" type="number" min="0" value="${p.sp??1}" aria-label="${esc(p.name)} dealer stock-in points"></td><td>${R(p.jp*10)}</td><td>${R((p.dp+(p.sp??1))*10)}</td><td><b>${'₹'+((p.jp+p.dp+(p.sp??1))*10*c.val).toFixed(2)}</b>${c.promo&&p.id==='wr'?'<br><small class="note">₹'+(((p.jp+p.dp)*2+(p.sp??1))*10*c.val).toFixed(2)+' during the 2× scheme</small>':''}</td></tr>`).join('')}</tbody></table></div>
   <label class="chk" style="margin-top:12px"><span><input type="checkbox" id="c_promo" ${c.promo?'checked':''}> Run scheme: double points on White Rose cartons</span></label></div>
-  <div class="box"><h3>Worked example</h3><p>A jobber buys one Century Star carton (10 reams) from Sharma Paper Traders and scans it.</p>
-   <div class="kpis" style="margin:0"><div><b>${P(st.products[0].jp*10)} pts</b><span>to the jobber = ${R(st.products[0].jp*10)}</span></div><div><b>${P(st.products[0].dp*10)} pts</b><span>to the dealer = ${R(st.products[0].dp*10)}</span></div><div><b>${'₹'+((st.products[0].jp+st.products[0].dp)*10*c.val).toFixed(2)}</b><span>total cost to ITC for the carton</span></div></div></div>`};
+  <div class="box"><h3>Worked example</h3><p>Sharma Paper Traders scans a Century Star carton in when it arrives; a jobber then buys it and scans it.</p>
+   <div class="kpis" style="margin:0"><div><b>${P(st.products[0].jp*10)} pts</b><span>to the jobber = ${R(st.products[0].jp*10)}</span></div><div><b>${P((st.products[0].dp+(st.products[0].sp??1))*10)} pts</b><span>to the dealer = ${R((st.products[0].dp+(st.products[0].sp??1))*10)} (${P(st.products[0].dp*10)} on the jobber's scan, ${P((st.products[0].sp??1)*10)} on stock in)</span></div><div><b>${'₹'+((st.products[0].jp+st.products[0].dp+(st.products[0].sp??1))*10*c.val).toFixed(2)}</b><span>total cost to ITC for the carton, including the dealer's stock-in points</span></div></div></div>`};
 
 function dlg(){const o=document.getElementById('ov');if(!ui.dlg){o.innerHTML='';return}o.innerHTML=`<div class="ov" data-act="close"><div class="dlg" data-stop>${ui.dlg}</div></div>`}
 function render(){side();document.getElementById('main').innerHTML=(V[ui.tab]||V.dashboard)();dlg();CS.save(st)}
@@ -251,7 +251,7 @@ document.addEventListener('change',e=>{const id=e.target.id,c=st.cfg;
   if(id==='c_promo'){c.promo=e.target.checked;setTimeout(render,0);return}
   const v=parseFloat(e.target.value);if(isNaN(v)||v<0)return;
   const mp={c_val:'val',c_wel:'welcome',c_min:'min'};if(mp[id]){c[mp[id]]=v;setTimeout(render,0);return}
-  const m=id.match(/^p([jd])_(\w+)$/);if(m){st.products.find(p=>p.id===m[2])[m[1]==='j'?'jp':'dp']=v;setTimeout(render,0)}});
+  const m=id.match(/^p([jds])_(\w+)$/);if(m){st.products.find(p=>p.id===m[2])[{j:'jp',d:'dp',s:'sp'}[m[1]]]=v;setTimeout(render,0)}});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&ui.dlg){ui.dlg=null;dlg()}});
 function route(){const h=location.hash.slice(1);ui.tab=TABS.some(t=>t[0]===h)?h:'dashboard';render();scrollTo(0,0)}
 addEventListener('hashchange',route);

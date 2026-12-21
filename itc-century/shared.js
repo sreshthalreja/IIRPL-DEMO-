@@ -1,7 +1,7 @@
 /* Shared demo data and drawings for the Century Saathi prototype (app.html and store.html).
    All dealers, jobbers, prices and balances are fictional demo data. */
 (function(){
-const KEY='century-saathi-demo-v3';
+const KEY='century-saathi-demo-v4';
 
 const AREAS=[
   {a:'Karol Bagh',in:true,x:250,y:62},{a:'Rajouri Garden',in:true,x:170,y:100},{a:'Janakpuri',in:true,x:100,y:195},
@@ -18,30 +18,30 @@ const RS=n=>'₹'+Math.round(n).toLocaleString('en-IN');
 
 /* Century copier range used in the demo (points per ream are placeholders) */
 const PRODUCTS=[
-  {id:'star',name:'Century Star',sub:'A4 · 70 GSM · 500 sheets',col:'#1d4ed8',col2:'#93c5fd',jp:3,dp:5},
-  {id:'elanza',name:'Century Elanza',sub:'A4 · 75 GSM · 500 sheets',col:'#0f766e',col2:'#5eead4',jp:4,dp:6},
-  {id:'wr',name:'White Rose',sub:'A4 · 80 GSM premium · 500 sheets',col:'#9f1239',col2:'#fda4af',jp:6,dp:8},
-  {id:'green',name:'Century Green',sub:'A4 · 70 GSM eco · 500 sheets',col:'#15803d',col2:'#86efac',jp:3,dp:5}
+  {id:'star',name:'Century Star',sub:'A4 · 70 GSM · 500 sheets',col:'#1d4ed8',col2:'#93c5fd',jp:3,dp:5,sp:1},
+  {id:'elanza',name:'Century Elanza',sub:'A4 · 75 GSM · 500 sheets',col:'#0f766e',col2:'#5eead4',jp:4,dp:6,sp:1},
+  {id:'wr',name:'White Rose',sub:'A4 · 80 GSM premium · 500 sheets',col:'#9f1239',col2:'#fda4af',jp:6,dp:8,sp:2},
+  {id:'green',name:'Century Green',sub:'A4 · 70 GSM eco · 500 sheets',col:'#15803d',col2:'#86efac',jp:3,dp:5,sp:1}
 ];
 
 /* Rewards catalogue: brand names and prices are illustrative for the demo */
 const CATALOG=[
-  {id:'k1',cat:'Kitchen',art:'dinner',brand:'Larah by Borosil',name:'Dinner set, 33 pieces',mrp:3290,price:2899,c:'#e0e7ff'},
-  {id:'k2',cat:'Kitchen',art:'kettle',brand:'Prestige',name:'Electric kettle, 1.5 litre',mrp:1595,price:1399,c:'#fee2e2'},
-  {id:'k3',cat:'Kitchen',art:'mixer',brand:'Bajaj',name:'Mixer grinder, 750 W',mrp:3850,price:3399,c:'#fef3c7'},
-  {id:'k4',cat:'Kitchen',art:'cooker',brand:'Hawkins',name:'Pressure cooker, 5 litre',mrp:2450,price:2199,c:'#e2e8f0'},
-  {id:'k5',cat:'Kitchen',art:'casserole',brand:'Milton',name:'Casserole set of 3',mrp:1299,price:1149,c:'#dcfce7'},
-  {id:'h1',cat:'Home',art:'iron',brand:'Philips',name:'Steam iron, 1440 W',mrp:2195,price:1949,c:'#dbeafe'},
-  {id:'h2',cat:'Home',art:'bedding',brand:'Bombay Dyeing',name:'Double bedsheet with 2 pillow covers',mrp:1899,price:1649,c:'#fce7f3'},
-  {id:'h3',cat:'Home',art:'bedding2',brand:'Spaces',name:'Bedding set with comforter',mrp:3499,price:2999,c:'#ede9fe'},
-  {id:'h4',cat:'Home',art:'towel',brand:'Trident',name:'Bath towel set of 4',mrp:999,price:879,c:'#ccfbf1'},
-  {id:'e1',cat:'Electronics',art:'phone',brand:'Samsung',name:'Galaxy smartphone, 6 GB / 128 GB',mrp:13999,price:12499,c:'#e0f2fe'},
-  {id:'e2',cat:'Electronics',art:'headphones',brand:'boAt',name:'Wireless headphones',mrp:2499,price:2199,c:'#fae8ff'},
-  {id:'e3',cat:'Electronics',art:'speaker',brand:'JBL',name:'Portable Bluetooth speaker',mrp:2999,price:2649,c:'#ffedd5'},
-  {id:'e4',cat:'Electronics',art:'powerbank',brand:'Xiaomi',name:'Power bank, 10000 mAh',mrp:1499,price:1299,c:'#f1f5f9'},
-  {id:'w1',cat:'Watches',art:'smartwatch',brand:'Noise',name:'Smartwatch with calling',mrp:3999,price:3499,c:'#e0e7ff'},
-  {id:'w2',cat:'Watches',art:'watch',brand:'Titan',name:'Analogue watch, steel strap',mrp:2995,price:2649,c:'#fef9c3'},
-  {id:'w3',cat:'Watches',art:'watch2',brand:'Fastrack',name:'Analogue watch, leather strap',mrp:1995,price:1749,c:'#fee2e2'}
+  {id:'k1',img:'img/k1.jpg',cat:'Kitchen',art:'dinner',brand:'Larah by Borosil',name:'Dinner set, 33 pieces',mrp:3290,price:2899,c:'#e0e7ff'},
+  {id:'k2',img:'img/k2.jpg',cat:'Kitchen',art:'kettle',brand:'Prestige',name:'Electric kettle, 1.5 litre',mrp:1595,price:1399,c:'#fee2e2'},
+  {id:'k3',img:'img/k3.jpg',cat:'Kitchen',art:'mixer',brand:'Bajaj',name:'Mixer grinder and food processor',mrp:3850,price:3399,c:'#fef3c7'},
+  {id:'k4',img:'img/k4.jpg',cat:'Kitchen',art:'cooker',brand:'Hawkins',name:'Pressure cooker, 5 litre',mrp:2450,price:2199,c:'#e2e8f0'},
+  {id:'k5',img:'img/k5.jpg',cat:'Kitchen',art:'casserole',brand:'Milton',name:'Casserole set of 3',mrp:1299,price:1149,c:'#dcfce7'},
+  {id:'h1',img:'img/h1.jpg',cat:'Home',art:'iron',brand:'Philips',name:'Steam iron, 1440 W',mrp:2195,price:1949,c:'#dbeafe'},
+  {id:'h2',img:'img/h2.jpg',cat:'Home',art:'bedding',brand:'Bombay Dyeing',name:'Double bedsheet with 2 pillow covers',mrp:1899,price:1649,c:'#fce7f3'},
+  {id:'h3',img:'img/h3.jpg',cat:'Home',art:'bedding2',brand:'Spaces',name:'Bedding set with comforter',mrp:3499,price:2999,c:'#ede9fe'},
+  {id:'h4',img:'img/h4.jpg',cat:'Home',art:'towel',brand:'Trident',name:'Bath towel set of 4',mrp:999,price:879,c:'#ccfbf1'},
+  {id:'e1',img:'img/e1.jpg',cat:'Electronics',art:'phone',brand:'Samsung',name:'Galaxy smartphone, 6 GB / 128 GB',mrp:13999,price:12499,c:'#e0f2fe'},
+  {id:'e2',img:'img/e2.jpg',cat:'Electronics',art:'headphones',brand:'boAt',name:'Wireless headphones',mrp:2499,price:2199,c:'#fae8ff'},
+  {id:'e3',img:'img/e3.jpg',cat:'Electronics',art:'speaker',brand:'JBL',name:'Portable Bluetooth speaker',mrp:2999,price:2649,c:'#ffedd5'},
+  {id:'e4',img:'img/e4.jpg',cat:'Electronics',art:'powerbank',brand:'Xiaomi',name:'Power bank, 10000 mAh',mrp:1499,price:1299,c:'#f1f5f9'},
+  {id:'w1',img:'img/w1.jpg',cat:'Watches',art:'smartwatch',brand:'Noise',name:'Smartwatch with calling',mrp:3999,price:3499,c:'#e0e7ff'},
+  {id:'w2',img:'img/w2.jpg',cat:'Watches',art:'watch',brand:'Titan',name:'Analogue watch, steel strap',mrp:2995,price:2649,c:'#fef9c3'},
+  {id:'w3',img:'img/w3.jpg',cat:'Watches',art:'watch2',brand:'Fastrack',name:'Analogue watch, leather strap',mrp:1995,price:1749,c:'#fee2e2'}
 ];
 const VOUCHERS=[
   {id:'v1',brand:'Amazon Pay',c:'#232f3e',c2:'#ff9900',d:[250,500,1000,2000]},
@@ -96,9 +96,9 @@ function seed(){
     {id:'K3',member:'J1',reason:'Confirm delivery address for order CS-24817',date:dayStr(17),status:'done',outcome:'Address confirmed'}
   ];
   const sales=[{id:'S1',name:'Vikram Mehta',title:'Territory Sales Officer',market:REGION,mobile:'98100 55xxx'}];
-  return {v:3,cfg:{val:0.10,welcome:100,min:500,promo:true},products:JSON.parse(JSON.stringify(PRODUCTS)),M,used:['QR-RM-77120','QR-CT-55821'],n:3000,seen:{},orders,notes,tasks,sales,read:{},logged:{},user:'J1'};
+  return {v:4,cfg:{val:0.10,welcome:100,min:500,promo:true},products:JSON.parse(JSON.stringify(PRODUCTS)),M,used:['QR-RM-77120','QR-CT-55821'],n:3000,seen:{},orders,notes,tasks,sales,read:{},logged:{},user:'J1'};
 }
-function load(){try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&s.v===3&&s.M)return s}catch(e){}return seed()}
+function load(){try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&s.v===4&&s.M)return s}catch(e){}return seed()}
 function save(st){try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}}
 const bal=m=>m.ledger.filter(e=>e.status==='ok').reduce((s,e)=>s+e.pts,0);
 const held=m=>m.ledger.filter(e=>e.status==='review').reduce((s,e)=>s+e.pts,0);

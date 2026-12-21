@@ -123,7 +123,7 @@ section{padding:72px 0}
   <div class="vc rv"><div class="t"><span class="ic" style="background:#0d8a4e"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9V3h12v6M6 18H4a1 1 0 0 1-1-1v-6a1 1 0 0 1 1-1h16a1 1 0 0 1 1 1v6a1 1 0 0 1-1 1h-2M6 14h12v7H6z"/></svg></span><h3>Printers and jobbers</h3></div><ul>
    <li>Points on every ream they use, credited the moment they scan</li><li>Rewards for home and family priced below MRP, or cash to their bank</li><li>Higher tiers and schemes for the most loyal shops</li><li>A helpdesk that calls back, and deliveries they can track to the door</li></ul></div>
   <div class="vc rv"><div class="t"><span class="ic" style="background:#1240e0"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l1-5h16l1 5M3 9h18v11H3zM9 20v-6h6v6"/></svg></span><h3>Dealers</h3></div><ul>
-   <li>Earn on every scan by the jobbers they serve, with nothing to scan themselves</li><li>See which jobbers buy through them and which have gone quiet</li><li>Add new jobbers from their phone during the day's work</li><li>Same rewards store, bigger balances</li></ul></div>
+   <li>Earn on every scan by the jobbers they serve</li><li>Scan cartons into stock as they arrive, and earn on that too</li><li>See which jobbers buy through them and which have gone quiet</li><li>Add new jobbers from their phone during the day's work</li><li>Same rewards store, bigger balances</li></ul></div>
   <div class="vc rv"><div class="t"><span class="ic" style="background:#e11d48"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18M7 15l4-4 3 3 5-6"/></svg></span><h3>ITC</h3></div><ul>
    <li>Pull from the end user, not just push to the dealer</li><li>The first full map of who uses Century paper, market by market</li><li>Scheme spend that reaches the right shop, with leakage visible</li><li>Live dashboards, and a sales team that knows where to go next</li></ul></div>
  </div>
@@ -167,6 +167,7 @@ section{padding:72px 0}
   <div><b>Schemes on top</b><span>For example double points on White Rose cartons for a month.</span></div>
   <div><b>Tiers</b><span>Silver, Gold and Platinum, based on reams in the last 30 days.</span></div>
   <div><b>Many dealers</b><span>A jobber can buy from any dealer in their market and still earn.</span></div>
+  <div><b>Dealer stock in</b><span>Dealers scan cartons as they arrive, so ITC sees stock reaching each shop.</span></div>
  </div>
 </div></section>
 
@@ -384,6 +385,7 @@ section{padding:72px 0}
   <div class="rs"><b>Proof of delivery</b><span>OTP at the door and a photo, visible to the member and to ITC.</span></div>
   <div class="rs"><b>Follow-up</b><span>Support checks it arrived right and closes any issue.</span></div>
  </div>
+ <div class="gal rv"><figure><img src="img/k1.jpg" alt="Dinner set" loading="lazy"><figcaption>Dinner set<small>28,990 pts</small></figcaption></figure><figure><img src="img/k2.jpg" alt="Electric kettle" loading="lazy"><figcaption>Electric kettle<small>13,990 pts</small></figcaption></figure><figure><img src="img/h1.jpg" alt="Steam iron" loading="lazy"><figcaption>Steam iron<small>19,490 pts</small></figcaption></figure><figure><img src="img/h3.jpg" alt="Bedding set" loading="lazy"><figcaption>Bedding set<small>29,990 pts</small></figcaption></figure><figure><img src="img/e1.jpg" alt="Smartphone" loading="lazy"><figcaption>Smartphone<small>1,24,990 pts</small></figcaption></figure><figure><img src="img/e2.jpg" alt="Headphones" loading="lazy"><figcaption>Headphones<small>21,990 pts</small></figcaption></figure><figure><img src="img/w1.jpg" alt="Smartwatch" loading="lazy"><figcaption>Smartwatch<small>34,990 pts</small></figcaption></figure><figure><img src="img/w2.jpg" alt="Steel watch" loading="lazy"><figcaption>Steel watch<small>26,490 pts</small></figcaption></figure></div>
  <div class="rtypes">
   <div class="rv"><h3>Products</h3><p>Kitchen, home, electronics and watches, each priced in points below its MRP. Delivered to the shop.</p></div>
   <div class="rv"><h3>E-gift cards</h3><p>Amazon Pay, Flipkart, Myntra and more at face value, released after three security checks.</p></div>
@@ -398,6 +400,12 @@ section{padding:72px 0}
 </div></section>
 
 <style>
+.gal{margin-top:34px;display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:10px}
+@media(max-width:860px){.gal{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.gal figure{margin:0;background:#fff;border-radius:14px;overflow:hidden;color:#0b1220}
+.gal img{width:100%;aspect-ratio:1.2;object-fit:cover;display:block}
+.gal figcaption{padding:6px 8px;font-size:12.5px;font-weight:600;line-height:1.25}
+.gal figcaption small{display:block;color:#4a5470;font-weight:500}
 .tr{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:30px}
 .tr div{border:1px solid var(--line);border-radius:16px;padding:18px}
 .tr h3{font-size:19px;margin-bottom:6px}.tr p{margin:0;color:var(--muted);font-size:15.5px}
@@ -481,7 +489,7 @@ footer img{height:30px;background:#fff;border-radius:6px;padding:3px 6px}
  </div>
  <p class="lead rv" style="margin-top:28px">Next step: agree the programme structure and the pilot market with ITC. Commercials follow once the structure is agreed.</p>
 </div></section>
-<footer><div class="in"><span>Prepared by Innovative Incentives &amp; Rewards Pvt. Ltd. for ITC PSPD · business@innovativeincentives.in</span><img src="iirpl-logo.png" alt="Innovative Incentives"></div></footer>
+<footer><div class="in"><span>Prepared by Innovative Incentives &amp; Rewards Pvt. Ltd. for ITC PSPD · business@innovativeincentives.in · Product photos are representative, from Unsplash</span><img src="iirpl-logo.png" alt="Innovative Incentives"></div></footer>
 
 <script src="shared.js"></script>
 <script>

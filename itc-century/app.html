@@ -62,7 +62,7 @@ button,input,select,textarea{font:inherit}button{cursor:pointer}a{color:inherit}
       <li>Open Rewards and redeem a kettle, an e-gift card or a bank transfer.</li>
       <li>Open the admin portal to confirm the address, verify, dispatch and deliver it. Come back: the order shows each step and the proof of delivery.</li>
       <li>Send a notification from the admin portal and see it arrive in the app inbox.</li>
-      <li>Switch to Bansal Paper House to see the dealer's side.</li></ol>
+      <li>Switch to Bansal Paper House to see the dealer's side, and scan a carton into stock.</li></ol>
       <div class="acts"><a class="pri" href="admin.html">Open admin portal</a><button data-act="reset">Reset demo</button></div></div>
     <div class="box"><h2>Live programme activity</h2><p>Every scan, redemption and message across the demo, newest first.</p><div class="feed" id="feed"></div></div>
   </aside>
@@ -156,6 +156,8 @@ button,input,select,textarea{font:inherit}button{cursor:pointer}a{color:inherit}
 .pgc{background:#fff;border-radius:16px;overflow:hidden;border:0;padding:0;text-align:left;color:#0b1220;display:flex;flex-direction:column}
 .pgc .im{aspect-ratio:1.2;display:grid;place-items:center;position:relative}
 .pgc .im svg{width:66%;height:auto}
+.pgc .im img,.himg img{width:100%;height:100%;object-fit:cover;display:block}
+.himg{overflow:hidden}
 .pgc .tg{position:absolute;top:6px;left:6px;background:#e11d48;color:#fff;font-size:10.5px;font-weight:700;border-radius:999px;padding:2px 7px}
 .pgc .t{padding:8px 10px 10px}
 .pgc .t small{display:block;font-size:11px;color:#5a6482;font-weight:600}
@@ -211,7 +213,7 @@ const ui={screen:'home',scan:null,cat:'All',modal:null,toast:null,otpFor:null,it
 const me=()=>st.M[st.user];
 const R=n=>{const v=n*st.cfg.val;return '₹'+v.toLocaleString('en-IN',{minimumFractionDigits:Number.isInteger(Math.round(v*100)/100)?0:2,maximumFractionDigits:2})};
 const prod=id=>st.products.find(p=>p.id===id);
-const earn=(p,reams,who)=>{const base=reams*p[who==='j'?'jp':'dp'];const bonus=(st.cfg.promo&&p.id==='wr'&&reams===10)?base:0;return {base,bonus,total:base+bonus}};
+const earn=(p,reams,who)=>{const base=reams*(who==='s'?(p.sp??1):p[who==='j'?'jp':'dp']);const bonus=(st.cfg.promo&&p.id==='wr'&&reams===10)?base:0;return {base,bonus,total:base+bonus}};
 const last30=m=>{const cut=dayStr(30);return m.ledger.filter(e=>e.kind==='scan'&&e.status==='ok'&&e.date>=cut)};
 const jobbersOf=d=>Object.values(st.M).filter(m=>m.type==='jobber'&&m.dealers.includes(d));
 const area=a=>AREAS.find(x=>x.a===a)||{in:false};
@@ -224,7 +226,7 @@ function shell(title,sub,content,navKey,back){
   const m=me();const un=unread(m)>0;
   const nav=m.type==='jobber'
     ?[['home','Home',IC.home],['rewards','Rewards',IC.gift],['scan','',IC.qr],['orders','Orders',IC.box],['profile','Profile',IC.user]]
-    :[['home','Home',IC.home],['network','Jobbers',IC.net],['invite','',IC.plus],['rewards','Rewards',IC.gift],['profile','Profile',IC.user]];
+    :[['home','Home',IC.home],['network','Jobbers',IC.net],['scan','',IC.qr],['rewards','Rewards',IC.gift],['profile','Profile',IC.user]];
   return `<div class="sb"><span>9:41</span><span>4G ▮▮▮ 86%</span></div>
   <div class="bar">${back?`<button class="ib" data-go="${back}" aria-label="Back">${IC.back}</button>`:''}
    <div class="t"><b>${esc(title)}</b><span>${esc(sub)}</span></div>
@@ -251,7 +253,7 @@ function wallet(m){const b=bal(m),h=held(m),t=tierOf(m);const pct=t.next?Math.mi
    <div class="tierbar"><i style="width:${pct}%"></i></div></div>`}
 const promo=()=>st.cfg.promo?`<div class="promo">${ream(prod('wr'),64)}<div><b>Double points on White Rose cartons</b><span>All month, every White Rose carton earns 2× for you and your dealer.</span></div></div>`:'';
 function quick(m){const open=myOrders().filter(o=>o.stage<STAGES[o.kind].length-1).length;const un=unread(m);
-  const q=m.type==='jobber'?[['scan','Scan',IC.qr],['rewards','Rewards',IC.gift],['orders','Orders',IC.box,open],['inbox','Inbox',IC.inbox,un]]:[['network','Jobbers',IC.net],['rewards','Rewards',IC.gift],['orders','Orders',IC.box,open],['inbox','Inbox',IC.inbox,un]];
+  const q=m.type==='jobber'?[['scan','Scan',IC.qr],['rewards','Rewards',IC.gift],['orders','Orders',IC.box,open],['inbox','Inbox',IC.inbox,un]]:[['scan','Scan stock',IC.qr],['invite','Add jobber',IC.plus],['orders','Orders',IC.box,open],['inbox','Inbox',IC.inbox,un]];
   return `<div class="qt">${q.map(([k,l,i,c])=>`<button data-go="${k}"><span class="ic2">${i}</span>${l}${c>0?`<span class="cnt">${c}</span>`:''}</button>`).join('')}</div>`}
 function featured(){const b=bal(me());const L=CATALOG.filter(c=>pts(c)<=b).slice(0,4);const show=L.length?L:CATALOG.slice(0,4);
   return `<div class="h">${L.length?'You can redeem these now':'Popular rewards'} <a data-go="rewards">All rewards</a></div><div class="pg" style="margin-bottom:12px">${show.map(card).join('')}</div>`}
@@ -265,12 +267,12 @@ S.home=()=>{const m=me();
     <div class="card"><div class="h">My dealers <a data-go="dealers">Manage</a></div>${ds.map(d=>`<div class="li"><div class="ic">${d.name[0]}</div><div class="m"><b>${esc(d.name)}</b><span>${esc(d.area)} · ${REGION}</span></div><span class="chip">Linked</span></div>`).join('')}</div>
     <div class="card"><div class="h">Recent points <a data-go="history">See all</a></div>${rows(m,4)}</div>`,'home');
   }
-  const js=jobbersOf(m.id);const L=last30(m);const fromJ=L.reduce((s,e)=>s+e.pts,0);
+  const js=jobbersOf(m.id);const L=last30(m);const fromJ=L.filter(e=>e.jobber).reduce((s,e)=>s+e.pts,0);
   const top=js.map(j=>{const E=L.filter(e=>e.jobber===j.id);return {j,r:E.reduce((s,e)=>s+e.reams,0),p:E.reduce((s,e)=>s+e.pts,0)}}).sort((a,b)=>b.r-a.r);
   return shell('Namaste, '+m.owner.split(' ')[0],m.name+' · '+m.area,wallet(m)+quick(m)+promo()+`
    <div class="grid2" style="margin-bottom:12px"><div class="tile"><b>${P(fromJ)}</b><span>Points from your jobbers, last 30 days</span></div>
    <div class="tile"><b>${js.filter(j=>j.kyc==='verified').length}/${js.length}</b><span>Jobbers active / mapped</span></div></div>
-   <div class="card"><div class="h">How you earn</div><div class="note" style="margin:0">Every time a jobber mapped to you scans Century paper bought from you, you earn too. A Century Star carton earns you <b>${P(prod('star').dp*10)} points (${R(prod('star').dp*10)})</b>. No scanning needed on your side.</div></div>
+   <div class="card"><div class="h">How you earn</div><div class="note" style="margin:0">Every time a jobber mapped to you scans Century paper bought from you, you earn too. A Century Star carton earns you <b>${P(prod('star').dp*10)} points (${R(prod('star').dp*10)})</b>. You also earn when you scan Century cartons as they arrive in your shop.</div></div>
    <div class="card"><div class="h">Top jobbers this month <a data-go="network">All</a></div>
    ${top.slice(0,4).map(x=>`<div class="li"><div class="ic">${x.j.name[0]}</div><div class="m"><b>${esc(x.j.name)}</b><span>${esc(x.j.area)} · ${x.r} reams via you</span></div><div class="p plus">+${P(x.p)}<small>pts</small></div></div>`).join('')||'<div class="empty">No jobbers yet</div>'}</div>
    ${featured()}
@@ -293,6 +295,14 @@ S.inbox=()=>{const m=me();const L=CS.inbox(st,m).slice().reverse();st.read[m.id]
 
 /* scanning */
 S.scan=()=>{const m=me();ui.sp=ui.sp||'star';const p=prod(ui.sp);const c=earn(p,10,'j');
+  if(m.type==='dealer')return shell('Scan stock in','Scan each Century carton as it arrives',`
+   <div class="cam"><div class="fr"></div><div class="loc">${IC.pin} ${esc(m.area)} · <b>inside ${REGION}</b></div></div>
+   <p class="note" style="margin-top:0">Demo: choose the carton the camera reads.</p>
+   <div class="prodsel">${st.products.map(x=>`<button class="${x.id===ui.sp?'on':''}" data-act="sp" data-p="${x.id}">${ream(x,90)}<br>${esc(x.name)}</button>`).join('')}</div>
+   <button class="opt" data-act="doscan" data-k="stock"><span class="ic">${IC.qr}</span><span><b>Carton QR · ${esc(p.name)}</b><br><small>10 reams in stock · ${P(earn(p,10,'s').total)} pts to you</small></span></button>
+   <button class="opt" data-act="doscan" data-k="dup"><span class="ic">${IC.qr}</span><span><b>A carton you already scanned in</b><br><small>Shows duplicate protection</small></span></button>
+   <button class="opt" data-act="doscan" data-k="sout"><span class="ic">${IC.pin}</span><span><b>Scan while in Noida (outside the market)</b><br><small>Shows the geo-fence check</small></span></button>
+   <p class="note">Each carton code can be claimed once by a dealer when stock arrives and once by a jobber when they buy it, so stock-in scans never block your jobbers.</p>`,'scan');
   return shell('Scan QR','Point the camera at the code on the ream or carton',`
    <div class="cam"><div class="fr"></div><div class="loc">${IC.pin} ${esc(m.area)} · <b>inside ${REGION}</b></div></div>
    <p class="note" style="margin-top:0">Demo: choose the pack the camera reads.</p>
@@ -313,6 +323,12 @@ S.pick=()=>{const m=me(),c=ui.scan,p=prod(c.prod);const ej=earn(p,c.reams,'j'),e
 };
 S.result=()=>{const c=ui.scan,m=me();
   if(c.kind==='dup') return shell('Scan result','',`<div class="res"><div class="badge b">${IC.no}</div><h3>Code already used</h3><p class="note">${c.code} was scanned on ${fmtD(dayStr(6))}. Each QR code works only once, so no points were added.</p></div><button class="btn ghost" data-go="scan">Scan another code</button>`,'scan');
+  if(c.kind==='stock'||c.kind==='sout'){const p=prod(c.prod);const e=earn(p,c.reams,'s');
+    if(c.kind==='sout')return shell('Scan result','',`<div class="res"><div class="badge w">${IC.hold}</div><h3>Held for review</h3><p class="note">This ${esc(p.name)} carton was scanned in Noida Sector 18, outside your market (${REGION}). Your ${P(e.total)} points are added once the programme team approves it.</p></div><button class="btn ghost" data-go="history">View in points history</button>`,'scan');
+    return shell('Scan result','',`<div class="res"><div class="badge">${IC.ok}</div><h3>${P(e.total)} points added</h3><p class="note">${esc(p.name)} carton · 10 reams logged into your stock · ${c.code}</p></div>
+     <div class="card"><div class="li"><div class="m"><b>New balance</b><span>${R(bal(m))}</span></div><div class="p plus">${P(bal(m))}<small>points</small></div></div></div>
+     <div class="card"><div class="note" style="margin:0">When a jobber buys these reams from you and scans them, you earn again: ${P(earn(p,10,'d').total)} points for this carton.</div></div>
+     <button class="btn" data-go="scan">Scan next carton</button><div style="height:8px"></div><button class="btn ghost" data-go="home">Done</button>`,'scan');}
   const D=st.M[c.dealer],p=prod(c.prod);const ej=earn(p,c.reams,'j'),ed=earn(p,c.reams,'d');
   if(c.kind==='out') return shell('Scan result','',`<div class="res"><div class="badge w">${IC.hold}</div><h3>Held for review</h3><p class="note">This ${esc(p.name)} code was scanned in Noida Sector 18, outside your market (${REGION}). Your ${P(ej.total)} points and ${esc(D.name)}'s ${P(ed.total)} points are added once the programme team approves it.</p></div>
    <button class="btn ghost" data-go="history">View in points history</button>`,'scan');
@@ -324,7 +340,7 @@ S.result=()=>{const c=ui.scan,m=me();
 
 /* rewards inside the app */
 function card(it){const b=bal(me()),p=pts(it),ok=p<=b;
-  return `<button class="pgc" data-act="item" data-id="${it.id}"><div class="im" style="background:${it.c}">${art(it.art)}<span class="tg">Save ${RS(it.mrp-it.price)}</span></div>
+  return `<button class="pgc" data-act="item" data-id="${it.id}"><div class="im" style="background:${it.c}"><img src="${it.img}" alt="${esc(it.name)}" loading="lazy"><span class="tg">Save ${RS(it.mrp-it.price)}</span></div>
   <div class="t"><small>${esc(it.brand)}</small><b>${esc(it.name)}</b><div class="pt">${P(p)} pts</div><s>MRP ${RS(it.mrp)}</s>
   ${ok?'<div class="save">You can redeem this</div>':`<div class="bar2"><i style="width:${Math.min(100,b/p*100)}%"></i></div>`}</div></button>`}
 const CATS=['All','Kitchen','Home','Electronics','Watches','E-gift cards','Bank transfer'];
@@ -335,10 +351,10 @@ S.rewards=()=>{const m=me(),b=bal(m);const c=ui.cat;let body='';
     <div class="note" id="rpv"></div><button class="btn" data-act="bank">Transfer to bank</button><p class="note">Paid at full value after verification, usually within 48 hours. TDS handled by the programme.</p></div>`;
   else {const L=CATALOG.filter(x=>c==='All'||x.cat===c);body=`<div class="pg">${L.map(card).join('')}</div>`}
   return shell('Rewards',P(b)+' points · worth '+R(b),`<div class="chips">${CATS.map(x=>`<button class="${x===c?'on':''}" data-cat="${x}">${x}</button>`).join('')}</div>${body}
-   <p class="note" style="margin-top:12px">Every product costs fewer points than its MRP in cash. Delivered to your shop, with tracking and proof of delivery.</p>`,'rewards');
+   <p class="note" style="margin-top:12px">Every product costs fewer points than its MRP in cash. Delivered to your shop, with tracking and proof of delivery. Product photos are representative.</p>`,'rewards');
 };
 S.item=()=>{const it=CATALOG.find(c=>c.id===ui.item),b=bal(me()),p=pts(it),ok=p<=b;
-  return shell(it.brand,it.cat,`<div class="himg" style="background:${it.c}">${art(it.art)}</div>
+  return shell(it.brand,it.cat,`<div class="himg" style="background:${it.c}"><img src="${it.img}" alt="${esc(it.brand+' '+it.name)}"></div>
    <div class="card"><small class="note" style="margin:0">${esc(it.brand)}</small><h3 style="font-size:20px;margin:2px 0 6px">${esc(it.name)}</h3>
    <div style="font-family:'Space Grotesk';font-size:26px;font-weight:700">${P(p)} points</div>
    <div class="note" style="margin:2px 0"><s>MRP ${RS(it.mrp)}</s> · worth ${R(p)} in points</div><div class="save">You save ${RS(it.mrp-it.price)} against MRP</div></div>
@@ -396,7 +412,8 @@ S.profile=()=>{const m=me();const t=tierOf(m);const so=st.sales[0];
 
 /* side feed */
 function renderFeed(){
-  const ev=[];Object.values(st.M).forEach(m=>m.ledger.forEach(e=>{if(e.kind==='scan'&&m.type==='jobber')ev.push({d:e.date,id:e.id,c:e.status==='review'?'#b45309':'#0d8a4e',t:`${m.name} scanned ${e.desc}`,s:`${P(e.pts)} pts to ${m.name.split(' ')[0]}, dealer ${st.M[e.dealer].name} also earned${e.status==='review'?' · held for review':''}`});
+  const ev=[];Object.values(st.M).forEach(m=>m.ledger.forEach(e=>{if(e.kind==='scan'&&e.stock)ev.push({d:e.date,id:e.id,c:'#1240e0',t:`${m.name} scanned stock in`,s:`${e.desc} · ${P(e.pts)} pts${e.status==='review'?' · held for review':''}`});
+    if(e.kind==='scan'&&m.type==='jobber')ev.push({d:e.date,id:e.id,c:e.status==='review'?'#b45309':'#0d8a4e',t:`${m.name} scanned ${e.desc}`,s:`${P(e.pts)} pts to ${m.name.split(' ')[0]}, dealer ${st.M[e.dealer].name} also earned${e.status==='review'?' · held for review':''}`});
     if(e.kind==='redeem')ev.push({d:e.date,id:e.id,c:'#e11d48',t:`${m.name} redeemed`,s:e.desc});}));
   st.notes.forEach(n=>ev.push({d:n.date,id:'Z'+n.id,c:'#1240e0',t:`Message sent: ${n.title}`,s:n.ch}));
   ev.sort((a,b)=>b.d.localeCompare(a.d)||b.id.localeCompare(a.id));
@@ -440,6 +457,9 @@ const A={
   sp(el){ui.sp=el.dataset.p;render()},
   doscan(el){const k=el.dataset.k;const m=me();
     if(k==='dup'){ui.scan={kind:'dup',code:st.used[0]};go('result');return}
+    if(k==='stock'||k==='sout'){const p=prod(ui.sp||'star'),e=earn(p,10,'s');const cd=code('carton');const id=newId();
+      m.ledger.push({id,date:dayStr(0),kind:'scan',reams:10,prod:p.id,stock:true,desc:'Stock in · '+p.name+' carton',pts:e.total,status:k==='sout'?'review':'ok'});
+      st.used.push(cd);ui.scan={kind:k,prod:p.id,reams:10,code:cd};ui.screen='result';if(k==='stock')toast(`${P(e.total)} points added for stock in`);else render();return}
     ui.scan={kind:k==='out'?'out':'ok',prod:ui.sp||'star',reams:k==='ream'?1:10,code:code(k==='ream'?'ream':'carton'),dealer:m.dealers.length===1?m.dealers[0]:null};go('pick')},
   pickd(el){ui.scan.dealer=el.dataset.d;render()},
   confirm(){const c=ui.scan,m=me(),D=st.M[c.dealer],p=prod(c.prod);const id=newId(),d=dayStr(0),s=c.kind==='out'?'review':'ok';
@@ -453,7 +473,7 @@ const A={
   item(el){ui.item=el.dataset.id;go('item')},
   order(el){ui.order=el.dataset.o;go('order')},
   buy(){const it=CATALOG.find(c=>c.id===ui.item),m=me(),p=pts(it);
-    sheet('Confirm redemption',`<div class="li"><div class="ic" style="background:${it.c};width:48px;height:48px">${art(it.art).replace('<svg ','<svg width="38" ')}</div><div class="m"><b>${esc(it.brand)} ${esc(it.name)}</b><span>${P(p)} points · balance after ${P(bal(m)-p)}</span></div></div>
+    sheet('Confirm redemption',`<div class="li"><img src="${it.img}" alt="" style="width:52px;height:52px;border-radius:12px;object-fit:cover;flex:none"><div class="m"><b>${esc(it.brand)} ${esc(it.name)}</b><span>${P(p)} points · balance after ${P(bal(m)-p)}</span></div></div>
       <label class="f"><span>Deliver to</span><input id="ad" value="${esc(m.addr||'')}"></label><p class="note">Our team calls you to confirm this address before dispatch.</p>`,
       ()=>placeOrder('gift',`${it.brand} ${it.name}`,p,[{id:it.id,qty:1}]),'Confirm and redeem')},
   voucher(el){const v=VOUCHERS.find(x=>x.id===el.dataset.v);const m=me();const d=v.d[0];

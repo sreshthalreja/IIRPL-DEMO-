@@ -1,5 +1,5 @@
 /* Sample data shared by the chat demo and the panel. Nothing here is live and nothing is sent anywhere. */
-const KEY='wyborDemo1', CMD='wyborDemoCmd';
+const KEY='wyborDemo2', CMD='wyborDemoCmd';
 const PROD={
   ac:{n:'1.5T 3 Star Inverter Split AC',s:'split ACs',A:34000,B:35000,D:36200},
   wm:{n:'7.5 kg Washing Machine',s:'washing machines',A:14000,B:14400,D:15000},
@@ -10,10 +10,13 @@ const PROD={
 const RATE={d:{ac:340,wm:120,tv:160},r:{ac:200,wm:70,tv:90}};
 const SLAB={d:{t:15,b:1000},r:{t:5,b:300}};
 const P={
-  d1:{k:'d',role:'Distributor',name:'Sharma Electronics',who:'Rakesh Sharma',ji:'Rakesh ji',city:'Noida',state:'Uttar Pradesh',reg:'Region A',col:'A',gst:'09AAAAA0000A1Z5',pan:'AAAAA0000A',addr:'Shop 12, Sector 18 Market, Noida 201301',seller:'Wybor',sgst:'09BBBBB0000B1Z4'},
-  d2:{k:'d',role:'Distributor',name:'Kaveri Electronics',who:'Suresh Kumar',ji:'Suresh ji',city:'Chennai',state:'Tamil Nadu',reg:'Region B',col:'B',gst:'33AAAAA0000A1Z3',pan:'AAAAA0000A',addr:'48, Anna Salai, Chennai 600002',seller:'Wybor',sgst:'09BBBBB0000B1Z4'},
-  r1:{k:'r',role:'Dealer',name:'Gupta TV Centre',who:'Amit Gupta',ji:'Amit ji',city:'Ghaziabad',state:'Uttar Pradesh',reg:'Region A',col:'D',gst:'09CCCCC0000C1Z2',pan:'CCCCC0000C',addr:'7, Main Market, Raj Nagar, Ghaziabad 201002',seller:'Sharma Electronics',sgst:'09AAAAA0000A1Z5'}
+  d1:{k:'d',role:'Distributor',name:'Sharma Electronics',who:'Rakesh Sharma',ji:'Rakesh ji',city:'Noida',state:'Uttar Pradesh',reg:'Region A',col:'A',gst:'09AAAAA0000A1Z5',addr:'Shop 12, Sector 18 Market, Noida 201301',ph:'+91 98XXX XX204',seller:'Wybor',sgst:'09BBBBB0000B1Z4'},
+  d2:{k:'d',role:'Distributor',name:'Kaveri Electronics',who:'Suresh Kumar',ji:'Suresh ji',city:'Chennai',state:'Tamil Nadu',reg:'Region B',col:'B',gst:'33AAAAA0000A1Z3',addr:'48, Anna Salai, Chennai 600002',ph:'+91 94XXX XX871',seller:'Wybor',sgst:'09BBBBB0000B1Z4'},
+  r1:{k:'r',role:'Dealer',name:'Gupta TV Centre',who:'Amit Gupta',ji:'Amit ji',city:'Ghaziabad',state:'Uttar Pradesh',reg:'Region A',col:'D',gst:'09CCCCC0000C1Z2',addr:'7, Main Market, Raj Nagar, Ghaziabad 201002',seller:'Sharma Electronics',sgst:'09AAAAA0000A1Z5',ph:'+91 98XXX XX318'},
+  n1:{k:'d',role:'Distributor',neu:1,name:'Mahesh Home Appliances',who:'Mahesh Verma',ji:'Mahesh ji',city:'Bareilly',pin:'243001',state:'Uttar Pradesh',reg:'Region A',col:'A',gst:'09DDDDD0000D1Z8',addr:'Bareilly, Uttar Pradesh 243001',seller:'Wybor',sgst:'09BBBBB0000B1Z4',ph:'+91 97XXX XX560'}
 };
+/* State list for the registration form. Region mapping is illustrative. */
+const STATES={'Andhra Pradesh':37,'Assam':18,'Bihar':10,'Chhattisgarh':22,'Delhi':'07','Gujarat':24,'Haryana':'06','Himachal Pradesh':'02','Jammu and Kashmir':'01','Jharkhand':20,'Karnataka':29,'Kerala':32,'Madhya Pradesh':23,'Maharashtra':27,'Odisha':21,'Punjab':'03','Rajasthan':'08','Tamil Nadu':33,'Telangana':36,'Uttar Pradesh':'09'},SOUTH=['Andhra Pradesh','Karnataka','Kerala','Tamil Nadu','Telangana'];
 const INV={
   d:[{no:'WB-1042',date:'14 Dec 2026',lines:[['ac',12],['wm',10]]},{no:'WB-1077',date:'19 Dec 2026',lines:[['ac',5],['tv',4],['kit',5]]},{no:'WB-1081',date:'20 Dec 2026',lines:[['wm',6]],blur:1}],
   r:[{no:'SE/318',date:'15 Dec 2026',lines:[['ac',3],['wm',2]]},{no:'SE/342',date:'19 Dec 2026',lines:[['ac',2],['tv',3],['fan',4]]},{no:'SE/347',date:'20 Dec 2026',lines:[['wm',2]],blur:1}]
@@ -30,7 +33,8 @@ const GIFTS=[
 ];
 const nf=n=>Number(n).toLocaleString('en-IN'), rs=n=>'₹'+nf(n);
 const ptsOf=(inv,k)=>inv.lines.reduce((a,[p,q])=>a+(RATE[k][p]||0)*q,0);
-const fresh=(persona='d1',lang='en')=>({persona,lang,joined:false,reg:false,pts:0,acs:0,slab:false,claims:[],orders:[],ledger:[],log:[]});
+const fresh=(persona='d1',lang='en')=>({persona,lang,joined:false,reg:false,pend:false,form:{},prof:null,pts:0,acs:0,slab:false,claims:[],orders:[],ledger:[],log:[]});
+const partner=S=>({...P[S.persona],...(S.prof||{})});
 function save(S){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 function load(){try{return JSON.parse(localStorage.getItem(KEY))}catch(e){return null}}
 
